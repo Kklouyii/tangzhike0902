@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>移动端 · 触摸交互课堂 · 汤智科 24001010902</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: #f4f6fb; color: #2c3e50; line-height: 1.8; }
+  body { padding-bottom: 60px; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 18px; }
+
+  /* 头部 */
+  .head { padding: 40px 0 16px; text-align: center; }
+  .head .sub { color: #7c8aa5; letter-spacing: 6px; font-size: 13px; }
+  .head h1 { font-size: 30px; color: #1a2740; margin: 14px 0 8px; }
+  .head h1 b { color: #1d4ed8; }
+  .head p { color: #5a6478; font-size: 14px; max-width: 680px; margin: 0 auto; }
+  .tip-phone {
+    display: inline-block; margin-top: 14px; padding: 6px 16px;
+    background: #fff7e6; border: 1px solid #f0d18a; color: #8a5a0a;
+    border-radius: 999px; font-size: 12px;
+  }
+
+  /* 卡片 */
+  .card {
+    background: #fff; border: 1px solid #e3e9f4; border-radius: 14px;
+    padding: 22px 24px; margin-top: 22px; box-shadow: 0 2px 8px rgba(60,80,180,.05);
+  }
+  .card h2 { font-size: 19px; color: #1a2740; margin-bottom: 6px; }
+  .card h2 .tag { font-size: 11px; color: #b45309; border: 1px solid #ecd9b0; background: #fff8e6; border-radius: 6px; padding: 2px 8px; margin-left: 8px; vertical-align: 3px; }
+  .card .lead { color: #7a869c; font-size: 13px; margin-bottom: 14px; }
+  .card h3 { font-size: 15px; color: #1d4ed8; margin: 18px 0 8px; }
+  .card p { font-size: 14px; color: #4a5568; margin: 6px 0; }
+
+  /* 表格 */
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
+  th, td { border: 1px solid #e3e9f4; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #eef3fa; color: #1d4ed8; font-weight: 600; }
+  td code, p code { background: #eef3fa; border: 1px solid #dbe4f2; border-radius: 4px; padding: 1px 6px; color: #1d4ed8; font-size: 12.5px; font-family: Consolas, monospace; }
+
+  /* 代码块 */
+  pre.code {
+    background: #0f1b2d; border-radius: 8px; padding: 14px 16px;
+    overflow-x: auto; margin: 10px 0; font-size: 12.5px; line-height: 1.7;
+    font-family: Consolas, monospace; color: #a5d6ff;
+  }
+
+  /* 提示框 */
+  .brain { background: #eef6ff; border-left: 3px solid #3b82f6; padding: 10px 14px; margin: 10px 0; border-radius: 0 8px 8px 0; color: #33527a; font-size: 13.5px; }
+  .warn { background: #fff5f5; border-left: 3px solid #e05252; padding: 10px 14px; margin: 10px 0; border-radius: 0 8px 8px 0; color: #8a2a2a; font-size: 13.5px; }
+  .must { background: #fff8e6; border-left: 3px solid #f0a70a; padding: 10px 14px; margin: 10px 0; border-radius: 0 8px 8px 0; color: #6b5a2a; font-size: 13.5px; }
+
+  /* 演示区通用 */
+  .demo-box { border: 1px dashed #c9d6ee; border-radius: 10px; padding: 14px; margin: 12px 0; background: #f8fafd; }
+  .demo-title { font-size: 13px; color: #1d4ed8; margin-bottom: 10px; }
+  .demo-title .num { background: #1d4ed8; color: #fff; border-radius: 4px; padding: 1px 7px; font-size: 11px; margin-right: 6px; }
+
+  /* 演示一 事件探针 */
+  .probe-pad {
+    height: 160px; background: #151022; border-radius: 8px;
+    color: #8a8aa0; display: flex; align-items: center; justify-content: center;
+    font-size: 14px; touch-action: none; user-select: none;
+    -webkit-touch-callout: none; position: relative;
+  }
+  .probe-pad.active { background: #1e1733; color: #fff; }
+  .probe-log {
+    background: #0a0f1a; color: #7ee0a8; font-family: Consolas, monospace;
+    font-size: 11.5px; padding: 10px; border-radius: 6px; height: 120px;
+    overflow-y: auto; margin-top: 10px; line-height: 1.6;
+  }
+  .probe-log .ev { color: #ffd27a; }
+  .probe-log .clk { color: #ff8a8a; }
+
+  /* 演示二 方向识别 */
+  .dir-pad {
+    height: 200px; background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 10px; color: #fff; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; touch-action: none;
+    user-select: none; -webkit-touch-callout: none; position: relative;
+  }
+  .dir-pad .arrow { font-size: 40px; transition: transform .2s; }
+  .dir-result { text-align: center; font-size: 15px; margin-top: 10px; color: #4a5568; }
+  .dir-result b { color: #1d4ed8; font-size: 18px; }
+
+  /* 演示三 长按/双击 */
+  .lp-pad {
+    height: 140px; background: linear-gradient(135deg, #43cea2, #185a9d);
+    border-radius: 10px; color: #fff; display: flex; align-items: center;
+    justify-content: center; font-size: 16px; touch-action: manipulation;
+    user-select: none; -webkit-touch-callout: none;
+  }
+  .lp-result { text-align: center; font-size: 14px; margin-top: 10px; }
+  .lp-result b { color: #185a9d; }
+
+  /* 任务星级 */
+  .task { border: 1px solid #e3e9f4; border-radius: 10px; padding: 16px; margin: 14px 0; background: #f8fafd; }
+  .task h4 { font-size: 15px; color: #1a2740; }
+  .task h4 .stars { color: #f59e0b; margin-right: 6px; }
+  .task .dim { font-size: 12px; color: #7a869c; }
+  .task ol { margin: 8px 0 8px 22px; }
+  .task ol li { font-size: 13px; color: #4a5568; margin: 4px 0; }
+  .task .check { background: #eefbf4; border-left: 3px solid #2e9e6b; padding: 8px 12px; border-radius: 0 6px 6px 0; font-size: 13px; color: #147a4d; margin-top: 8px; }
+  .task .link { font-size: 13px; color: #1d4ed8; margin-top: 8px; display: block; }
+
+  footer { text-align: center; color: #9aa5b8; font-size: 12px; margin-top: 30px; padding: 0 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="head">
+    <div class="sub">移 动 端 · 触 摸 交 互</div>
+    <h1>按下 · 滑动 · 缩放<br><b>移动端常用触摸事件怎么用</b></h1>
+    <p>手机上用户用的是手指——按下、滑动、长按、双指缩放、摇一摇。这节课把触摸事件讲清、演示透，再用 4 个递进任务把它练熟。</p>
+    <span class="tip-phone">📱 本页演示基于 touch 事件，请用手机打开；电脑可用浏览器设备模式体验</span>
+  </div>
+
+  <!-- 1. 四个坑 -->
+  <div class="card">
+    <h2>1 · 手机上最容易踩的四个坑 <span class="tag">先避坑，再动手</span></h2>
+    <table>
+      <tr><th>写出来的现象</th><th>真正的原因</th><th>正确做法</th></tr>
+      <tr><td>按钮点一下变色，之后一直是那个颜色</td><td>用了 <code>:hover</code>，手指没有"悬停"</td><td>改用 <code>:active</code>，或只在 <code>@media (hover:hover)</code> 里写 hover</td></tr>
+      <tr><td>点击按钮反应慢半拍</td><td>浏览器等"是不是双击"，历史上等 300ms</td><td>加 <code>touch-action: manipulation</code>，或用 touch 事件自己处理</td></tr>
+      <tr><td>拖动卡片时整个页面跟着上下滚</td><td>浏览器把手势优先给了页面滚动</td><td>容器加 <code>touch-action: none</code>（接管手势）或 <code>pan-y</code>（只接管横向）</td></tr>
+      <tr><td>想判断"往哪滑、几根手指"，完全拿不到</td><td>只监听了 <code>click</code>，它只告诉你"点完了"</td><td>监听 <code>touchstart / touchmove / touchend</code>，从 <code>touches</code> 里取坐标与数量</td></tr>
+    </table>
+    <div class="brain">🧠 <b>一句话：</b>手指是"多个触点 + 一段轨迹"。要跟手、要方向、要几根手指——都得靠触摸事件。</div>
+    <div class="must">⚠️ <b>手机页面必备三件套</b>（少一个都会出怪现象）：<br>① <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code> 不写会整体缩小；<br>② <code>-webkit-tap-highlight-color: transparent</code> 去掉点击灰块；<br>③ 要接管手势的容器加 <code>touch-action: none</code>，否则浏览器先滚动页面。</div>
+  </div>
+
+  <!-- 2. 四个触摸事件 -->
+  <div class="card">
+    <h2>2 · 四个触摸事件 + TouchList 对象 <span class="tag">核心模型</span></h2>
+    <table>
+      <tr><th>事件</th><th>什么时候触发</th><th>典型用途</th></tr>
+      <tr><td><code>touchstart</code></td><td>手指刚按下</td><td>记录起点、开始长按计时</td></tr>
+      <tr><td><code>touchmove</code></td><td>手指在屏幕上移动（连续触发很多次）</td><td>跟手拖动、画板、判断方向</td></tr>
+      <tr><td><code>touchend</code></td><td>手指抬起</td><td>计算滑动距离与速度，决定是否翻页</td></tr>
+      <tr><td><code>touchcancel</code></td><td>被系统打断（来电、消息横幅、手势返回）</td><td>清理状态，避免"卡住"</td></tr>
+    </table>
+    <p>事件对象里最关键的是 <code>touches</code>、<code>targetTouches</code>、<code>changedTouches</code> 三个列表：</p>
+<pre class="code"><code>pad.addEventListener('touchstart', function (e) {
+  // touches：屏幕上所有手指（含其他元素上的）
+  // targetTouches：只在当前元素上的手指
+  // changedTouches：本次事件"变化"的手指（抬手时从 touches 里消失的就是它）
+  var t = e.touches[0];                 // 第一根手指
+  console.log(t.clientX, t.clientY);    // 相对可视区域
+  console.log(t.pageX, t.pageY);        // 相对整个文档（含滚动）
+  console.log(e.touches.length);        // 几根手指
+});</code></pre>
+    <div class="brain">🧠 <b>为什么抬手时要用 <code>changedTouches[0]</code>？</b> 因为 <code>touchend</code> 触发时那根手指已经从 <code>touches</code> 里移除了，用 <code>touches[0]</code> 可能拿到别的指头，甚至 undefined。</div>
+    <div class="brain">🧩 <b>为什么不用 click 就够了？</b> <code>click</code> 只是"按下并抬起"的结果，拿不到中间过程——拖动跟不了手、判断不了方向、分不清几根手指。要做手势必须监听 <code>touchstart / touchmove / touchend</code> 三步。</div>
+  </div>
+
+  <!-- 3. 演示一 事件探针 -->
+  <div class="card">
+    <h2>3 · 演示一：看清事件触发顺序 <span class="tag">先观察，再解释</span></h2>
+    <p>在下面这块黑色区域里<b>用手指按一下、拖一拖、再抬起</b>，日志会按真实顺序记录。观察：一次拖动触发多少次 <code>touchmove</code>？<code>click</code> 又在什么时候到来？</p>
+    <div class="demo-box">
+      <div class="demo-title"><span class="num">①</span>事件探针 · 请用手机 / 设备模式</div>
+      <div class="probe-pad" id="wyProbePad">用手指在这里按下并拖动</div>
+      <div class="probe-log" id="wyProbeLog">等待你的第一次触摸……</div>
+    </div>
+    <div class="brain">✅ <b>你应该观察到：</b> touchstart → 若干次 touchmove → touchend → 最后才是 click。移动距离越大，move 次数越多——这就是"跟手"的原理。</div>
+    <div class="warn">⚠️ <code>touchend</code> 之后系统还会补发一次 <code>click</code>。两套逻辑都写就会"点一次执行两次"，记得二选一，或在 touch 处理里 <code>preventDefault()</code>。</div>
+  </div>
+
+  <!-- 4. 演示二 方向识别 -->
+  <div class="card">
+    <h2>4 · 演示二：识别滑动方向 <span class="tag">手势识别通用套路</span></h2>
+    <p>在方块上<b>朝四个方向滑动手指</b>，下方显示方向与距离。核心三步：<b>记起点 → 算差值 → 比较绝对值</b>。</p>
+    <div class="demo-box">
+      <div class="demo-title"><span class="num">②</span>滑动识别器 · 阈值 30px</div>
+      <div class="dir-pad" id="wyDirPad">
+        <div class="arrow" id="wyDirArrow">✋</div>
+        <div style="font-size:13px;margin-top:6px;opacity:.85;">按住后朝 上 / 下 / 左 / 右 滑</div>
+      </div>
+      <div class="dir-result">方向：<b id="wyDirResult">—</b> &nbsp; 距离：<b id="wyDirDist">0</b> px</div>
+    </div>
+<pre class="code"><code>var wy_startX = 0, wy_startY = 0;
+
+pad.addEventListener('touchstart', function (e) {
+  var t = e.touches[0];
+  wy_startX = t.clientX; wy_startY = t.clientY;
+}, { passive: true });
+
+pad.addEventListener('touchend', function (e) {
+  var t = e.changedTouches[0];   // 抬手时用它
+  var dx = t.clientX - wy_startX;
+  var dy = t.clientY - wy_startY;
+  if (Math.abs(dx) < 30 && Math.abs(dy) < 30) return; // 点击不算
+  if (Math.abs(dx) > Math.abs(dy)) {
+    console.log(dx > 0 ? '向右滑' : '向左滑');
+  } else {
+    console.log(dy > 0 ? '向下滑' : '向上滑');
+  }
+});</code></pre>
+    <div class="brain">🧠 <b>为什么要阈值？</b> 手指按下去几乎不可能完全不动，几个像素抖动会被误判成"滑动"。30px 是经验值，卡片越大可适当加大。</div>
+  </div>
+
+  <!-- 5. 演示三 长按/双击 -->
+  <div class="card">
+    <h2>5 · 演示三：长按与双击 <span class="tag">时间维度的判断</span></h2>
+    <p><b>长按</b>：按下时启动定时器，600ms 内没抬手就算长按；抬手就取消。<br><b>双击</b>：记录上次点击时间，两次间隔小于 300ms 算双击。</p>
+    <div class="demo-box">
+      <div class="demo-title"><span class="num">③</span>长按 / 双击测试区 · 长按 600ms · 双击 300ms</div>
+      <div class="lp-pad" id="wyLpPad">长按我（0.6 秒）<br>或快速点两下</div>
+      <div class="lp-result">结果：<b id="wyLpResult">—</b></div>
+    </div>
+<pre class="code"><code>var wy_timer = null, wy_lastTap = 0;
+
+el.addEventListener('touchstart', function () {
+  wy_timer = setTimeout(function () { console.log('长按触发'); }, 600);
+}, { passive: true });
+
+el.addEventListener('touchend', function () {
+  clearTimeout(wy_timer);                      // 抬手取消长按
+  var now = Date.now();
+  if (now - wy_lastTap < 300) { console.log('双击'); wy_lastTap = 0; }
+  else { wy_lastTap = now; }
+});
+
+el.addEventListener('touchcancel', function () { clearTimeout(wy_timer); });</code></pre>
+    <div class="warn">⚠️ 长按还会触发系统菜单（选中文字、图片另存）。记得加 <code>user-select: none</code> 和 <code>-webkit-touch-callout: none</code>（iOS）。</div>
+  </div>
+
+  <!-- 6. 多指缩放 + 设备事件 -->
+  <div class="card">
+    <h2>6 · 多指缩放与设备能力事件 <span class="tag">触摸之外的传感器</span></h2>
+    <p><b>双指缩放</b>的本质是"两指距离的变化"：算出当前两指间距，和上一帧比较得到缩放比例。</p>
+<pre class="code"><code>// ① 算两根手指之间的直线距离（像素）
+function wy_dist(t1, t2) {
+  return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+}
+var wy_lastDist = 0; // ② 记住"上一帧"的两指距离
+
+el.addEventListener('touchmove', function (e) {
+  if (e.touches.length < 2) return;
+  var d = wy_dist(e.touches[0], e.touches[1]);
+  if (wy_lastDist) {
+    var scale = d / wy_lastDist;            // >1 放大，<1 缩小
+    console.log('本次缩放比例', scale.toFixed(2));
+  }
+  wy_lastDist = d;                          // ⑤ 存下来给下一帧用
+}, { passive: false });
+
+el.addEventListener('touchstart', function () { wy_lastDist = 0; }, { passive: true });</code></pre>
+    <table>
+      <tr><th>代码里的关键点</th><th>为什么这么写</th></tr>
+      <tr><td><code>Math.hypot(dx, dy)</code></td><td>直接算两点直线距离，等价于 <code>Math.sqrt(dx*dx+dy*dy)</code></td></tr>
+      <tr><td><code>clientX / clientY</code></td><td>两指必须用同一套坐标系，混用算出的距离会错</td></tr>
+      <tr><td><code>wy_scale > 1</code> 表示放大</td><td>两指间距变大 = 图片被"拉开"了</td></tr>
+      <tr><td><code>{ passive: false }</code></td><td>告诉浏览器"我要阻止默认行为"，否则 preventDefault 失效</td></tr>
+      <tr><td><code>wy_scale</code> 是每帧比例</td><td>真正要用的总倍数要<b>累乘</b>：<code>wy_total *= wy_scale</code>，并限制在 1～4 倍</td></tr>
+    </table>
+    <p>还有三类在作业里很出彩的"设备事件"：</p>
+    <table>
+      <tr><th>事件</th><th>能做什么</th><th>注意点</th></tr>
+      <tr><td><code>orientationchange</code> / <code>resize</code></td><td>横竖屏切换时重排布局或重绘 canvas</td><td>resize 会连续触发，记得防抖</td></tr>
+      <tr><td><code>deviceorientation</code></td><td>陀螺仪：倾斜角度（α β γ），做"水平仪""3D 视差"</td><td>iOS 13+ 必须用户点击后调用 <code>requestPermission()</code></td></tr>
+      <tr><td><code>devicemotion</code></td><td>加速度：摇一摇、计步、晃动检测</td><td>阈值判断 + 冷却时间，否则一次摇动触发十几次</td></tr>
+    </table>
+    <div class="warn">⚠️ 传感器事件<b>必须在真机上测</b>，普通电脑浏览器收不到数据。写代码时一定要做"没有传感器"的降级分支，否则一片空白。</div>
+  </div>
+
+  <!-- 7. 四个任务 -->
+  <div class="card">
+    <h2>7 · 课堂实践任务：4 关递进 <span class="tag">观察 → 实现 → 综合 → 拓展</span></h2>
+    <p class="lead">四个任务分别是不同的能力维度：<b>观察记录</b>、<b>手势实现</b>、<b>综合交互</b>、<b>设备能力 + 排错</b>。允许使用 AI，但每关都有"必须讲得清"的验收点。</p>
+
+    <div class="task">
+      <h4><span class="stars">⭐</span>任务一 · 事件侦探：一次拖动到底发生了什么</h4>
+      <p class="dim">维度：观察 · 记录 · 不写代码</p>
+      <p>用手机（或 DevTools 设备模式）打开本页，对第 3 节探针区依次做 5 种操作：单击 / 向上拖动 / 向左快速滑 / 双指触摸（可选）/ 长按后抬起，把事件触发顺序记录下来。</p>
+      <div class="check"><b>验收：</b>① 一次拖动里 touchmove 大约触发多少次、和距离有什么关系？② click 出现在 touchend 之前还是之后？③ 如果把 touchend 换成 touchcancel 会发生什么？</div>
+    </div>
+
+    <div class="task">
+      <h4><span class="stars">⭐⭐</span>任务二 · 手势卡片：左右滑动切换内容</h4>
+      <p class="dim">维度：手势识别 · DOM 操作</p>
+      <p>做一张"中华美食卡片"，4 道菜。左右滑动切换上一道/下一道，滑到第一张再往前滑要有提示；切换带 0.3s 过渡动画。</p>
+      <div class="check"><b>验收：</b>① 短距离误触不切换（阈值生效）；② 快速连续滑动不跳两张；③ 手机上拖动时页面不跟着上下滚动。</div>
+      <a class="link" href="mobile-gesture.html">→ 打开 mobile-gesture.html（已实现）</a>
+    </div>
+
+    <div class="task">
+      <h4><span class="stars">⭐⭐⭐</span>任务三 · 图片查看器：双指缩放 + 双击放大 + 拖动</h4>
+      <p class="dim">维度：多指手势 · 变换 · 状态管理</p>
+      <p>做一张可交互的图片查看器：双指缩放（1x～4x）、双击在 1x/2x 之间切换、放大后可单指拖动查看细节，缩回 1x 自动居中。</p>
+      <div class="check"><b>验收：</b>① 缩放以两指中心为基准，图片不"跳走"；② 缩放到边界有阻尼或限制；③ 1x 时不能拖出边界；④ 缩放后旋转屏幕不丢失状态。</div>
+      <a class="link" href="mobile-zoom.html">→ 打开 mobile-zoom.html（已实现）</a>
+    </div>
+
+    <div class="task">
+      <h4><span class="stars">⭐⭐⭐⭐</span>任务四 · 摇一摇彩蛋 or 倾斜视差</h4>
+      <p class="dim">维度：设备传感器 · 权限 · 降级</p>
+      <p>二选一：<b>A 摇一摇</b>——连续摇动手机触发"摇出今日菜谱"；<b>B 倾斜视差</b>——手机左右倾斜时页面元素产生视差位移。</p>
+      <div class="check"><b>验收：</b>① 一次摇动只触发一次（有冷却）；② 没加速度传感器的设备显示"当前设备不支持"，不报错不白屏；③ iOS 上通过按钮触发权限申请；④ 能讲清 <code>accelerationIncludingGravity</code> 与 <code>acceleration</code> 的区别。</div>
+      <a class="link" href="mobile-sensor.html">→ 打开 mobile-sensor.html（已实现摇一摇）</a>
+    </div>
+
+    <div class="must">🧭 <b>提交要求：</b>4 个任务按星级选做（至少完成 ⭐⭐ 两关），提交时附上①运行截图（手机或设备模式）②遇到的一个坑与解决办法 ③本次使用的 AI 提示词记录。</div>
+  </div>
+
+  <!-- 8. 评分 -->
+  <div class="card">
+    <h2>8 · 评分维度与现场答辩 <span class="tag">不只看得分，更看讲得清</span></h2>
+    <table>
+      <tr><th>维度</th><th>分值</th><th>评分要点</th></tr>
+      <tr><td>事件理解</td><td>25</td><td>能说出四个触摸事件触发时机、touches 三个列表差别、为什么抬手用 changedTouches</td></tr>
+      <tr><td>手势实现</td><td>30</td><td>阈值、方向判断、冷却时间是否合理；边界与误触处理是否到位</td></tr>
+      <tr><td>移动端体验</td><td>20</td><td>是否跟手、有无页面误滚动、是否有过渡动画、横竖屏与不同尺寸是否正常</td></tr>
+      <tr><td>降级与排错</td><td>15</td><td>不支持传感器/无权限时是否有友好提示；控制台无报错</td></tr>
+      <tr><td>规范与记录</td><td>10</td><td>命名前缀、文件头信息、AI 提示词记录、注释是否清晰</td></tr>
+    </table>
+    <div class="brain">🎤 <b>现场答辩（随机抽 3 问）：</b>① 为什么 touchend 里要用 changedTouches[0]？② 滑动阈值设多少？设成 5px 会怎样？③ 双指缩放时怎么保证图片不"跳"？④ 加了 touch-action:none 后发生了什么变化？⑤ 没传感器数据时代码怎么走？</div>
+    <div class="warn">⚠️ <b>常见扣分点：</b>只监听 click（滑动无反应）、不写 touchcancel（接电话回来卡死）、用 hover 做移动端交互、缩放忘记 preventDefault 导致整页放大。</div>
+  </div>
+
+  <footer>
+    高级网页设计 · 移动端事件课堂案例 · 2026-2027-1 · 学生：汤智科 24001010902<br>
+    手指的"话"比想象中多：按下、移动、抬起、几根手指、往哪走——都要自己接管
+  </footer>
+
+</div>
+
+<script>
+/* ────────── 演示一：事件探针 ────────── */
+(function () {
+  var pad = document.getElementById('wyProbePad');
+  var log = document.getElementById('wyProbeLog');
+  var wy_first = true;
+  function wy_log(type, e) {
+    if (wy_first) { log.innerHTML = ''; wy_first = false; }
+    var t = e.touches[0] || e.changedTouches[0];
+    var line = '<span class="' + (type === 'click' ? 'clk' : 'ev') + '">' + type + '</span>';
+    if (t) line += '  x:' + Math.round(t.clientX) + ' y:' + Math.round(t.clientY) + ' 指:' + e.touches.length;
+    log.innerHTML = line + '<br>' + log.innerHTML;
+    if (log.children.length > 40) log.removeChild(log.lastChild);
+  }
+  pad.addEventListener('touchstart', function (e) { pad.classList.add('active'); wy_log('touchstart', e); }, { passive: true });
+  pad.addEventListener('touchmove', function (e) { wy_log('touchmove', e); }, { passive: true });
+  pad.addEventListener('touchend', function (e) { pad.classList.remove('active'); wy_log('touchend', e); }, { passive: true });
+  pad.addEventListener('touchcancel', function (e) { pad.classList.remove('active'); wy_log('touchcancel', e); }, { passive: true });
+  pad.addEventListener('click', function (e) { wy_log('click', e); });
+})();
+
+/* ────────── 演示二：方向识别 ────────── */
+(function () {
+  var pad = document.getElementById('wyDirPad');
+  var arrow = document.getElementById('wyDirArrow');
+  var res = document.getElementById('wyDirResult');
+  var dist = document.getElementById('wyDirDist');
+  var sx = 0, sy = 0;
+  pad.addEventListener('touchstart', function (e) {
+    var t = e.touches[0]; sx = t.clientX; sy = t.clientY;
+  }, { passive: true });
+  pad.addEventListener('touchmove', function (e) {
+    var t = e.touches[0];
+    var dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > Math.abs(dy)) {
+      arrow.textContent = dx > 0 ? '→' : '←';
+    } else {
+      arrow.textContent = dy > 0 ? '↓' : '↑';
+    }
+  }, { passive: true });
+  pad.addEventListener('touchend', function (e) {
+    var t = e.changedTouches[0];
+    var dx = t.clientX - sx, dy = t.clientY - sy;
+    var d = Math.round(Math.hypot(dx, dy));
+    dist.textContent = d;
+    if (d < 30) { res.textContent = '点击（未达阈值）'; arrow.textContent = '✋'; return; }
+    if (Math.abs(dx) > Math.abs(dy)) {
+      res.textContent = dx > 0 ? '向右滑 →' : '向左滑 ←';
+    } else {
+      res.textContent = dy > 0 ? '向下滑 ↓' : '向上滑 ↑';
+    }
+  }, { passive: true });
+})();
+
+/* ────────── 演示三：长按 / 双击 ────────── */
+(function () {
+  var pad = document.getElementById('wyLpPad');
+  var out = document.getElementById('wyLpResult');
+  var timer = null, lastTap = 0, longFired = false;
+  pad.addEventListener('touchstart', function () {
+    longFired = false;
+    timer = setTimeout(function () { longFired = true; out.textContent = '长按触发 ✓'; pad.style.background = 'linear-gradient(135deg,#f093fb,#f5576c)'; }, 600);
+  }, { passive: true });
+  pad.addEventListener('touchend', function () {
+    clearTimeout(timer);
+    if (longFired) { pad.style.background = ''; return; }
+    var now = Date.now();
+    if (now - lastTap < 300) { out.textContent = '双击触发 ✓'; lastTap = 0; }
+    else { out.textContent = '单击（不是双击）'; lastTap = now; }
+    pad.style.background = '';
+  }, { passive: true });
+  pad.addEventListener('touchcancel', function () { clearTimeout(timer); pad.style.background = ''; });
+})();
+</script>
+</body>
+</html>

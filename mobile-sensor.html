@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>任务四 · 摇一摇抽菜谱 · 汤智科 24001010902</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: "Microsoft YaHei", sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff; min-height: 100vh; padding: 30px 18px 50px;
+  }
+  .wy-head { text-align: center; margin-bottom: 26px; }
+  .wy-head h1 { font-size: 24px; }
+  .wy-head .sub { color: rgba(255,255,255,.8); font-size: 13px; margin-top: 6px; }
+
+  .wy-box {
+    max-width: 380px; margin: 0 auto; background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.25); border-radius: 16px;
+    padding: 30px 22px; text-align: center; backdrop-filter: blur(8px);
+  }
+  .wy-phone { font-size: 80px; display: block; margin-bottom: 10px; transition: transform .15s; }
+  .wy-phone.wy-shake { animation: wy_shake .4s ease; }
+  @keyframes wy_shake {
+    0%,100% { transform: rotate(0); }
+    20% { transform: rotate(-15deg); }
+    40% { transform: rotate(15deg); }
+    60% { transform: rotate(-10deg); }
+    80% { transform: rotate(10deg); }
+  }
+
+  .wy-btn {
+    display: inline-block; padding: 12px 28px; background: #fff; color: #764ba2;
+    border: none; border-radius: 999px; font-size: 15px; font-weight: 600;
+    margin-top: 16px; cursor: pointer;
+  }
+  .wy-btn:active { transform: scale(.96); }
+  .wy-btn.ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.6); }
+
+  .wy-result {
+    margin-top: 24px; min-height: 90px;
+    background: rgba(255,255,255,.95); color: #2c3e50;
+    border-radius: 12px; padding: 18px; text-align: left;
+    opacity: 0; transform: translateY(10px); transition: all .3s ease;
+  }
+  .wy-result.wy-show { opacity: 1; transform: translateY(0); }
+  .wy-result h3 { color: #1d4ed8; font-size: 18px; margin-bottom: 6px; }
+  .wy-result p { font-size: 13px; line-height: 1.7; color: #4a5568; }
+
+  .wy-msg { font-size: 13px; color: rgba(255,255,255,.85); margin-top: 14px; min-height: 20px; }
+  .wy-status { font-size: 12px; color: rgba(255,255,255,.6); margin-top: 10px; }
+  .wy-back { text-align: center; margin-top: 28px; font-size: 13px; }
+  .wy-back a { color: #fff; text-decoration: none; opacity: .8; }
+</style>
+</head>
+<body>
+
+<div class="wy-head">
+  <h1>📳 摇一摇 · 抽今日菜谱</h1>
+  <p class="sub">任务四 · devicemotion 加速度 · 阈值 18 · 冷却 1.5s</p>
+</div>
+
+<div class="wy-box">
+  <span class="wy-phone" id="wyPhone">📱</span>
+  <div>摇动手机，随机抽一道菜</div>
+  <button class="wy-btn ghost" id="wyPermBtn" style="display:none;">点此开启传感器权限</button>
+  <button class="wy-btn" id="wyFallbackBtn">点我抽一次（降级方案）</button>
+  <div class="wy-msg" id="wyMsg">未检测到加速度传感器，请用手机打开或点击下方按钮</div>
+  <div class="wy-status" id="wyStatus">状态：等待</div>
+  <div class="wy-result" id="wyResult"></div>
+</div>
+
+<div class="wy-back"><a href="mobile-events-lesson.html">← 返回课堂页</a></div>
+
+<script>
+// 任务四：摇一摇抽菜谱
+// 姓名：汤智科  学号：24001010902  命名前缀：wy_
+var wy_recipes = [
+  { name: '红烧肉', desc: '五花肉焯水，炒糖色，加生抽老抽小火慢炖 1 小时，肥而不腻入口即化。' },
+  { name: '番茄炒蛋', desc: '鸡蛋打散炒盛出，番茄炒出汁加糖，倒回鸡蛋翻匀，国民第一下饭菜。' },
+  { name: '宫保鸡丁', desc: '鸡丁腌制滑炒，花生米炸酥，兑碗汁（糖醋酸辣咸）快炒，糊辣荔枝味。' },
+  { name: '鱼香肉丝', desc: '肉丝上浆滑油，泡椒泡姜蒜爆香，木耳笋丝同炒，鱼香味型咸甜酸辣。' },
+  { name: '可乐鸡翅', desc: '鸡翅煎两面，倒可乐没过，加生抽姜片收汁，甜香入味零失败。' },
+  { name: '酸辣土豆丝', desc: '土豆丝泡水去淀粉，热油爆香花椒干辣椒，大火快炒加醋，脆爽开胃。' }
+];
+
+var wy_phone = document.getElementById('wyPhone');
+var wy_msg = document.getElementById('wyMsg');
+var wy_status = document.getElementById('wyStatus');
+var wy_result = document.getElementById('wyResult');
+var wy_permBtn = document.getElementById('wyPermBtn');
+var wy_fallbackBtn = document.getElementById('wyFallbackBtn');
+
+var wy_cooling = false;       // 冷却锁
+var wy_supported = false;
+var wy_lastShake = 0;
+
+function wy_showRecipe() {
+  var r = wy_recipes[Math.floor(Math.random() * wy_recipes.length)];
+  wy_result.innerHTML = '<h3>🍽️ ' + r.name + '</h3><p>' + r.desc + '</p>';
+  wy_result.classList.add('wy-show');
+  wy_phone.classList.remove('wy-shake');
+  void wy_phone.offsetWidth;
+  wy_phone.classList.add('wy-shake');
+}
+
+function wy_onShake() {
+  if (wy_cooling) return;
+  var now = Date.now();
+  if (now - wy_lastShake < 1500) return;     // 1.5 秒冷却
+  wy_lastShake = now;
+  wy_cooling = true;
+  wy_status.textContent = '状态：摇动中…';
+  wy_showRecipe();
+  setTimeout(function () { wy_cooling = false; wy_status.textContent = '状态：就绪，继续摇'; }, 1500);
+}
+
+// 处理 devicemotion 事件
+function wy_handleMotion(e) {
+  var a = e.accelerationIncludingGravity;
+  if (!a) return;
+  // 合成加速度（含重力），摇动时会远大于静止的 9.8
+  var mag = Math.hypot(a.x || 0, a.y || 0, a.z || 0);
+  if (mag > 18) wy_onShake();
+}
+
+// iOS 13+ 需要用户点击后申请权限
+function wy_requestPermission() {
+  if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+    DeviceMotionEvent.requestPermission().then(function (state) {
+      if (state === 'granted') {
+        wy_startListen();
+        wy_permBtn.style.display = 'none';
+        wy_msg.textContent = '权限已开启，摇动手机试试';
+      } else {
+        wy_msg.textContent = '权限被拒绝，可使用下方按钮抽取';
+      }
+    }).catch(function () { wy_msg.textContent = '权限申请失败，可使用下方按钮抽取'; });
+  }
+}
+
+function wy_startListen() {
+  wy_supported = true;
+  window.addEventListener('devicemotion', wy_handleMotion);
+  wy_status.textContent = '状态：就绪，摇动手机';
+  wy_msg.textContent = '传感器已就绪';
+}
+
+// 检测是否支持 devicemotion
+if (window.DeviceMotionEvent) {
+  if (typeof DeviceMotionEvent.requestPermission === 'function') {
+    // iOS 13+：显示权限按钮
+    wy_permBtn.style.display = 'inline-block';
+    wy_msg.textContent = 'iOS 设备请先点击"开启传感器权限"';
+    wy_permBtn.addEventListener('click', wy_requestPermission);
+  } else {
+    wy_startListen();
+    wy_msg.textContent = '摇动手机试试吧';
+  }
+} else {
+  wy_msg.textContent = '当前设备不支持加速度传感器，请用手机打开';
+}
+
+// 降级按钮：不支持或没权限时手动抽
+wy_fallbackBtn.addEventListener('click', wy_showRecipe);
+</script>
+</body>
+</html>

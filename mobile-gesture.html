@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>任务二 · 手势卡片 中华美食 · 汤智科 24001010902</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { font-family: "Microsoft YaHei", sans-serif; background: #f4f6fb; color: #2c3e50; min-height: 100vh; padding: 30px 18px 60px; }
+  .wy-head { text-align: center; margin-bottom: 20px; }
+  .wy-head h1 { font-size: 22px; color: #1a2740; }
+  .wy-head .sub { color: #7a869c; font-size: 13px; margin-top: 4px; }
+
+  /* 卡片舞台：只接管横向手势，纵向交给浏览器滚动（touch-action: pan-y） */
+  .wy-stage {
+    width: 100%; max-width: 380px; margin: 0 auto; position: relative;
+    height: 420px; perspective: 1000px;
+    touch-action: pan-y;      /* ★ 关键：横向手势归我，纵向还能滚动页面 */
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  .wy-card {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    border-radius: 20px; padding: 30px 24px; color: #fff;
+    display: flex; flex-direction: column; justify-content: space-between;
+    box-shadow: 0 12px 40px rgba(0,0,0,.25);
+    transition: transform .3s ease, opacity .3s ease;
+    will-change: transform;
+  }
+  .wy-card .wy-emoji { font-size: 72px; text-align: center; }
+  .wy-card h2 { font-size: 28px; text-align: center; }
+  .wy-card p { font-size: 14px; line-height: 1.7; text-align: center; opacity: .95; }
+
+  /* 状态类 */
+  .wy-card.wy-cur { transform: translateX(0) scale(1); opacity: 1; z-index: 2; }
+  .wy-card.wy-left { transform: translateX(-110%) scale(.9); opacity: .5; z-index: 1; }
+  .wy-card.wy-right { transform: translateX(110%) scale(.9); opacity: .5; z-index: 1; }
+  .wy-card.wy-hide { transform: translateX(110%) scale(.9); opacity: 0; z-index: 0; pointer-events: none; }
+
+  .wy-info {
+    max-width: 380px; margin: 18px auto 0; text-align: center;
+    font-size: 14px; color: #4a5568;
+  }
+  .wy-info b { color: #1d4ed8; font-size: 16px; }
+  .wy-hint {
+    max-width: 380px; margin: 10px auto 0; text-align: center;
+    font-size: 13px; color: #b45309; min-height: 20px;
+  }
+  .wy-back { text-align: center; margin-top: 30px; font-size: 13px; }
+  .wy-back a { color: #1d4ed8; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<div class="wy-head">
+  <h1>🍜 中华美食卡片</h1>
+  <p class="sub">任务二 · 左右滑动切换 · 阈值 40px · 冷却 300ms</p>
+</div>
+
+<div class="wy-stage" id="wyStage">
+  <div class="wy-card wy-cur" style="background:linear-gradient(135deg,#ff9a9e,#fad0c4);">
+    <div class="wy-emoji">🦆</div>
+    <h2>北京烤鸭</h2>
+    <p>皮脆肉嫩，配薄饼、甜面酱、葱丝卷食，是北京最具代表性的名菜。</p>
+  </div>
+  <div class="wy-card wy-right" style="background:linear-gradient(135deg,#a18cd1,#fbc2eb);">
+    <div class="wy-emoji">🌶️</div>
+    <h2>麻婆豆腐</h2>
+    <p>麻、辣、烫、香、酥、嫩、鲜、活八字真言，川菜经典，豆腐嫩滑入味。</p>
+  </div>
+  <div class="wy-card wy-hide" style="background:linear-gradient(135deg,#ffecd2,#fcb69f);">
+    <div class="wy-emoji">🍖</div>
+    <h2>糖醋里脊</h2>
+    <p>外酥里嫩，酸甜可口，色泽红亮，是老少皆宜的家常硬菜。</p>
+  </div>
+  <div class="wy-card wy-hide" style="background:linear-gradient(135deg,#84fab0,#8fd3f4);">
+    <div class="wy-emoji">🥟</div>
+    <h2>小笼包</h2>
+    <p>皮薄馅大汁多，"先开窗、后喝汤、再一扫光"，江南早点的灵魂。</p>
+  </div>
+</div>
+
+<div class="wy-info">第 <b id="wyIdx">1</b> / 4 张</div>
+<div class="wy-hint" id="wyHint">← 向左滑看下一道 &nbsp;|&nbsp; 向右滑看上一道 →</div>
+
+<div class="wy-back"><a href="mobile-events-lesson.html">← 返回课堂页</a></div>
+
+<script>
+// 任务二：手势卡片左右滑动
+// 姓名：汤智科  学号：24001010902  命名前缀：wy_
+var wy_cards = document.querySelectorAll('.wy-card');
+var wy_stage = document.getElementById('wyStage');
+var wy_idxEl = document.getElementById('wyIdx');
+var wy_hintEl = document.getElementById('wyHint');
+
+var wy_cur = 0;                  // 当前第几张
+var wy_total = wy_cards.length;  // 总数 4
+var wy_sx = 0, wy_sy = 0;        // 起点坐标
+var wy_lock = false;             // 冷却锁：一次滑动没完成前不响应下一次
+var wy_threshold = 40;           // 阈值：小于 40px 算误触
+
+// 渲染：根据 wy_cur 给每张卡片分配状态类
+function wy_render() {
+  wy_cards.forEach(function (c, i) {
+    c.classList.remove('wy-cur', 'wy-left', 'wy-right', 'wy-hide');
+    if (i === wy_cur) c.classList.add('wy-cur');
+    else if (i === wy_cur - 1) c.classList.add('wy-left');
+    else if (i === wy_cur + 1) c.classList.add('wy-right');
+    else c.classList.add('wy-hide');
+  });
+  wy_idxEl.textContent = wy_cur + 1;
+}
+
+function wy_go(dir) {
+  if (wy_lock) return;               // 冷却中，忽略
+  var next = wy_cur + dir;
+  if (next < 0) {
+    wy_hintEl.textContent = '⚠️ 已经是第一张啦，向右滑没用哦';
+    setTimeout(function () { wy_hintEl.textContent = '← 向左滑看下一道 | 向右滑看上一道 →'; }, 1200);
+    return;
+  }
+  if (next >= wy_total) {
+    wy_hintEl.textContent = '⚠️ 已经是最后一张啦，向左滑没用哦';
+    setTimeout(function () { wy_hintEl.textContent = '← 向左滑看下一道 | 向右滑看上一道 →'; }, 1200);
+    return;
+  }
+  wy_lock = true;                    // 加锁，防止快速连滑跳两张
+  wy_cur = next;
+  wy_render();
+  setTimeout(function () { wy_lock = false; }, 300);  // 0.3s 冷却（与过渡动画时长一致）
+}
+
+// 触摸起点
+wy_stage.addEventListener('touchstart', function (e) {
+  var t = e.touches[0];
+  wy_sx = t.clientX; wy_sy = t.clientY;
+}, { passive: true });
+
+// 触摸结束：算横向位移，决定切上一张还是下一张
+wy_stage.addEventListener('touchend', function (e) {
+  var t = e.changedTouches[0];
+  var dx = t.clientX - wy_sx;
+  var dy = t.clientY - wy_sy;
+  // 横向位移必须明显大于纵向，且超过阈值，才算"左右滑"
+  if (Math.abs(dx) < wy_threshold || Math.abs(dx) < Math.abs(dy)) return;
+  if (dx > 0) wy_go(-1);   // 向右滑 → 上一张
+  else wy_go(1);           // 向左滑 → 下一张
+}, { passive: true });
+
+// 被系统打断时不处理
+wy_stage.addEventListener('touchcancel', function () {}, { passive: true });
+
+wy_render();
+</script>
+</body>
+</html>

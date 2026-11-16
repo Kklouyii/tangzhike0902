@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>任务三 · 图片查看器 双指缩放 · 汤智科 24001010902</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { font-family: "Microsoft YaHei", sans-serif; background: #1a1a2e; color: #eee; min-height: 100vh; padding: 20px 14px 50px; }
+  .wy-head { text-align: center; margin-bottom: 14px; }
+  .wy-head h1 { font-size: 20px; }
+  .wy-head .sub { color: #888; font-size: 12px; margin-top: 4px; }
+
+  /* 容器：完全接管手势 */
+  .wy-viewport {
+    width: 100%; max-width: 420px; height: 360px; margin: 0 auto;
+    background: #000; border-radius: 12px; overflow: hidden;
+    position: relative; touch-action: none;
+    user-select: none; -webkit-touch-callout: none;
+  }
+  .wy-img {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    object-fit: contain; pointer-events: none;
+    transform-origin: 0 0;   /* ★ 关键：以左上角为基准，配合 translate 实现"以两指中点缩放不跳" */
+    will-change: transform;
+  }
+  .wy-tip {
+    position: absolute; bottom: 10px; left: 0; right: 0; text-align: center;
+    font-size: 12px; color: rgba(255,255,255,.85); pointer-events: none;
+    background: rgba(0,0,0,.4); padding: 4px 8px; border-radius: 4px; margin: 0 12px;
+  }
+  .wy-info {
+    max-width: 420px; margin: 14px auto 0; text-align: center;
+    font-size: 13px; color: #aab;
+  }
+  .wy-info b { color: #7ee0a8; }
+  .wy-back { text-align: center; margin-top: 24px; font-size: 13px; }
+  .wy-back a { color: #60a5fa; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<div class="wy-head">
+  <h1>🖼️ 图片查看器</h1>
+  <p class="sub">任务三 · 双指缩放 1~4x · 双击 1x/2x · 放大后可拖动</p>
+</div>
+
+<div class="wy-viewport" id="wyView">
+  <img class="wy-img" id="wyImg" src="swiper-imgs/adora_1.jpg" alt="爱达·魔都号">
+  <div class="wy-tip" id="wyTip">双指缩放请用手机打开 · 双击在 1x / 2x 切换</div>
+</div>
+
+<div class="wy-info">当前缩放：<b id="wyScale">1.00</b> x</div>
+
+<div class="wy-back"><a href="mobile-events-lesson.html">← 返回课堂页</a></div>
+
+<script>
+// 任务三：图片查看器（双指缩放 + 双击 + 拖动）
+// 姓名：汤智科  学号：24001010902  命名前缀：wy_
+// "缩放不跳"原理：transform-origin 设为左上角，缩放时用公式
+//   translate = midpoint - (midpoint - oldTranslate) * (newScale / oldScale)
+// 让两指中点在图片上的对应点保持不动。
+var wy_view = document.getElementById('wyView');
+var wy_img = document.getElementById('wyImg');
+var wy_scaleEl = document.getElementById('wyScale');
+var wy_tipEl = document.getElementById('wyTip');
+
+var wy_scale = 1;           // 当前缩放
+var wy_tx = 0, wy_ty = 0;   // 当前位移
+var wy_MIN = 1, wy_MAX = 4;
+
+// 应用变换
+function wy_apply() {
+  wy_img.style.transform = 'translate(' + wy_tx + 'px,' + wy_ty + 'px) scale(' + wy_scale + ')';
+  wy_scaleEl.textContent = wy_scale.toFixed(2);
+}
+
+// 边界限制：缩放后图片比容器大时，不能拖出边界（四边都不能露出黑边）
+function wy_clamp() {
+  if (wy_scale <= 1) { wy_tx = 0; wy_ty = 0; return; }
+  var w = wy_view.clientWidth, h = wy_view.clientHeight;
+  var sw = w * wy_scale, sh = h * wy_scale;
+  var maxX = (sw - w) / 2, maxY = (sh - h) / 2;
+  wy_tx = Math.max(-maxX, Math.min(maxX, wy_tx));
+  wy_ty = Math.max(-maxY, Math.min(maxY, wy_ty));
+}
+
+function wy_dist(t1, t2) {
+  return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+}
+
+// ── 触摸状态 ──
+var wy_mode = 0;              // 0 无, 1 单指拖动, 2 双指缩放
+var wy_lastX = 0, wy_lastY = 0;
+var wy_initDist = 0, wy_initScale = 1;
+var wy_initTx = 0, wy_initTy = 0;
+var wy_midX = 0, wy_midY = 0; // 两指中点（相对容器）
+var wy_lastTap = 0;
+
+function wy_midpoint(t1, t2, rect) {
+  return { x: (t1.clientX + t2.clientX) / 2 - rect.left, y: (t1.clientY + t2.clientY) / 2 - rect.top };
+}
+
+wy_view.addEventListener('touchstart', function (e) {
+  var rect = wy_view.getBoundingClientRect();
+  if (e.touches.length === 1) {
+    wy_mode = 1;
+    wy_lastX = e.touches[0].clientX;
+    wy_lastY = e.touches[0].clientY;
+  } else if (e.touches.length >= 2) {
+    wy_mode = 2;
+    wy_initDist = wy_dist(e.touches[0], e.touches[1]);
+    wy_initScale = wy_scale;
+    wy_initTx = wy_tx; wy_initTy = wy_ty;
+    var m = wy_midpoint(e.touches[0], e.touches[1], rect);
+    wy_midX = m.x; wy_midY = m.y;
+  }
+}, { passive: true });
+
+wy_view.addEventListener('touchmove', function (e) {
+  e.preventDefault();   // 阻止整页缩放/滚动
+  var rect = wy_view.getBoundingClientRect();
+
+  if (wy_mode === 1 && e.touches.length === 1 && wy_scale > 1) {
+    // 单指拖动（仅放大后）
+    wy_tx += e.touches[0].clientX - wy_lastX;
+    wy_ty += e.touches[0].clientY - wy_lastY;
+    wy_lastX = e.touches[0].clientX;
+    wy_lastY = e.touches[0].clientY;
+    wy_clamp();
+    wy_apply();
+  } else if (wy_mode === 2 && e.touches.length >= 2) {
+    // 双指缩放
+    var d = wy_dist(e.touches[0], e.touches[1]);
+    var newScale = Math.max(wy_MIN, Math.min(wy_MAX, wy_initScale * (d / wy_initDist)));
+    // ★ 核心：让两指中点对应的图片点保持不动
+    var ratio = newScale / wy_initScale;
+    wy_tx = wy_midX - (wy_midX - wy_initTx) * ratio;
+    wy_ty = wy_midY - (wy_midY - wy_initTy) * ratio;
+    wy_scale = newScale;
+    wy_clamp();
+    wy_apply();
+  }
+}, { passive: false });
+
+wy_view.addEventListener('touchend', function (e) {
+  if (e.touches.length === 0) {
+    // 全部抬手：判断双击
+    if (wy_mode === 1) {
+      var now = Date.now();
+      if (now - wy_lastTap < 300) {
+        // 双击：在 1x 与 2x 之间切换
+        wy_scale = wy_scale > 1 ? 1 : 2;
+        wy_tx = 0; wy_ty = 0;
+        wy_img.style.transition = 'transform .25s ease';
+        wy_apply();
+        setTimeout(function () { wy_img.style.transition = ''; }, 260);
+        wy_lastTap = 0;
+      } else {
+        wy_lastTap = now;
+      }
+    }
+    wy_mode = 0;
+  } else if (e.touches.length === 1) {
+    // 从双指变成单指：切换到拖动模式
+    wy_mode = 1;
+    wy_lastX = e.touches[0].clientX;
+    wy_lastY = e.touches[0].clientY;
+  }
+}, { passive: true });
+
+wy_view.addEventListener('touchcancel', function () { wy_mode = 0; }, { passive: true });
+
+// 旋转屏幕时重新限制边界
+window.addEventListener('resize', function () { wy_clamp(); wy_apply(); });
+
+wy_apply();
+</script>
+</body>
+</html>
