@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>任务四 · 摇一摇抽菜谱 · 汤智科 24001010902</title>
+<title>任务四 · 摇一摇 / 倾斜视差 · 汤智科 24001010902</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
@@ -11,16 +11,30 @@
     background: linear-gradient(135deg, #667eea, #764ba2);
     color: #fff; min-height: 100vh; padding: 30px 18px 50px;
   }
-  .wy-head { text-align: center; margin-bottom: 26px; }
+  .wy-head { text-align: center; margin-bottom: 20px; }
   .wy-head h1 { font-size: 24px; }
   .wy-head .sub { color: rgba(255,255,255,.8); font-size: 13px; margin-top: 6px; }
+
+  /* A/B 方案切换 */
+  .wy-tabs {
+    max-width: 380px; margin: 0 auto 16px; display: flex; gap: 8px;
+    background: rgba(255,255,255,.15); padding: 5px; border-radius: 12px;
+  }
+  .wy-tab {
+    flex: 1; text-align: center; padding: 9px 0; border-radius: 9px;
+    font-size: 13px; color: rgba(255,255,255,.8); cursor: pointer; user-select: none;
+  }
+  .wy-tab.wy-on { background: #fff; color: #764ba2; font-weight: 600; }
 
   .wy-box {
     max-width: 380px; margin: 0 auto; background: rgba(255,255,255,.12);
     border: 1px solid rgba(255,255,255,.25); border-radius: 16px;
-    padding: 30px 22px; text-align: center; backdrop-filter: blur(8px);
+    padding: 26px 22px; text-align: center; backdrop-filter: blur(8px);
   }
-  .wy-phone { font-size: 80px; display: block; margin-bottom: 10px; transition: transform .15s; }
+  .wy-panel { display: none; }
+  .wy-panel.wy-on { display: block; }
+
+  .wy-phone { font-size: 72px; display: block; margin-bottom: 8px; transition: transform .15s; }
   .wy-phone.wy-shake { animation: wy_shake .4s ease; }
   @keyframes wy_shake {
     0%,100% { transform: rotate(0); }
@@ -31,37 +45,85 @@
   }
 
   .wy-btn {
-    display: inline-block; padding: 12px 28px; background: #fff; color: #764ba2;
-    border: none; border-radius: 999px; font-size: 15px; font-weight: 600;
-    margin-top: 16px; cursor: pointer;
+    display: inline-block; padding: 11px 26px; background: #fff; color: #764ba2;
+    border: none; border-radius: 999px; font-size: 14px; font-weight: 600;
+    margin-top: 14px; cursor: pointer;
   }
   .wy-btn:active { transform: scale(.96); }
   .wy-btn.ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.6); }
 
   .wy-result {
-    margin-top: 24px; min-height: 90px;
+    margin-top: 20px; min-height: 88px;
     background: rgba(255,255,255,.95); color: #2c3e50;
-    border-radius: 12px; padding: 18px; text-align: left;
+    border-radius: 12px; padding: 16px; text-align: left;
     opacity: 0; transform: translateY(10px); transition: all .3s ease;
   }
   .wy-result.wy-show { opacity: 1; transform: translateY(0); }
-  .wy-result h3 { color: #1d4ed8; font-size: 18px; margin-bottom: 6px; }
+  .wy-result h3 { color: #1d4ed8; font-size: 17px; margin-bottom: 5px; }
   .wy-result p { font-size: 13px; line-height: 1.7; color: #4a5568; }
 
-  .wy-msg { font-size: 13px; color: rgba(255,255,255,.85); margin-top: 14px; min-height: 20px; }
-  .wy-status { font-size: 12px; color: rgba(255,255,255,.6); margin-top: 10px; }
-  .wy-back { text-align: center; margin-top: 28px; font-size: 13px; }
+  .wy-msg { font-size: 13px; color: rgba(255,255,255,.85); margin-top: 12px; min-height: 20px; }
+  .wy-status { font-size: 12px; color: rgba(255,255,255,.6); margin-top: 8px; }
+
+  /* ── 倾斜视差舞台 ── */
+  .wy-scene {
+    position: relative; height: 260px; border-radius: 12px; overflow: hidden;
+    background: radial-gradient(circle at 50% 30%, #2b1b52, #120a24 70%);
+    perspective: 800px; touch-action: none; user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .wy-layer {
+    position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    will-change: transform; transition: transform .08s linear;
+  }
+  .wy-layer .wy-orb {
+    border-radius: 50%; box-shadow: 0 0 40px rgba(255,255,255,.25) inset, 0 0 30px rgba(120,180,255,.35);
+  }
+  .wy-layer.l1 .wy-orb { width: 110px; height: 110px; background: radial-gradient(circle at 35% 30%, #ffe9a8, #f0a70a); }
+  .wy-layer.l2 .wy-orb { width: 74px; height: 74px; background: radial-gradient(circle at 35% 30%, #b7f5d8, #2e9e6b); }
+  .wy-layer.l3 .wy-orb { width: 54px; height: 54px; background: radial-gradient(circle at 35% 30%, #cfe1ff, #3b82f6); }
+  .wy-layer.l4 .wy-orb { width: 34px; height: 34px; background: radial-gradient(circle at 35% 30%, #f8c8ff, #a855f7); }
+  .wy-layer.l1 { transform: translate(0px, 0px); }
+  /* 每层初始错位，避免重叠 */
+  .wy-layer.l2 { align-items: flex-start; justify-content: flex-end; padding: 34px 40px; }
+  .wy-layer.l3 { align-items: flex-end; justify-content: flex-start; padding: 30px 44px; }
+  .wy-layer.l4 { align-items: flex-start; justify-content: flex-start; padding: 30px 46px; }
+
+  .wy-grid-tip {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .wy-axis {
+    position: absolute; left: 10px; bottom: 8px; font-size: 11px;
+    color: rgba(255,255,255,.65); line-height: 1.6; font-family: Consolas, monospace;
+    background: rgba(0,0,0,.35); padding: 5px 9px; border-radius: 6px;
+  }
+  .wy-scene-hint {
+    position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+    font-size: 11px; color: rgba(255,255,255,.7); white-space: nowrap;
+  }
+
+  .wy-back { text-align: center; margin-top: 26px; font-size: 13px; }
   .wy-back a { color: #fff; text-decoration: none; opacity: .8; }
 </style>
 </head>
 <body>
 
 <div class="wy-head">
-  <h1>📳 摇一摇 · 抽今日菜谱</h1>
-  <p class="sub">任务四 · devicemotion 加速度 · 阈值 18 · 冷却 1.5s</p>
+  <h1>📳 设备传感器</h1>
+  <p class="sub">任务四 · A 摇一摇(devicemotion) / B 倾斜视差(deviceorientation)</p>
 </div>
 
-<div class="wy-box">
+<div class="wy-tabs">
+  <div class="wy-tab wy-on" id="wyTabA">A · 摇一摇抽菜谱</div>
+  <div class="wy-tab" id="wyTabB">B · 倾斜视差</div>
+</div>
+
+<!-- ══════════ A 摇一摇 ══════════ -->
+<div class="wy-box wy-panel wy-on" id="wyPanelA">
   <span class="wy-phone" id="wyPhone">📱</span>
   <div>摇动手机，随机抽一道菜</div>
   <button class="wy-btn ghost" id="wyPermBtn" style="display:none;">点此开启传感器权限</button>
@@ -71,11 +133,37 @@
   <div class="wy-result" id="wyResult"></div>
 </div>
 
+<!-- ══════════ B 倾斜视差 ══════════ -->
+<div class="wy-box wy-panel" id="wyPanelB">
+  <div class="wy-scene" id="wyScene">
+    <div class="wy-grid-tip"></div>
+    <div class="wy-scene-hint">左右倾斜手机，四层圆球以不同幅度位移</div>
+    <div class="wy-layer l1" id="wyL1"><div class="wy-orb"></div></div>
+    <div class="wy-layer l2" id="wyL2"><div class="wy-orb"></div></div>
+    <div class="wy-layer l3" id="wyL3"><div class="wy-orb"></div></div>
+    <div class="wy-layer l4" id="wyL4"><div class="wy-orb"></div></div>
+    <div class="wy-axis" id="wyAxis">γ 左右: —<br>β 前后: —<br>α 朝向: —</div>
+  </div>
+  <button class="wy-btn ghost" id="wyOrientPerm" style="display:none;">点此开启陀螺仪权限</button>
+  <button class="wy-btn" id="wySimBtn">开启模拟倾斜（无传感器时）</button>
+  <div class="wy-msg" id="wyOMsg">左右倾斜手机 → 四层圆球按深度以不同幅度移动</div>
+  <div class="wy-status" id="wyOStatus">状态：等待陀螺仪数据</div>
+  <div class="wy-result wy-show" style="text-align:left;">
+    <h3>倾斜视差原理</h3>
+    <p>① 监听 <b>deviceorientation</b> 拿到 α(朝向)、β(前后倾斜)、γ(左右倾斜)；<br>
+       ② 每层给一个深度系数 depth（近大远小），<b>translateX = γ × depth × k</b>；<br>
+       ③ 加上 <b>transition</b> 做平滑，避免数据抖动；<br>
+       ④ 无传感器时有模拟倾斜兜底，不做成白屏。</p>
+  </div>
+</div>
+
 <div class="wy-back"><a href="mobile-events-lesson.html">← 返回课堂页</a></div>
 
 <script>
-// 任务四：摇一摇抽菜谱
+// 任务四：设备传感器（A 摇一摇 + B 倾斜视差）
 // 姓名：汤智科  学号：24001010902  命名前缀：wy_
+
+/* ══════════ A · 摇一摇抽菜谱 ══════════ */
 var wy_recipes = [
   { name: '红烧肉', desc: '五花肉焯水，炒糖色，加生抽老抽小火慢炖 1 小时，肥而不腻入口即化。' },
   { name: '番茄炒蛋', desc: '鸡蛋打散炒盛出，番茄炒出汁加糖，倒回鸡蛋翻匀，国民第一下饭菜。' },
@@ -92,8 +180,7 @@ var wy_result = document.getElementById('wyResult');
 var wy_permBtn = document.getElementById('wyPermBtn');
 var wy_fallbackBtn = document.getElementById('wyFallbackBtn');
 
-var wy_cooling = false;       // 冷却锁
-var wy_supported = false;
+var wy_cooling = false;
 var wy_lastShake = 0;
 
 function wy_showRecipe() {
@@ -108,7 +195,7 @@ function wy_showRecipe() {
 function wy_onShake() {
   if (wy_cooling) return;
   var now = Date.now();
-  if (now - wy_lastShake < 1500) return;     // 1.5 秒冷却
+  if (now - wy_lastShake < 1500) return;      // 1.5 秒冷却
   wy_lastShake = now;
   wy_cooling = true;
   wy_status.textContent = '状态：摇动中…';
@@ -116,22 +203,20 @@ function wy_onShake() {
   setTimeout(function () { wy_cooling = false; wy_status.textContent = '状态：就绪，继续摇'; }, 1500);
 }
 
-// 处理 devicemotion 事件
 function wy_handleMotion(e) {
   var a = e.accelerationIncludingGravity;
   if (!a) return;
-  // 合成加速度（含重力），摇动时会远大于静止的 9.8
-  var mag = Math.hypot(a.x || 0, a.y || 0, a.z || 0);
+  var mag = Math.hypot(a.x || 0, a.y || 0, a.z || 0);   // 静止约 9.8，摇动时远超
   if (mag > 18) wy_onShake();
 }
 
-// iOS 13+ 需要用户点击后申请权限
-function wy_requestPermission() {
+function wy_requestMotionPermission() {
   if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
     DeviceMotionEvent.requestPermission().then(function (state) {
       if (state === 'granted') {
-        wy_startListen();
+        window.addEventListener('devicemotion', wy_handleMotion);
         wy_permBtn.style.display = 'none';
+        wy_status.textContent = '状态：就绪，摇动手机';
         wy_msg.textContent = '权限已开启，摇动手机试试';
       } else {
         wy_msg.textContent = '权限被拒绝，可使用下方按钮抽取';
@@ -140,30 +225,169 @@ function wy_requestPermission() {
   }
 }
 
-function wy_startListen() {
-  wy_supported = true;
-  window.addEventListener('devicemotion', wy_handleMotion);
-  wy_status.textContent = '状态：就绪，摇动手机';
-  wy_msg.textContent = '传感器已就绪';
-}
-
-// 检测是否支持 devicemotion
 if (window.DeviceMotionEvent) {
   if (typeof DeviceMotionEvent.requestPermission === 'function') {
-    // iOS 13+：显示权限按钮
     wy_permBtn.style.display = 'inline-block';
     wy_msg.textContent = 'iOS 设备请先点击"开启传感器权限"';
-    wy_permBtn.addEventListener('click', wy_requestPermission);
+    wy_permBtn.addEventListener('click', wy_requestMotionPermission);
   } else {
-    wy_startListen();
+    window.addEventListener('devicemotion', wy_handleMotion);
+    wy_status.textContent = '状态：就绪，摇动手机';
     wy_msg.textContent = '摇动手机试试吧';
   }
 } else {
   wy_msg.textContent = '当前设备不支持加速度传感器，请用手机打开';
 }
-
-// 降级按钮：不支持或没权限时手动抽
 wy_fallbackBtn.addEventListener('click', wy_showRecipe);
+
+/* ══════════ B · 倾斜视差 ══════════ */
+var wy_scene = document.getElementById('wyScene');
+var wy_axis = document.getElementById('wyAxis');
+var wy_omsg = document.getElementById('wyOMsg');
+var wy_ostatus = document.getElementById('wyOStatus');
+var wy_orientPerm = document.getElementById('wyOrientPerm');
+var wy_simBtn = document.getElementById('wySimBtn');
+
+var wy_layers = [
+  { el: document.getElementById('wyL1'), depth: 34 },  // 最深，位移最大
+  { el: document.getElementById('wyL2'), depth: 22 },
+  { el: document.getElementById('wyL3'), depth: 13 },
+  { el: document.getElementById('wyL4'), depth: 7 }    // 最浅，位移最小
+];
+
+var wy_baseBeta = null;   // 首次数据的 β 作为基准（手机持握角度）
+var wy_gotOrient = false; // 是否收到过真实陀螺仪数据
+var wy_simOn = false;
+
+// 把 β、γ 映射成四层位移
+function wy_parallax(gamma, beta) {
+  if (wy_baseBeta === null) wy_baseBeta = beta;
+  var dy = Math.max(-20, Math.min(20, (beta - wy_baseBeta) / 2));
+  var dx = Math.max(-30, Math.min(30, gamma / 1.6));
+  wy_layers.forEach(function (L) {
+    L.el.style.transform = 'translate(' + (dx * L.depth / 10) + 'px,' + (dy * L.depth / 10) + 'px)';
+  });
+}
+
+// 真实陀螺仪数据
+function wy_handleOrient(e) {
+  if (e.gamma === null && e.beta === null) return;
+  wy_gotOrient = true;
+  wy_simBtn.style.display = 'none';
+  if (!wy_simOn) {
+    wy_ostsafe();
+    wy_parallax(e.gamma || 0, e.beta || 0);
+  }
+  wy_axis.innerHTML = 'γ 左右: ' + (e.gamma || 0).toFixed(1) + '°<br>' +
+                      'β 前后: ' + (e.beta || 0).toFixed(1) + '°<br>' +
+                      'α 朝向: ' + (e.alpha || 0).toFixed(1) + '°';
+}
+
+function wy_ostsafe() {
+  wy_ostatus.textContent = '状态：陀螺仪已就绪，倾斜手机试试';
+  wy_omsg.textContent = '左右倾斜手机 → 四层圆球按深度以不同幅度移动';
+}
+
+// iOS 13+ 权限申请
+function wy_requestOrientPermission() {
+  if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+    DeviceOrientationEvent.requestPermission().then(function (state) {
+      if (state === 'granted') {
+        window.addEventListener('deviceorientation', wy_handleOrient);
+        wy_orientPerm.style.display = 'none';
+        wy_ostsafe();
+      } else {
+        wy_omsg.textContent = '权限被拒绝，可开启模拟倾斜体验效果';
+        wy_ostatus.textContent = '状态：无权限';
+      }
+    }).catch(function () {
+      wy_omsg.textContent = '权限申请失败，可开启模拟倾斜体验效果';
+    });
+  }
+}
+
+// 模拟倾斜：在场景里拖动/移动鼠标，用坐标偏移模拟 γ β
+function wy_enableSim() {
+  wy_simOn = true;
+  wy_baseBeta = null;
+  wy_ostatus.textContent = '状态：模拟倾斜中（在方块内移动手指/鼠标）';
+  wy_omsg.textContent = '在场景里左右移动手指，模拟手机倾斜';
+  wy_simBtn.textContent = '关闭模拟倾斜';
+
+  function simAt(clientX, clientY) {
+    var r = wy_scene.getBoundingClientRect();
+    var ratioX = (clientX - r.left) / r.width;       // 0~1
+    var ratioY = (clientY - r.top) / r.height;
+    var gamma = (ratioX - 0.5) * 90;                  // 模拟 -45 ~ 45 度
+    var beta = (ratioY - 0.5) * 60 + 45;              // 模拟持握角度
+    wy_baseBeta = 45;
+    wy_parallax(gamma, beta);
+    wy_axis.innerHTML = 'γ 左右: ' + gamma.toFixed(1) + '°(模拟)<br>' +
+                        'β 前后: ' + beta.toFixed(1) + '°(模拟)<br>' +
+                        'α 朝向: —(模拟)';
+  }
+
+  wy_scene.onmousemove = function (e) { simAt(e.clientX, e.clientY); };
+  wy_scene.ontouchmove = function (e) {
+    e.preventDefault();
+    simAt(e.touches[0].clientX, e.touches[0].clientY);
+  };
+  wy_scene.onmouseleave = null;
+}
+
+function wy_disableSim() {
+  wy_simOn = false;
+  wy_scene.onmousemove = null;
+  wy_scene.ontouchmove = null;
+  wy_simBtn.textContent = '开启模拟倾斜（无传感器时）';
+  wy_ostatus.textContent = wy_gotOrient ? '状态：陀螺仪已就绪，倾斜手机试试' : '状态：等待陀螺仪数据';
+}
+
+wy_simBtn.addEventListener('click', function () {
+  if (wy_simOn) wy_disableSim(); else wy_enableSim();
+});
+
+// 初始化：检测陀螺仪支持
+if (window.DeviceOrientationEvent) {
+  if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+    wy_orientPerm.style.display = 'inline-block';
+    wy_omsg.textContent = 'iOS 设备请先点击"开启陀螺仪权限"';
+    wy_orientPerm.addEventListener('click', wy_requestOrientPermission);
+  } else {
+    window.addEventListener('deviceorientation', wy_handleOrient);
+    // 600ms 内没数据 → 说明没有陀螺仪（多为电脑），给模拟入口
+    setTimeout(function () {
+      if (!wy_gotOrient) {
+        wy_omsg.textContent = '当前设备暂无陀螺仪数据，可点击下方按钮用模拟倾斜体验';
+        wy_ostatus.textContent = '状态：无陀螺仪数据';
+      }
+    }, 600);
+  }
+} else {
+  wy_omsg.textContent = '当前设备不支持陀螺仪，可开启模拟倾斜体验';
+  wy_ostatus.textContent = '状态：不支持';
+}
+
+/* ══════════ A/B 面板切换 ══════════ */
+var wy_tabA = document.getElementById('wyTabA');
+var wy_tabB = document.getElementById('wyTabB');
+var wy_panelA = document.getElementById('wyPanelA');
+var wy_panelB = document.getElementById('wyPanelB');
+
+function wy_switch(which) {
+  var isA = which === 'A';
+  wy_tabA.classList.toggle('wy-on', isA);
+  wy_tabB.classList.toggle('wy-on', !isA);
+  wy_panelA.classList.toggle('wy-on', isA);
+  wy_panelB.classList.toggle('wy-on', !isA);
+  // 切换后重算一次视差基准，避免隐藏时尺寸为 0 导致错位
+  if (!isA) {
+    wy_baseBeta = null;
+    wy_layers.forEach(function (L) { L.el.style.transform = 'translate(0,0)'; });
+  }
+}
+wy_tabA.addEventListener('click', function () { wy_switch('A'); });
+wy_tabB.addEventListener('click', function () { wy_switch('B'); });
 </script>
 </body>
 </html>

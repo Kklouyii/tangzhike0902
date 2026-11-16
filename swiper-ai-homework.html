@@ -399,7 +399,11 @@
     </details>
     <details class="pr"><summary>2026-11-16 · 移动端触摸事件课堂 · 四任务</summary>
       <div class="pr-text">https://spontaneous-valkyrie-4e4229.netlify.app/mobile-events-lesson</div>
-      <div class="pr-note">参照该课堂页复刻移动端触摸事件教学页并实现全部任务：mobile-events-lesson.html（8 节内容 + 事件探针/方向识别/长按双击 3 个可交互演示）；mobile-gesture.html（任务二 4 道美食卡片左右滑，阈值 40px，pan-y，300ms 冷却）；mobile-zoom.html（任务三双指缩放 1~4x，以两指中点为基准保证不跳，双击 1x/2x，放大拖动）；mobile-sensor.html（任务四摇一摇抽菜谱，devicemotion 阈值 18，1.5s 冷却，iOS 权限按钮，降级方案）。命名前缀 wy_。</div>
+      <div class="pr-note">参照该课堂页复刻移动端触摸事件教学页并实现全部任务：mobile-events-lesson.html（8 节内容 + 事件探针/方向识别/长按双击 3 个可交互演示）；mobile-gesture.html（任务二 4 道美食卡片左右滑，阈值 40px，pan-y，300ms 冷却）；mobile-zoom.html（任务三双指缩放 1~4x，以两指中点为基准保证不跳，双击 1x/2x，放大拖动）；mobile-sensor.html（任务四 A 摇一摇 devicemotion 阈值 18 + B 倾斜视差 deviceorientation 四层深度 34/22/13/7，均带 iOS 权限与降级）。命名前缀 wy_。</div>
+    </details>
+    <details class="pr"><summary>2026-11-16 · 补充任务四 B 方案：倾斜视差</summary>
+      <div class="pr-text">倾斜视差没有实现</div>
+      <div class="pr-note">mobile-sensor.html 由单一摇一摇改为 A/B 双方案页签：B 监听 deviceorientation 取 γ/β/α，四层圆球按深度系数 34/22/13/7 以不同幅度 translate（近层动得多、远层动得少），CSS transition 平滑；iOS 13+ 走 requestPermission；600ms 无数据判定无陀螺仪并给出"模拟倾斜"兜底（场景内鼠标/手指坐标模拟 γ β）。已用 node 验证公式：γ=30 时四层位移分别为 63.8 / 41.3 / 24.4 / 13.1px，层次差明显。</div>
     </details>
   </div>
 
