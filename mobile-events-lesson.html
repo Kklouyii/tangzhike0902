@@ -51,6 +51,12 @@
   .warn { background: #fff5f5; border-left: 3px solid #e05252; padding: 10px 14px; margin: 10px 0; border-radius: 0 8px 8px 0; color: #8a2a2a; font-size: 13.5px; }
   .must { background: #fff8e6; border-left: 3px solid #f0a70a; padding: 10px 14px; margin: 10px 0; border-radius: 0 8px 8px 0; color: #6b5a2a; font-size: 13.5px; }
 
+  /* 演示视频 */
+  .wy-video {
+    width: 100%; display: block; border-radius: 10px; background: #000;
+    box-shadow: 0 4px 16px rgba(20,30,60,.15); max-height: 70vh;
+  }
+
   /* 演示区通用 */
   .demo-box { border: 1px dashed #c9d6ee; border-radius: 10px; padding: 14px; margin: 12px 0; background: #f8fafd; }
   .demo-title { font-size: 13px; color: #1d4ed8; margin-bottom: 10px; }
@@ -302,6 +308,17 @@ el.addEventListener('touchstart', function () { wy_lastDist = 0; }, { passive: t
     </div>
 
     <div class="must">🧭 <b>提交要求：</b>4 个任务按星级选做（至少完成 ⭐⭐ 两关），提交时附上①运行截图（手机或设备模式）②遇到的一个坑与解决办法 ③本次使用的 AI 提示词记录。</div>
+  </div>
+
+  <!-- 演示视频 -->
+  <div class="card">
+    <h2>课堂演示视频 <span class="tag">真实手机操作录屏</span></h2>
+    <p class="lead">上面讲的触摸事件、手势识别、缩放与传感器效果，这段视频里是真机跑出来的样子，可以直接点开看。</p>
+    <video class="wy-video" id="wyDemoVideo" controls playsinline preload="metadata" controlslist="nodownload">
+      <source src="mobile-imgs/demo.mp4" type="video/mp4">
+      你的浏览器不支持 video 标签，请下载 mobile-imgs/demo.mp4 观看。
+    </video>
+    <p class="hint" style="font-size:12px;color:#7a869c;margin-top:8px;">手机端建议横屏观看；iOS/安卓默认全屏按钮在右下角。</p>
   </div>
 
   <!-- 8. 评分 -->
