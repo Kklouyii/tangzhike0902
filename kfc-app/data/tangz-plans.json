@@ -1,0 +1,12 @@
+{
+  "dashen": [
+    { "name": "月卡", "desc": "权益焕新\n自在点实在值", "price": "19", "origin": "", "badge": "" },
+    { "name": "季卡", "desc": "权益焕新\n自在点实在值", "price": "30", "origin": "38", "badge": "低至13元/月" },
+    { "name": "年卡", "desc": "权益焕新\n自在点实在值", "price": "100", "origin": "108", "badge": "低至9元/月" }
+  ],
+  "coffee": [
+    { "name": "咖啡卡·30天", "desc": "每天一杯\n自由自在", "price": "19", "origin": "", "badge": "" },
+    { "name": "咖啡卡·90天", "desc": "每天一杯\n自由自在", "price": "49", "origin": "57", "badge": "低至17元/月" },
+    { "name": "咖啡卡·365天", "desc": "每天一杯\n自由自在", "price": "99", "origin": "231", "badge": "低至8元/月" }
+  ]
+}

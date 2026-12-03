@@ -1,0 +1,20 @@
+{
+  "store": "大连东软",
+  "modeTag": "自取",
+  "modeNote": "尽快取餐",
+  "waitOrders": 2,
+  "waitMinutes": 7,
+  "phone": "18167565146",
+  "item": {
+    "name": "疯狂店长餐 3件套",
+    "price": 14.9,
+    "origin": 37.6,
+    "img": "images/tangz-food-burger1.jpg",
+    "subs": ["x1 香辣鸡腿堡", "x1 黄金鸡块 3块装", "x1 百事可乐(中冰)"]
+  },
+  "recommends": [
+    { "name": "红运山楂饮（大）", "price": 3, "origin": 13, "img": "images/tangz-food-hawthorn.jpg" },
+    { "name": "桂花酸梅汤（大）", "price": 3, "origin": 12, "img": "images/tangz-food-plum.jpg" },
+    { "name": "醇香土豆泥", "price": 6, "origin": 7.5, "img": "images/tangz-food-mash.jpg" }
+  ]
+}

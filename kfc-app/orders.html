@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!-- ============================================
+  页面: 肯德基APP - 我的订单(三级内容页)
+  学生: 汤智科  学号: 24001010902
+  课程: 高级网页设计I 期末作品(仿肯德基手机APP, 仅供学习)
+  布局选择器: tangz_odTabs / tangz_odList
+============================================ -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>24001010902 汤智科 - 肯德基APP - 我的订单</title>
+  <link rel="stylesheet" href="css/tangz.css">
+</head>
+<body data-page="orders">
+<div class="tangz-app">
+
+  <div class="tangz-statusbar">
+    <span>15:03</span>
+    <span class="tangz-sb-right"><i>4G</i><i>5G</i><span class="tangz-sb-batt">52</span></span>
+  </div>
+
+  <header class="tangz-subhead">
+    <a class="tangz-back" href="member.html" aria-label="返回">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2.2"><path d="M15 4 L7 12 L15 20" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <h1>我的订单</h1>
+  </header>
+
+  <!-- 品牌 Tab (布局选择器: tangz_odTabs) -->
+  <nav class="tangz-od-tabs">
+    <button class="tangz-od-tab tangz-od-tab-active" data-brand="all">全部</button>
+    <button class="tangz-od-tab" data-brand="kfc">肯德基</button>
+    <button class="tangz-od-tab" data-brand="coffee">肯悦咖啡</button>
+    <button class="tangz-od-tab" data-brand="light">肯律轻食</button>
+    <span class="tangz-od-vip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="1.8"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 10.5 L12 14.5 L16 10.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+  </nav>
+
+  <!-- 订单列表 (fetch 渲染, 布局选择器: tangz_odList) -->
+  <main id="tangz_odList"></main>
+
+  <p class="tangz-od-foot">如需查询之前的订单信息,请联系在线客服</p>
+</div>
+
+<script src="js/tangz-data.js"></script>
+<script src="js/tangz.js"></script>
+</body>
+</html>

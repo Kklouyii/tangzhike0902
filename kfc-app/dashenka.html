@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<!-- ============================================
+  页面: 肯德基APP - 大神卡/付费会员(二级页面)
+  学生: 汤智科  学号: 24001010902
+  课程: 高级网页设计I 
+  布局选择器: tangz_header / tangz_main / tangz_footer / tangz_nav
+============================================ -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>24001010902 汤智科 - 肯德基APP - 大神卡</title>
+  <link rel="stylesheet" href="css/tangz.css">
+</head>
+<body data-page="dashen">
+<div class="tangz-app">
+
+  <!-- 头部 -->
+  <header id="tangz_header" class="tangz-ds-head">
+    <button class="tangz-ds-back" onclick="history.length>1?history.back():location.href='index.html'">‹</button>
+    <h1>付费会员</h1>
+    <span class="tangz-ds-city">
+      <svg viewBox="0 0 24 24" fill="#e2231a"><path d="M12 22s-7.5-6.6-7.5-11.7A7.5 7.5 0 0 1 12 3a7.5 7.5 0 0 1 7.5 7.3C19.5 15.4 12 22 12 22z"/><circle cx="12" cy="10" r="2.8" fill="#fff"/></svg>
+      上海市<i style="font-style:normal;color:#999;font-size:10px;">▾</i>
+    </span>
+  </header>
+
+  <!-- 主体 (布局选择器: tangz_main) -->
+  <main id="tangz_main">
+    <!-- 用户信息 -->
+    <section class="tangz-ds-user">
+      <img src="images/tangz-avatar.jpg" alt="用户头像">
+      <p>遛娃的土豆泥(181****5146)<span>您当前尚未开通，购买后立享权益</span></p>
+    </section>
+
+    <!-- Tab切换 -->
+    <div class="tangz-ds-tabs">
+      <button class="tangz-ds-tab tangz-tab-active" data-kind="dashen">大神卡</button>
+      <button class="tangz-ds-tab" data-kind="coffee">咖啡卡</button>
+    </div>
+
+    <!-- 会员大卡 -->
+    <section class="tangz-ds-cardwrap">
+      <div class="tangz-ds-card">
+        <svg class="tangz-ds-crown" viewBox="0 0 200 160" fill="none" stroke="#f0d9a8" stroke-width="9" stroke-linejoin="round" aria-hidden="true">
+          <path d="M30 118 L30 58 L66 90 L100 28 L134 90 L170 58 L170 118 Z"/>
+          <rect x="30" y="128" width="140" height="14" rx="7"/>
+        </svg>
+        <div class="tangz-ds-cardtop">尊享 <b>WOW会员</b></div>
+        <h2>大神卡</h2>
+        <span class="tangz-ds-year">2026</span>
+      </div>
+    </section>
+
+    <!-- 套餐选择 (fetch 渲染) -->
+    <div class="tangz-ds-plans" id="tangz_dsPlans"></div>
+
+    <div class="tangz-ds-dots"><span></span><span></span><span></span></div>
+
+    <!-- 页脚 (布局选择器: tangz_footer) -->
+    <footer id="tangz_footer">
+      24001010902 汤智科 · 高级网页设计I 期末作品 · 仿肯德基APP仅供学习
+    </footer>
+  </main>
+
+  <!-- 底部购买条 -->
+  <div class="tangz-ds-buybar">
+    <span class="tangz-ds-bcrown">
+      <svg viewBox="0 0 24 24" fill="#e2231a"><path d="M3 9.5l4.2 3.5L12 6l4.8 7L21 9.5V19H3z"/></svg>
+      <i>12</i>
+    </span>
+    <span class="tangz-ds-btitle">大神特权<i>ⓘ</i></span>
+    <span class="tangz-ds-bprice" id="tangz_dsBuyPrice">¥19</span>
+    <button class="tangz-ds-gift" onclick="tangzToast('赠好友功能即将上线')">赠好友</button>
+    <button class="tangz-ds-buy" id="tangz_dsBuy">立即购买</button>
+  </div>
+
+  <!-- 底部导航 (布局选择器: tangz_nav) -->
+  <nav id="tangz_nav">
+    <a class="tangz-nav-item" href="index.html">
+      <span class="tangz-nav-icon tangz-icon-k">K</span><span class="tangz-nav-label">首页</span>
+    </a>
+    <a class="tangz-nav-item" href="baisheng.html">
+      <span class="tangz-nav-icon tangz-icon-bs">百胜<br>出品</span><span class="tangz-nav-label">百胜出品</span>
+    </a>
+    <a class="tangz-nav-item tangz-nav-ai" href="ai.html">
+      <span class="tangz-nav-icon tangz-icon-ai">K</span><span class="tangz-nav-label">AI点餐</span>
+    </a>
+    <a class="tangz-nav-item tangz-active" href="dashenka.html">
+      <span class="tangz-nav-icon tangz-icon-crown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9.5l4.2 3.5L12 6l4.8 7L21 9.5V19H3z" stroke-linejoin="round"/></svg></span><span class="tangz-nav-label">大神卡</span>
+    </a>
+    <a class="tangz-nav-item" href="member.html">
+      <span class="tangz-nav-icon tangz-icon-wow">WOW</span><span class="tangz-nav-label">会员中心</span>
+    </a>
+  </nav>
+</div>
+
+<script src="js/tangz-data.js"></script>
+<script src="js/tangz.js"></script>
+</body>
+</html>

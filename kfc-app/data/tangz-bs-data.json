@@ -1,0 +1,15 @@
+{
+  "categories": [
+    { "name": "牛排鸡排", "img": "images/tangz-food-steak.jpg" },
+    { "name": "面饭主食", "img": "images/tangz-food-rice.jpg" },
+    { "name": "咖啡", "img": "images/tangz-food-coffee.jpg" },
+    { "name": "烧烤火锅", "img": "images/tangz-food-bbq.jpg" },
+    { "name": "金秋特惠", "img": "images/tangz-food-autumn.jpg" },
+    { "name": "V金当钱花", "img": "images/tangz-food-vgold.jpg" },
+    { "name": "周边臻选", "img": "images/tangz-food-merch.jpg" }
+  ],
+  "coffee": [
+    { "name": "LAVAZZA 拿铁", "price": "6.9", "img": "images/tangz-food-coffee.jpg" },
+    { "name": "冰美式咖啡", "price": "5.9", "img": "images/tangz-food-coffee.jpg" }
+  ]
+}

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<!-- ============================================
+  页面: 肯德基APP - 百胜出品(二级页面/栏目首页)
+  学生: 汤智科  学号: 24001010902
+  课程: 高级网页设计I 
+  布局选择器: tangz_header / tangz_main / tangz_footer / tangz_nav
+============================================ -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>24001010902 汤智科 - 肯德基APP - 百胜出品</title>
+  <link rel="stylesheet" href="css/tangz.css">
+</head>
+<body data-page="baisheng">
+<div class="tangz-app">
+
+  <!-- 头部: 品牌导流区 -->
+  <header id="tangz_header" class="tangz-bs-head">
+    <div class="tangz-statusbar tangz-sb-light">
+      <span>14:08</span>
+      <span class="tangz-sb-right"><i>4G</i><i>5G</i><span class="tangz-sb-batt">4</span></span>
+    </div>
+
+    <div class="tangz-bs-title">
+      <h1>一键直通6大品牌</h1>
+      <button class="tangz-bs-login" id="tangz_bsLogin">立即登录<i>▶</i></button>
+    </div>
+    <span class="tangz-bs-gift">还有新人好礼</span>
+
+    <div class="tangz-bs-brands">
+      <span class="tangz-bs-bslogo">百胜<br>出品</span>
+      <em>百胜出品</em>
+      <i></i>
+      <span class="tangz-bs-brandlogo">KFC</span>
+      <span class="tangz-bs-brandlogo">必胜客</span>
+      <span class="tangz-bs-brandlogo">塔可钟</span>
+      <span class="tangz-bs-brandlogo">小肥羊</span>
+      <span class="tangz-bs-brandlogo">LAVAZZA</span>
+      <span class="tangz-bs-brandlogo">黄记煌</span>
+    </div>
+    <p class="tangz-bs-note">*登录百胜会员生活，新人好礼量大放送（含品牌小程序权益），详见APP引导页面说明。</p>
+  </header>
+
+  <!-- 主体 (布局选择器: tangz_main) -->
+  <main id="tangz_main" class="tangz-bs-body">
+    <div class="tangz-bs-slogan">
+      <span class="tangz-bs-bslogo">百胜<br>出品</span>
+      <h2>百胜出品精选好物&ensp;全场包邮到家</h2>
+    </div>
+
+    <!-- 分类宫格 (fetch 渲染) -->
+    <div class="tangz-bs-cats" id="tangz_bsCats"></div>
+
+    <!-- 主食热销榜 banner -->
+    <section class="tangz-bs-banner">
+      <span class="tangz-bs-banner-tag">🍝 主食热销榜</span>
+      <h3>美味不将就 最高立减13元</h3>
+      <p class="tangz-bs-banner-sub">一份尽享多重美味</p>
+      <button type="button" onclick="tangzToast('演示站点：即将跳转热销榜')">立即抢购</button>
+      <img class="tangz-bs-banner-img1" src="images/tangz-food-rice.jpg" alt="意式肉酱面">
+      <img class="tangz-bs-banner-img2" src="images/tangz-food-burger1.jpg" alt="汉堡套餐">
+    </section>
+
+    <!-- 咖啡栏目 -->
+    <section>
+      <div class="tangz-bs-sec-head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#e2231a" stroke-width="2"><path d="M4 8 h13 v8 a5 5 0 0 1 -5 5 h-3 a5 5 0 0 1 -5 -5 z"/><path d="M17 9 h2 a2.5 2.5 0 0 1 0 5 h-2"/><line x1="7" y1="3" x2="7" y2="6"/><line x1="11" y1="3" x2="11" y2="6"/><line x1="15" y1="3" x2="15" y2="6"/></svg>
+        <h2>咖啡</h2>
+        <button class="tangz-bs-more" id="tangz_bsMore">更多 ›</button>
+      </div>
+      <div class="tangz-bs-coffee-list" id="tangz_bsCoffee"></div>
+
+      <!-- LAVAZZA 横幅 -->
+      <div class="tangz-bs-lavazza">
+        <div class="tangz-bs-lv-word">LAVAZZA<small>EST.1895 · ITALY</small></div>
+        <div class="tangz-bs-lv-text">
+          <p>V金当钱花最高可抵15元</p>
+          <span>3元 + 67500V金 兑好物</span>
+        </div>
+        <img src="images/tangz-food-coffee.jpg" alt="LAVAZZA咖啡">
+      </div>
+    </section>
+
+    <!-- 页脚 (布局选择器: tangz_footer) -->
+    <footer id="tangz_footer">
+      24001010902 汤智科 · 高级网页设计I 期末作品 · 仿肯德基APP仅供学习
+    </footer>
+  </main>
+
+  <!-- 底部导航 (布局选择器: tangz_nav) -->
+  <nav id="tangz_nav">
+    <a class="tangz-nav-item" href="index.html">
+      <span class="tangz-nav-icon tangz-icon-k">K</span><span class="tangz-nav-label">首页</span>
+    </a>
+    <a class="tangz-nav-item tangz-active" href="baisheng.html">
+      <span class="tangz-nav-icon tangz-icon-bs">百胜<br>出品</span><span class="tangz-nav-label">百胜出品</span>
+    </a>
+    <a class="tangz-nav-item tangz-nav-ai" href="ai.html">
+      <span class="tangz-nav-icon tangz-icon-ai">K</span><span class="tangz-nav-label">AI点餐</span>
+    </a>
+    <a class="tangz-nav-item" href="dashenka.html">
+      <span class="tangz-nav-icon tangz-icon-crown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9.5l4.2 3.5L12 6l4.8 7L21 9.5V19H3z" stroke-linejoin="round"/></svg></span><span class="tangz-nav-label">大神卡</span>
+    </a>
+    <a class="tangz-nav-item" href="member.html">
+      <span class="tangz-nav-icon tangz-icon-wow">WOW</span><span class="tangz-nav-label">会员中心</span>
+    </a>
+  </nav>
+</div>
+
+<script src="js/tangz-data.js"></script>
+<script src="js/tangz.js"></script>
+</body>
+</html>

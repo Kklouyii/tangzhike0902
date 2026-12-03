@@ -1,0 +1,31 @@
+{
+  "addresses": [
+    {
+      "title": "平山佳苑(昭苏县老街与阿克苏街…",
+      "tag": "家",
+      "tagType": "home",
+      "nameMasked": "栅**1",
+      "nameReal": "栅小丽",
+      "contactMasked": "汤  138****1468",
+      "contactReal": "汤女士  13800001468"
+    },
+    {
+      "title": "牧歌嘉园(伊宁市天津路108号正东…",
+      "tag": "家",
+      "tagType": "home",
+      "nameMasked": "南**1",
+      "nameReal": "南晓东",
+      "contactMasked": "汤  138****1468",
+      "contactReal": "汤先生  13800001468"
+    },
+    {
+      "title": "大连东软信息学院(软件园区)A7…",
+      "tag": "学校",
+      "tagType": "school",
+      "nameMasked": "东*",
+      "nameReal": "东同窗",
+      "contactMasked": "汤*科  138****1468",
+      "contactReal": "汤智科  13800001468"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!-- ============================================
+  页面: 肯德基APP - 收货地址管理(三级内容页)
+  学生: 汤智科  学号: 24001010902
+  课程: 高级网页设计I 期末作品(仿肯德基手机APP, 仅供学习)
+  布局选择器: tangz_subhead / tangz_addrList / tangz_addrAdd
+============================================ -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>24001010902 汤智科 - 肯德基APP - 收货地址管理</title>
+  <link rel="stylesheet" href="css/tangz.css">
+</head>
+<body data-page="address">
+<div class="tangz-app">
+
+  <div class="tangz-statusbar">
+    <span>15:04</span>
+    <span class="tangz-sb-right"><i>4G</i><i>5G</i><span class="tangz-sb-batt">52</span></span>
+  </div>
+
+  <!-- 子页头部 (布局选择器: tangz_subhead) -->
+  <header class="tangz-subhead">
+    <a class="tangz-back" href="index.html" aria-label="返回">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2.2"><path d="M15 4 L7 12 L15 20" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <h1>收货地址管理</h1>
+  </header>
+
+  <main class="tangz-addr-main">
+    <div class="tangz-addr-label">
+      <span>送餐地址</span>
+      <button class="tangz-addr-eye" id="tangz_addrEye" aria-label="显示或隐藏收餐人信息">
+        <svg class="tangz-eye-off" viewBox="0 0 24 24" fill="none" stroke="#e2231a" stroke-width="1.8"><path d="M3 11c3-4.5 15-4.5 18 0" stroke-linecap="round"/><path d="M7 13.2l-1.8 2.2M12 14v2.8M17 13.2l1.8 2.2" stroke-linecap="round"/></svg>
+        <svg class="tangz-eye-on" viewBox="0 0 24 24" fill="none" stroke="#e2231a" stroke-width="1.8"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.8"/></svg>
+      </button>
+    </div>
+
+    <!-- 地址列表 (fetch 渲染, 布局选择器: tangz_addrList) -->
+    <div id="tangz_addrList"></div>
+  </main>
+
+  <button class="tangz-addr-addbtn" id="tangz_addrAdd">新增地址</button>
+</div>
+
+<script src="js/tangz-data.js"></script>
+<script src="js/tangz.js"></script>
+</body>
+</html>

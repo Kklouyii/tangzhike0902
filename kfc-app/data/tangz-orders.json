@@ -1,0 +1,7 @@
+{
+  "orders": [
+    { "brand": "kfc", "tag": "自取", "store": "大连东软", "time": "2026-10-15 16:29:21", "price": 19.9, "count": 1, "img": "images/tangz-food-combo8.jpg" },
+    { "brand": "kfc", "tag": "自取", "store": "大连东软", "time": "2026-09-18 17:55:59", "price": 14.9, "count": 1, "img": "images/tangz-food-burger1.jpg" },
+    { "brand": "coffee", "tag": "外送", "store": "肯悦咖啡", "time": "2026-08-30 10:12:40", "price": 9.9, "count": 1, "img": "images/tangz-food-coffee.jpg" }
+  ]
+}

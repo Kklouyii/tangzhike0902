@@ -1,0 +1,22 @@
+{
+  "carousel": [
+    { "name": "疯狂店长餐3件套", "price": 14.9, "img": "images/tangz-food-burger1.jpg" },
+    { "name": "疯狂店长餐随身装", "price": 19.9, "img": "images/tangz-food-burger2.jpg" },
+    { "name": "周末疯狂拼畅选4件", "price": 29.9, "img": "images/tangz-food-combo4.jpg" }
+  ],
+  "categories": ["周末疯狂拼", "人气热卖", "联名套餐", "桶多人餐", "汁汁牛堡", "全鸡", "汉堡券"],
+  "featured": {
+    "name": "鸡腿肉霸堡任选2个",
+    "tags": ["新品限时尝鲜", "每天可用1次"],
+    "price": 29.9,
+    "img": "images/tangz-food-burger2.jpg"
+  },
+  "products": [
+    { "cat": "周末疯狂拼", "name": "周末疯狂拼", "sub": "畅选4件餐", "origin": 63.5, "price": 29.9, "suffix": "起", "tags": ["限时", "抽大奖"], "img": "images/tangz-food-combo4.jpg" },
+    { "cat": "周末疯狂拼", "name": "周末疯狂拼", "sub": "畅选8件餐", "origin": 127, "price": 49.9, "suffix": "起", "tags": ["限时", "抽大奖"], "img": "images/tangz-food-combo8.jpg" },
+    { "cat": "人气热卖", "name": "香辣鸡腿堡", "sub": "单人餐 含百事可乐", "origin": 37.6, "price": 14.9, "suffix": "", "tags": ["热销"], "img": "images/tangz-food-burger1.jpg" },
+    { "cat": "桶多人餐", "name": "金牌全鸡桶", "sub": "8件装 2-3人食用", "origin": 63.5, "price": 49.9, "suffix": "", "tags": ["人气"], "img": "images/tangz-food-combo8.jpg" },
+    { "cat": "汁汁牛堡", "name": "汁汁厚作和牛堡", "sub": "经典单点", "origin": 0, "price": 23.5, "suffix": "", "tags": ["新品"], "img": "images/tangz-food-bbq.jpg" },
+    { "cat": "全鸡", "name": "吮指原味鸡", "sub": "经典2块装", "origin": 0, "price": 13.5, "suffix": "", "tags": [], "img": "images/tangz-food-steak.jpg" }
+  ]
+}

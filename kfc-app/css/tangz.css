@@ -1,0 +1,2167 @@
+/* ============================================================
+   肯德基APP仿制 - 全局样式
+   学生: 汤智科  学号: 24001010902  课程: 高级网页设计I
+   布局选择器命名规则: 以姓名姓的拼音开始 (tangz_main / tangz_nav / tangz_footer)
+   ============================================================ */
+
+:root {
+  --tangz-red: #e2231a;
+  --tangz-red-deep: #c31a12;
+  --tangz-red-dark: #a3120c;
+  --tangz-gold: #e8c48c;
+  --tangz-bg: #f5f5f7;
+  --tangz-text: #333333;
+  --tangz-gray: #999999;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  background: #e8e8ea;
+  color: var(--tangz-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; border: none; background: none; cursor: pointer; }
+img { display: block; max-width: 100%; }
+ul, li { list-style: none; }
+
+/* ---------- 手机壳容器 ---------- */
+.tangz-app {
+  max-width: 420px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--tangz-bg);
+  position: relative;
+  box-shadow: 0 0 32px rgba(0, 0, 0, 0.18);
+  overflow-x: hidden;
+}
+
+/* ---------- 状态栏 ---------- */
+.tangz-statusbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 18px 2px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #111;
+}
+.tangz-statusbar.tangz-sb-light { color: #fff; }
+.tangz-sb-right { display: flex; align-items: center; gap: 5px; font-size: 11px; }
+.tangz-sb-batt {
+  display: inline-block;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  padding: 0 5px;
+  font-size: 10px;
+  line-height: 14px;
+  position: relative;
+}
+.tangz-sb-batt::after {
+  content: "";
+  position: absolute;
+  right: -4px;
+  top: 3px;
+  width: 2px;
+  height: 7px;
+  background: currentColor;
+  border-radius: 0 2px 2px 0;
+}
+/* 首页红底状态栏的消息角标: 深红描边方框, 无电池尾巴 */
+.tangz-index-head .tangz-sb-batt { border-color: #8f0a05; color: #8f0a05; }
+.tangz-index-head .tangz-sb-batt::after { display: none; }
+
+/* ---------- 页头 ---------- */
+#tangz_header { position: relative; }
+
+/* ---------- 底部导航 (布局选择器: tangz_nav) ---------- */
+#tangz_nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 420px;
+  height: 66px;
+  background: #fff;
+  border-top: 1px solid #eee;
+  display: flex;
+  z-index: 120;
+}
+.tangz-nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 9px;
+  position: relative;
+}
+.tangz-nav-icon {
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  color: #222;
+}
+.tangz-nav-label {
+  margin-top: 3px;
+  font-size: 11px;
+  color: #222;
+}
+.tangz-nav-item.tangz-active .tangz-nav-icon,
+.tangz-nav-item.tangz-active .tangz-nav-label { color: var(--tangz-red); }
+
+/* 首页K标 */
+.tangz-icon-k {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+  line-height: 1;
+}
+/* 百胜出品小方标 */
+.tangz-icon-bs {
+  width: 27px;
+  height: 27px;
+  background: var(--tangz-red);
+  border-radius: 6px;
+  color: #fff !important;
+  font-size: 9px;
+  line-height: 1.2;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 1px;
+}
+/* AI点餐悬浮球 */
+.tangz-nav-item.tangz-nav-ai { overflow: visible; }
+.tangz-icon-ai {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 26%, #ff7a6c 0%, #e2231a 52%, #b01009 100%);
+  color: #fff !important;
+  font-family: Georgia, serif;
+  font-size: 28px;
+  box-shadow: 0 8px 16px rgba(226, 35, 26, 0.45), inset 0 3px 8px rgba(255, 255, 255, 0.45);
+  transition: transform 0.25s;
+}
+.tangz-nav-item.tangz-nav-ai:active .tangz-icon-ai { transform: translateX(-50%) scale(0.92); }
+.tangz-nav-ai .tangz-nav-label {
+  margin-top: 30px;
+  color: var(--tangz-red);
+  font-style: italic;
+  font-weight: 800;
+}
+/* 大神卡皇冠 */
+.tangz-icon-crown svg { width: 26px; height: 26px; }
+.tangz-nav-item.tangz-active .tangz-icon-crown svg path { fill: var(--tangz-red); stroke: var(--tangz-red); }
+/* WOW标 */
+.tangz-icon-wow {
+  font-style: italic;
+  font-size: 15px;
+  letter-spacing: -1px;
+  transform: skewX(-6deg);
+}
+
+/* ---------- 通用toast ---------- */
+#tangz_toast {
+  position: fixed;
+  left: 50%;
+  bottom: 120px;
+  transform: translateX(-50%) translateY(10px);
+  background: rgba(0, 0, 0, 0.78);
+  color: #fff;
+  font-size: 13px;
+  padding: 9px 18px;
+  border-radius: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s;
+  z-index: 300;
+  max-width: 70%;
+  text-align: center;
+}
+#tangz_toast.tangz-toast-show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ============================================================
+   页面一: 首页 index.html
+   ============================================================ */
+.tangz-index-head {
+  background: linear-gradient(180deg, #f2382a 0%, var(--tangz-red) 100%);
+  padding-bottom: 14px;
+}
+.tangz-statusbar.tangz-sb-light { padding-bottom: 6px; }
+
+/* 定位横幅 */
+.tangz-loc-banner {
+  margin: 6px 16px 0;
+  background: #fff;
+  border-radius: 26px;
+  display: flex;
+  align-items: center;
+  padding: 11px 10px 11px 18px;
+  font-size: 15.5px;
+  color: var(--tangz-red);
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(140, 10, 5, 0.18);
+  transition: opacity 0.4s, transform 0.4s;
+}
+.tangz-loc-banner.tangz-hide { opacity: 0; transform: translateY(-8px); }
+.tangz-loc-banner svg { width: 17px; height: 17px; margin-right: 7px; flex: none; }
+.tangz-loc-btn {
+  margin-left: auto;
+  background: var(--tangz-red);
+  color: #fff;
+  font-size: 15px;
+  padding: 9px 24px;
+  border-radius: 20px;
+  flex: none;
+}
+
+/* 红色主视觉 */
+.tangz-hero { position: relative; margin-top: 10px; }
+.tangz-skyline {
+  display: block;
+  width: 100%;
+  height: 64px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+.tangz-hero-scenes {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 10px 0;
+  z-index: 2;
+}
+.tangz-scene-left { width: 92px; flex: none; }
+.tangz-scene-store { width: 172px; flex: none; filter: drop-shadow(0 4px 8px rgba(120, 8, 3, 0.25)); }
+.tangz-scene-right { width: 104px; flex: none; }
+
+/* 外送/自取/速取 */
+.tangz-hero-links {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  margin-top: 6px;
+  background: transparent;
+}
+.tangz-hero-links a {
+  flex: 1;
+  text-align: center;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 10px 0 4px;
+}
+.tangz-hero-links a i {
+  font-style: normal;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 400;
+  margin-left: 2px;
+}
+.tangz-hero-links a:active { color: rgba(255, 255, 255, 0.7); }
+
+/* 四宫格快捷入口 + 轮播 */
+.tangz-quick-wrap { position: relative; }
+.tangz-quick-nav {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 10px 6px 2px;
+}
+.tangz-quick-nav::-webkit-scrollbar { display: none; }
+.tangz-quick-item {
+  flex: 0 0 25%;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: #fff;
+  padding: 4px 0;
+}
+.tangz-quick-item svg { width: 42px; height: 42px; transition: transform 0.2s; }
+.tangz-quick-item:active svg { transform: scale(0.88); }
+.tangz-dots {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 0 12px;
+}
+.tangz-dots span {
+  width: 16px;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.55);
+  transition: all 0.3s;
+}
+.tangz-dots span.tangz-dot-active { background: #8f0a05; width: 22px; }
+
+/* 会员卡片 */
+#tangz_main { padding-bottom: 90px; }
+.tangz-member-card {
+  margin: 12px 12px 0;
+  background: #fff;
+  border-radius: 18px;
+  padding: 14px 16px;
+  position: relative;
+  overflow: hidden;
+}
+.tangz-member-card::after {
+  content: "WOW";
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-46%) rotate(-6deg);
+  font-size: 44px;
+  font-weight: 900;
+  font-style: italic;
+  color: #f3f3f3;
+  letter-spacing: -2px;
+  pointer-events: none;
+}
+.tangz-member-top { display: flex; align-items: center; gap: 10px; }
+.tangz-member-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid #ffe3c9;
+}
+.tangz-member-name { font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+.tangz-member-badge {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--tangz-red);
+  border: 1px solid currentColor;
+  border-radius: 12px;
+  padding: 2px 8px;
+}
+.tangz-member-badge b { font-weight: 800; }
+.tangz-member-stats {
+  display: flex;
+  margin-top: 12px;
+  position: relative;
+  z-index: 2;
+}
+.tangz-member-stats div {
+  flex: 1;
+  text-align: left;
+  font-size: 13px;
+  color: #666;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.tangz-member-stats b { font-size: 17px; color: #222; font-weight: 800; }
+.tangz-member-stats .tangz-coin {
+  color: var(--tangz-gold);
+  font-style: normal;
+  font-weight: 800;
+}
+
+/* APP热卖 */
+.tangz-hot { padding: 18px 12px 0; }
+.tangz-hot h2 { font-size: 19px; font-weight: 800; margin-bottom: 12px; }
+.tangz-hot-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.tangz-hot-item {
+  background: #fff;
+  border-radius: 14px;
+  padding: 10px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.tangz-hot-name {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  min-height: 38px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.tangz-hot-body { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 8px; }
+.tangz-hot-img { position: relative; width: 74px; height: 74px; }
+.tangz-hot-img img { width: 100%; height: 100%; border-radius: 10px; object-fit: cover; }
+.tangz-hot-tag {
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  background: var(--tangz-red);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 8px 8px 8px 2px;
+}
+.tangz-add-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--tangz-red);
+  color: #fff;
+  font-size: 19px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 6px rgba(226, 35, 26, 0.35);
+  transition: transform 0.18s;
+}
+.tangz-add-btn.tangz-bump { animation: tangzBump 0.4s; }
+@keyframes tangzBump {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.35) rotate(14deg); }
+  100% { transform: scale(1); }
+}
+
+/* 免外送费/红包横幅 */
+.tangz-banner-row {
+  margin: 14px 12px 0;
+  background: #fff;
+  border-radius: 16px;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+}
+.tangz-banner-free {
+  flex: 1.2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 10px;
+}
+.tangz-banner-free svg { width: 52px; height: 44px; flex: none; }
+.tangz-banner-free p { font-size: 14px; font-weight: 700; }
+.tangz-banner-free b { display: block; font-size: 22px; font-weight: 900; color: #222; }
+.tangz-banner-use {
+  flex: none;
+  background: linear-gradient(180deg, #f14a3c, var(--tangz-red-deep));
+  color: #fff;
+  writing-mode: vertical-lr;
+  letter-spacing: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 9px;
+  border-left: 1px dashed rgba(255, 255, 255, 0.55);
+  border-right: 1px dashed rgba(255, 255, 255, 0.55);
+}
+.tangz-banner-red {
+  flex: 1.2;
+  background: linear-gradient(150deg, #ff5a4a, var(--tangz-red-deep));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 10px;
+  color: #fff;
+}
+.tangz-banner-red svg { width: 42px; height: 44px; flex: none; }
+.tangz-banner-red p { font-size: 14px; font-weight: 700; }
+.tangz-banner-red b { display: block; font-size: 19px; font-weight: 900; }
+.tangz-banner-red i { font-style: normal; font-size: 12px; font-weight: 600; }
+
+/* 底部红色横幅 */
+.tangz-double-banner {
+  margin: 14px 12px 0;
+  height: 64px;
+  border-radius: 14px;
+  background: linear-gradient(100deg, #d81e12, #f04b3a);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  color: #fff;
+  overflow: hidden;
+}
+.tangz-double-banner b { font-size: 20px; font-style: italic; font-weight: 900; letter-spacing: 1px; }
+.tangz-double-banner span { font-size: 12px; opacity: 0.9; }
+
+/* 页脚 (布局选择器: tangz_footer) */
+#tangz_footer {
+  text-align: center;
+  font-size: 11px;
+  color: #b5b5b5;
+  padding: 18px 0 90px;
+}
+
+/* ============================================================
+   页面二: 百胜出品 baisheng.html
+   ============================================================ */
+.tangz-bs-head {
+  background: linear-gradient(180deg, #f2382a 0%, var(--tangz-red) 78%, var(--tangz-red) 100%);
+  padding-bottom: 30px;
+  position: relative;
+}
+.tangz-bs-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px 0;
+}
+.tangz-bs-title h1 {
+  color: #fff;
+  font-size: 24px;
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 4px rgba(130, 8, 3, 0.3);
+}
+.tangz-bs-login {
+  background: #fff;
+  color: var(--tangz-red);
+  font-size: 14px;
+  font-weight: 800;
+  padding: 8px 14px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.tangz-bs-login i {
+  width: 16px;
+  height: 16px;
+  background: var(--tangz-red);
+  border-radius: 50%;
+  color: #fff;
+  font-style: normal;
+  font-size: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tangz-bs-gift {
+  display: inline-block;
+  margin: 10px 16px 0;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  color: #fff;
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 16px;
+}
+.tangz-bs-brands {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px 0;
+  color: #fff;
+}
+.tangz-bs-brands .tangz-bs-bslogo {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: #fff;
+  color: var(--tangz-red);
+  font-size: 8px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.15;
+  flex: none;
+}
+.tangz-bs-brands em { font-style: normal; font-size: 13px; font-weight: 700; }
+.tangz-bs-brands i { flex: none; width: 1px; height: 18px; background: rgba(255, 255, 255, 0.6); }
+.tangz-bs-brandlogo {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--tangz-red);
+  font-size: 8px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.tangz-bs-note { padding: 10px 16px 0; font-size: 9px; color: rgba(255, 255, 255, 0.75); line-height: 1.5; }
+
+.tangz-bs-body {
+  background: var(--tangz-bg);
+  border-radius: 22px 22px 0 0;
+  margin-top: -18px;
+  position: relative;
+  padding: 16px 12px 90px;
+}
+.tangz-bs-slogan {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.tangz-bs-slogan .tangz-bs-bslogo {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--tangz-red);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.2;
+}
+.tangz-bs-slogan h2 { color: var(--tangz-red); font-size: 18px; font-weight: 900; }
+
+.tangz-bs-cats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px 6px;
+  margin-bottom: 16px;
+}
+.tangz-bs-cat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+}
+.tangz-bs-cat img {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #fff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s;
+}
+.tangz-bs-cat:active img { transform: scale(0.9); }
+
+/* 主食热销榜banner */
+.tangz-bs-banner {
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  height: 190px;
+  background:
+    radial-gradient(120% 90% at 50% 100%, #7ec850 0%, #4da33a 55%, #2f7d2c 100%);
+  margin-bottom: 20px;
+}
+.tangz-bs-banner::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 55%;
+  background: linear-gradient(180deg, #bfe9ff 0%, rgba(191, 233, 255, 0) 100%);
+}
+.tangz-bs-banner .tangz-bs-banner-tag {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.9);
+  color: #d3540a;
+  font-size: 12px;
+  font-weight: 800;
+  border-radius: 14px;
+  padding: 4px 14px;
+  z-index: 3;
+}
+.tangz-bs-banner h3 {
+  position: absolute;
+  top: 40px;
+  width: 100%;
+  text-align: center;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 900;
+  text-shadow: 0 2px 6px rgba(30, 90, 20, 0.55);
+  z-index: 3;
+}
+.tangz-bs-banner .tangz-bs-banner-sub {
+  position: absolute;
+  top: 74px;
+  width: 100%;
+  text-align: center;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  z-index: 3;
+}
+.tangz-bs-banner button {
+  position: absolute;
+  top: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--tangz-red);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  border-radius: 18px;
+  padding: 8px 22px;
+  box-shadow: 0 4px 10px rgba(160, 10, 5, 0.4);
+  z-index: 3;
+}
+.tangz-bs-banner img {
+  position: absolute;
+  bottom: -8px;
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.65);
+}
+.tangz-bs-banner .tangz-bs-banner-img1 { left: 14px; }
+.tangz-bs-banner .tangz-bs-banner-img2 { right: 14px; }
+
+/* 咖啡栏目 */
+.tangz-bs-sec-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.tangz-bs-sec-head svg { width: 26px; height: 26px; }
+.tangz-bs-sec-head h2 { font-size: 19px; font-weight: 800; }
+.tangz-bs-more {
+  margin-left: auto;
+  background: var(--tangz-red);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 14px;
+  padding: 6px 14px;
+}
+.tangz-bs-coffee-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.tangz-bs-coffee-item {
+  background: #fff;
+  border-radius: 14px;
+  padding: 10px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.tangz-bs-coffee-item img { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; }
+.tangz-bs-coffee-item p { font-size: 13px; font-weight: 700; line-height: 1.4; }
+.tangz-bs-coffee-item b { color: var(--tangz-red); font-size: 15px; }
+.tangz-bs-coffee-item b i { font-style: normal; font-size: 11px; }
+
+/* LAVAZZA横幅 */
+.tangz-bs-lavazza {
+  margin-top: 14px;
+  border-radius: 16px;
+  background: linear-gradient(120deg, #101c3a 0%, #1c2f5e 60%, #24407e 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  overflow: hidden;
+  position: relative;
+}
+.tangz-bs-lavazza .tangz-bs-lv-word { font-size: 20px; font-weight: 900; letter-spacing: 1px; }
+.tangz-bs-lavazza .tangz-bs-lv-word small {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 3px;
+  opacity: 0.7;
+  font-weight: 400;
+}
+.tangz-bs-lavazza img { width: 74px; height: 74px; border-radius: 12px; object-fit: cover; margin-left: auto; }
+.tangz-bs-lavazza .tangz-bs-lv-text { text-align: right; }
+.tangz-bs-lavazza .tangz-bs-lv-text p { font-size: 14px; font-weight: 800; }
+.tangz-bs-lavazza .tangz-bs-lv-text span { font-size: 11px; opacity: 0.85; }
+
+/* ============================================================
+   页面三: AI点餐 ai.html
+   ============================================================ */
+.tangz-app-ai { background: #05070f; }
+.tangz-ai-page {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(80% 55% at 78% 6%, rgba(64, 96, 210, 0.28) 0%, rgba(64, 96, 210, 0) 60%),
+    radial-gradient(70% 45% at 18% 22%, rgba(140, 60, 220, 0.16) 0%, rgba(140, 60, 220, 0) 60%),
+    linear-gradient(180deg, #0a0f24 0%, #05070f 46%, #0b0d1a 100%);
+}
+.tangz-ai-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.tangz-ai-stars::before {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    30px 60px #fff, 90px 120px #cfe0ff, 160px 40px #fff, 240px 90px #fff,
+    320px 55px #cfe0ff, 60px 210px #fff, 140px 260px #fff, 300px 210px #fff,
+    380px 160px #fff, 30px 340px #fff, 120px 420px #fff, 260px 380px #cfe0ff,
+    350px 330px #fff, 210px 500px #fff, 90px 560px #cfe0ff, 330px 540px #fff,
+    40px 640px #fff, 200px 660px #fff, 300px 700px #cfe0ff, 130px 740px #fff,
+    370px 640px #fff, 70px 820px #fff, 250px 860px #cfe0ff, 350px 820px #fff;
+  animation: tangzTwinkle 3.2s infinite alternate ease-in-out;
+}
+@keyframes tangzTwinkle {
+  0% { opacity: 0.35; }
+  100% { opacity: 1; }
+}
+
+.tangz-ai-topbar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px 0;
+}
+.tangz-ai-back {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+.tangz-ai-voice {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border-radius: 20px;
+  padding: 8px 14px;
+  font-size: 13px;
+  backdrop-filter: blur(4px);
+}
+.tangz-ai-voice svg { width: 16px; height: 16px; }
+.tangz-ai-voice i { font-style: normal; opacity: 0.7; font-size: 11px; }
+
+.tangz-ai-hero {
+  position: relative;
+  z-index: 4;
+  padding: 8px 20px 12px;
+}
+.tangz-ai-comet { position: absolute; width: 130px; }
+.tangz-ai-comet1 { top: -6px; left: -14px; transform: rotate(-18deg); }
+.tangz-ai-comet2 { top: 30px; left: 60px; width: 90px; transform: rotate(-14deg); }
+.tangz-ai-comet3 { top: 6px; right: 30px; width: 100px; transform: rotate(16deg) scaleX(-1); }
+.tangz-ai-hero-brand {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.tangz-ai-hero-brand b {
+  color: #fff;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  letter-spacing: 1px;
+}
+.tangz-ai-hero-brand i {
+  font-style: normal;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  font-size: 12px;
+  padding: 2px 8px;
+  letter-spacing: 2px;
+}
+.tangz-ai-hero-brand em {
+  font-style: normal;
+  color: #ffd28a;
+  border: 1px solid rgba(255, 210, 138, 0.7);
+  border-radius: 4px;
+  font-size: 9px;
+  padding: 2px 4px;
+}
+.tangz-ai-hero h1 {
+  color: #fff;
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  line-height: 1.3;
+  text-align: right;
+  text-shadow: 0 0 22px rgba(120, 160, 255, 0.55);
+}
+
+/* 对话卡片 */
+#tangz_main_ai {
+  position: relative;
+  z-index: 5;
+  flex: 1;
+  margin: 6px 12px 0;
+}
+.tangz-ai-card {
+  background: #f4f4f6;
+  border-radius: 20px;
+  padding: 20px 18px 26px;
+  position: relative;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+}
+.tangz-ai-card::after {
+  content: "";
+  position: absolute;
+  right: 34px;
+  bottom: -12px;
+  border-left: 14px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 14px solid #f4f4f6;
+}
+.tangz-ai-msgs { flex: 1; }
+.tangz-ai-greet {
+  color: var(--tangz-red);
+  font-size: 21px;
+  font-weight: 900;
+  line-height: 1.5;
+}
+.tangz-ai-greet-sub { color: #222; font-size: 14px; font-weight: 700; margin-top: 10px; }
+.tangz-ai-hint { color: #a5a5ab; font-size: 13px; margin-top: 14px; line-height: 1.7; }
+.tangz-ai-hint i { font-style: normal; color: #6b6b72; }
+.tangz-ai-quicktitle { color: #a5a5ab; font-size: 13px; margin: 12px 0 10px; }
+.tangz-ai-chips { display: flex; flex-direction: column; gap: 10px; }
+.tangz-ai-chip {
+  align-self: flex-start;
+  border: 1px solid #d4d4da;
+  background: #fff;
+  border-radius: 12px;
+  padding: 11px 16px;
+  font-size: 14px;
+  color: #222;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.15s;
+}
+.tangz-ai-chip:active { transform: scale(0.96); }
+.tangz-ai-chip i {
+  width: 18px;
+  height: 18px;
+  border: 1px solid #c5c5cc;
+  border-radius: 50%;
+  color: #888;
+  font-style: normal;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+/* 新增聊天气泡 */
+.tangz-ai-bubble {
+  margin-top: 12px;
+  max-width: 86%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  animation: tangzFadeUp 0.35s;
+}
+.tangz-ai-bubble-user {
+  margin-left: auto;
+  background: var(--tangz-red);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+.tangz-ai-bubble-bot {
+  background: #fff;
+  border: 1px solid #e7e7ec;
+  color: #333;
+  border-bottom-left-radius: 4px;
+}
+@keyframes tangzFadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.tangz-ai-typing i {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 3px;
+  border-radius: 50%;
+  background: #b5b5bc;
+  animation: tangzTyping 1s infinite;
+}
+.tangz-ai-typing i:nth-child(2) { animation-delay: 0.18s; }
+.tangz-ai-typing i:nth-child(3) { animation-delay: 0.36s; }
+@keyframes tangzTyping {
+  0%, 100% { transform: translateY(0); opacity: 0.5; }
+  50% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* 底部语音操作区 */
+.tangz-ai-controls {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px 8px;
+}
+.tangz-ai-roundbtn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+.tangz-ai-roundbtn svg { width: 24px; height: 24px; }
+.tangz-ai-hold {
+  flex: 1;
+  margin: 0 16px;
+  height: 62px;
+  border-radius: 32px;
+  background: radial-gradient(120% 160% at 30% 20%, #ff7a6c 0%, #e2231a 55%, #a50f08 100%);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(226, 35, 26, 0.5), inset 0 3px 8px rgba(255, 255, 255, 0.45);
+  transition: transform 0.2s;
+}
+.tangz-ai-hold .tangz-ai-hold-k {
+  font-family: Georgia, serif;
+  font-size: 24px;
+  margin-right: 8px;
+  opacity: 0.75;
+  font-style: italic;
+}
+.tangz-ai-hold.tangz-holding {
+  transform: scale(0.97);
+  animation: tangzHoldGlow 1.1s infinite alternate;
+}
+@keyframes tangzHoldGlow {
+  from { box-shadow: 0 8px 22px rgba(226, 35, 26, 0.5), inset 0 3px 8px rgba(255, 255, 255, 0.45); }
+  to { box-shadow: 0 8px 34px rgba(255, 90, 70, 0.95), inset 0 3px 14px rgba(255, 255, 255, 0.6); }
+}
+.tangz-ai-waves { display: flex; align-items: flex-end; gap: 3px; height: 22px; }
+.tangz-ai-waves i { width: 4px; background: #fff; border-radius: 2px; height: 8px; }
+.tangz-ai-hold.tangz-holding .tangz-ai-waves i { animation: tangzWave 0.7s infinite ease-in-out; }
+.tangz-ai-waves i:nth-child(1) { height: 10px; }
+.tangz-ai-waves i:nth-child(2) { height: 18px; animation-delay: 0.1s; }
+.tangz-ai-waves i:nth-child(3) { height: 22px; animation-delay: 0.2s; }
+.tangz-ai-waves i:nth-child(4) { height: 14px; animation-delay: 0.3s; }
+.tangz-ai-waves i:nth-child(5) { height: 8px; animation-delay: 0.4s; }
+@keyframes tangzWave {
+  0%, 100% { transform: scaleY(0.5); }
+  50% { transform: scaleY(1.5); }
+}
+
+.tangz-ai-footer {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  padding: 6px 20px calc(20px + env(safe-area-inset-bottom));
+  color: #9aa0b5;
+  font-size: 12px;
+}
+.tangz-ai-footer i { font-style: normal; color: #ff6b5e; }
+.tangz-ai-footer p { margin-top: 6px; display: flex; align-items: center; justify-content: center; gap: 5px; }
+.tangz-ai-footer svg { width: 14px; height: 14px; }
+
+/* ============================================================
+   页面四: 大神卡 dashenka.html
+   ============================================================ */
+.tangz-ds-head {
+  background: #fff;
+  display: flex;
+  align-items: center;
+  padding: 12px 14px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.tangz-ds-back { font-size: 22px; color: #222; width: 32px; }
+.tangz-ds-head h1 { flex: 1; text-align: center; font-size: 17px; font-weight: 800; }
+.tangz-ds-city {
+  width: 86px;
+  text-align: right;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+}
+.tangz-ds-city svg { width: 15px; height: 15px; }
+
+.tangz-ds-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px 14px;
+  background: #fff;
+}
+.tangz-ds-user img { width: 50px; height: 50px; border-radius: 50%; border: 2px solid #ffe3c9; }
+.tangz-ds-user p { font-size: 15px; font-weight: 800; }
+.tangz-ds-user span { display: block; font-size: 12px; color: #999; font-weight: 400; margin-top: 4px; }
+
+.tangz-ds-tabs {
+  display: flex;
+  gap: 26px;
+  padding: 0 16px;
+  background: #fff;
+  border-bottom: 1px solid #f2f2f2;
+}
+.tangz-ds-tab {
+  font-size: 16px;
+  font-weight: 700;
+  color: #888;
+  padding: 10px 2px 12px;
+  position: relative;
+}
+.tangz-ds-tab.tangz-tab-active { color: var(--tangz-red); font-weight: 900; }
+.tangz-ds-tab.tangz-tab-active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 6px;
+  width: 22px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--tangz-red);
+}
+
+.tangz-ds-cardwrap { padding: 16px 16px 0; }
+.tangz-ds-card {
+  height: 210px;
+  border-radius: 18px;
+  background:
+    radial-gradient(90% 130% at 85% -10%, rgba(255, 214, 150, 0.5) 0%, rgba(255, 214, 150, 0) 45%),
+    linear-gradient(135deg, #f2382a 0%, #d81e12 60%, #b3110b 100%);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px;
+  box-shadow: 0 10px 24px rgba(200, 20, 12, 0.35);
+}
+.tangz-ds-card svg.tangz-ds-crown {
+  position: absolute;
+  right: -20px;
+  top: 12px;
+  width: 260px;
+  height: 200px;
+  opacity: 0.5;
+}
+.tangz-ds-card .tangz-ds-cardtop {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  position: relative;
+  z-index: 2;
+}
+.tangz-ds-card .tangz-ds-cardtop b {
+  font-style: italic;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+.tangz-ds-card h2 {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  color: #fff;
+  font-size: 64px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  line-height: 1;
+  text-shadow: 0 4px 12px rgba(120, 8, 3, 0.4);
+}
+.tangz-ds-card .tangz-ds-year {
+  position: relative;
+  z-index: 2;
+  align-self: flex-end;
+  color: var(--tangz-gold);
+  font-size: 30px;
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin-top: 4px;
+}
+
+/* 套餐卡片 */
+.tangz-ds-plans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 16px 16px 0;
+}
+.tangz-ds-plan {
+  background: #f7f3ec;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  padding: 14px 10px 12px;
+  position: relative;
+  transition: all 0.2s;
+}
+.tangz-ds-plan .tangz-ds-planbadge {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--tangz-red);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+.tangz-ds-plan h3 { font-size: 16px; font-weight: 800; color: #6b4a2b; }
+.tangz-ds-plan p { font-size: 11px; color: #9a8a76; margin-top: 6px; line-height: 1.5; }
+.tangz-ds-plan .tangz-ds-price { margin-top: 12px; color: var(--tangz-red); font-weight: 900; }
+.tangz-ds-plan .tangz-ds-price i { font-style: normal; font-size: 12px; }
+.tangz-ds-plan .tangz-ds-price b { font-size: 24px; }
+.tangz-ds-plan .tangz-ds-price s { color: #b9b1a4; font-size: 12px; font-weight: 400; margin-left: 3px; }
+.tangz-ds-plan.tangz-plan-active {
+  background: #fff;
+  border-color: var(--tangz-red);
+  box-shadow: 0 6px 16px rgba(226, 35, 26, 0.18);
+}
+.tangz-ds-plan.tangz-plan-active h3 { color: var(--tangz-red); }
+
+.tangz-ds-dots { display: flex; justify-content: center; gap: 5px; padding: 16px 0 90px; }
+.tangz-ds-dots span { width: 7px; height: 7px; border-radius: 4px; background: #ddd; }
+.tangz-ds-dots span:first-child { width: 22px; background: var(--tangz-red); }
+
+/* 底部购买条 */
+.tangz-ds-buybar {
+  position: fixed;
+  bottom: 66px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 420px;
+  background: #fff;
+  box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  z-index: 110;
+}
+.tangz-ds-buybar .tangz-ds-bcrown { position: relative; width: 40px; height: 40px; flex: none; }
+.tangz-ds-buybar .tangz-ds-bcrown svg { width: 40px; height: 40px; }
+.tangz-ds-buybar .tangz-ds-bcrown i {
+  position: absolute;
+  top: -5px;
+  right: -7px;
+  background: var(--tangz-red);
+  color: #fff;
+  font-style: normal;
+  font-size: 10px;
+  border-radius: 10px;
+  padding: 1px 5px;
+}
+.tangz-ds-buybar .tangz-ds-btitle { font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 4px; }
+.tangz-ds-buybar .tangz-ds-btitle i { font-style: normal; color: #bbb; border: 1px solid #ddd; border-radius: 50%; width: 14px; height: 14px; font-size: 10px; display: flex; align-items: center; justify-content: center; }
+.tangz-ds-buybar .tangz-ds-bprice { color: var(--tangz-red); font-weight: 900; font-size: 13px; }
+.tangz-ds-buybar .tangz-ds-bprice b { font-size: 22px; }
+.tangz-ds-buybar .tangz-ds-gift {
+  margin-left: auto;
+  border: 1px solid #ddd;
+  border-radius: 18px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.tangz-ds-buybar .tangz-ds-buy {
+  background: #111;
+  color: var(--tangz-gold);
+  border-radius: 20px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+.tangz-ds-buy:active { transform: scale(0.95); }
+
+/* ============================================================
+   页面五: 会员中心 member.html
+   ============================================================ */
+.tangz-mb-page { background: linear-gradient(180deg, #fdf6f0 0%, #f6f6f8 260px, var(--tangz-bg) 100%); padding-bottom: 90px; }
+.tangz-mb-top {
+  display: flex;
+  align-items: flex-start;
+  padding: 18px 18px 0;
+}
+.tangz-mb-avatarwrap { position: relative; }
+.tangz-mb-avatar { width: 92px; height: 92px; }
+.tangz-mb-avatar svg { width: 100%; height: 100%; }
+.tangz-mb-avatarbadge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 26px;
+  height: 26px;
+  background: var(--tangz-red);
+  border-radius: 50%;
+  border: 2px solid #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 12px;
+}
+.tangz-mb-tools { margin-left: auto; display: flex; gap: 18px; padding-top: 4px; }
+.tangz-mb-tools svg { width: 23px; height: 23px; }
+.tangz-mb-tools a:active { opacity: 0.6; }
+
+.tangz-mb-achieve {
+  margin: 6px 0 0 auto;
+  background: linear-gradient(100deg, #ffb14a, #ff7a3c);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 16px 0 0 16px;
+  padding: 7px 12px 7px 16px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 3px 8px rgba(255, 130, 60, 0.35);
+  animation: tangzPulse 2.4s infinite;
+}
+@keyframes tangzPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+.tangz-mb-achieve svg { width: 14px; height: 14px; }
+
+.tangz-mb-name {
+  padding: 4px 20px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tangz-mb-name h1 { font-size: 20px; font-weight: 800; }
+.tangz-mb-name .tangz-mb-wowbadge {
+  background: var(--tangz-red);
+  color: #fff;
+  font-style: italic;
+  font-weight: 900;
+  font-size: 12px;
+  border-radius: 8px 8px 8px 2px;
+  padding: 3px 8px;
+}
+
+.tangz-mb-stats {
+  display: flex;
+  padding: 16px 20px 6px;
+}
+.tangz-mb-stats div { flex: 1; }
+.tangz-mb-stats b {
+  display: block;
+  font-size: 21px;
+  font-weight: 900;
+  color: #222;
+}
+.tangz-mb-stats span {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  color: #888;
+  margin-top: 4px;
+}
+.tangz-mb-stats svg { width: 13px; height: 13px; }
+
+.tangz-mb-menu {
+  display: flex;
+  background: transparent;
+  padding: 14px 8px 18px;
+}
+.tangz-mb-menu a {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #444;
+}
+.tangz-mb-menu svg { width: 30px; height: 30px; transition: transform 0.2s; }
+.tangz-mb-menu a:active svg { transform: scale(0.85); }
+
+/* 大神卡推广卡 */
+.tangz-mb-promo {
+  margin: 0 12px;
+  border-radius: 20px;
+  background:
+    radial-gradient(120% 100% at 90% 0%, rgba(255, 200, 130, 0.35) 0%, rgba(255, 200, 130, 0) 40%),
+    linear-gradient(140deg, #e2231a 0%, #c31a12 100%);
+  padding: 14px 12px 12px;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.tangz-mb-promo .tangz-mb-promotag {
+  display: inline-block;
+  background: rgba(120, 8, 3, 0.45);
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 12px;
+}
+.tangz-mb-promo-head {
+  display: flex;
+  align-items: center;
+  margin-top: 8px;
+}
+.tangz-mb-promo-head h2 { font-size: 23px; font-weight: 900; letter-spacing: 1px; }
+.tangz-mb-promo-head .tangz-mb-openbtn {
+  margin-left: auto;
+  background: linear-gradient(180deg, #fff8ec, #ffe9bd);
+  color: #8a4a10;
+  font-size: 13px;
+  font-weight: 800;
+  border-radius: 18px;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.tangz-mb-promo-head .tangz-mb-openbtn b { font-size: 15px; }
+.tangz-mb-promo-sub { font-size: 12px; opacity: 0.9; margin-top: 4px; }
+
+.tangz-mb-promogrid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.tangz-mb-promocard {
+  background: #fff;
+  border-radius: 12px;
+  padding: 9px;
+  color: #333;
+}
+.tangz-mb-promocard h3 { font-size: 13px; font-weight: 800; color: #222; }
+.tangz-mb-promoimgs { display: flex; gap: 6px; margin-top: 7px; }
+.tangz-mb-promoitem { flex: 1; min-width: 0; }
+.tangz-mb-promoitem .tangz-mb-pimg { position: relative; }
+.tangz-mb-promoitem img { width: 100%; height: 56px; object-fit: cover; border-radius: 8px; }
+.tangz-mb-promoitem .tangz-mb-ptag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: var(--tangz-red);
+  color: #fff;
+  font-size: 9px;
+  padding: 1px 5px;
+  border-radius: 8px 0 8px 0;
+}
+.tangz-mb-promoitem p { font-size: 10px; color: #888; margin-top: 5px; text-decoration: line-through; }
+.tangz-mb-promoitem b { display: block; font-size: 13px; color: var(--tangz-red); margin-top: 1px; }
+.tangz-mb-promoitem b i { font-style: normal; font-size: 10px; }
+.tangz-mb-promohead-tag {
+  display: inline-block;
+  background: #fff2d8;
+  color: #a05a10;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 6px;
+  padding: 1px 6px;
+  margin-bottom: 5px;
+}
+
+/* 校园专区 */
+.tangz-mb-campus {
+  margin: 18px 12px 0;
+}
+.tangz-mb-campus-head {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.tangz-mb-campus-head h2 {
+  background: var(--tangz-red);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  border-radius: 12px 12px 12px 2px;
+  padding: 6px 14px;
+}
+.tangz-mb-campus-head a { margin-left: auto; font-size: 13px; color: #666; }
+.tangz-mb-campus-banner {
+  border-radius: 16px;
+  height: 120px;
+  background:
+    radial-gradient(100% 140% at 100% 0%, rgba(255, 190, 120, 0.4) 0%, rgba(255, 190, 120, 0) 45%),
+    linear-gradient(110deg, #d81e12 0%, #ef4030 100%);
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  padding: 16px;
+}
+.tangz-mb-campus-banner .tangz-mb-camtag {
+  display: inline-block;
+  background: #ffd24a;
+  color: #8a4a10;
+  font-size: 10px;
+  font-weight: 800;
+  border-radius: 10px 10px 10px 2px;
+  padding: 3px 8px;
+  transform: rotate(-6deg);
+}
+.tangz-mb-campus-banner h3 {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin-top: 8px;
+  text-shadow: 0 3px 8px rgba(130, 8, 3, 0.4);
+}
+.tangz-mb-campus-banner .tangz-mb-kfclogo {
+  position: absolute;
+  right: 14px;
+  top: 12px;
+  font-family: Georgia, serif;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+.tangz-mb-campus-banner svg.tangz-mb-chick { position: absolute; right: 16px; bottom: -6px; width: 74px; height: 74px; }
+
+/* ============================================================
+   三级子页面通用 (address / hotmenu / checkout / orders)
+   ============================================================ */
+.tangz-subhead {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #fff;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid #f3f3f3;
+}
+.tangz-subhead .tangz-back {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tangz-subhead .tangz-back svg { width: 22px; height: 22px; }
+.tangz-subhead h1 { font-size: 17px; font-weight: 700; color: #222; }
+
+/* ---------- 收货地址管理 address.html ---------- */
+.tangz-addr-label {
+  display: flex;
+  align-items: center;
+  padding: 14px 16px 10px;
+  font-size: 14px;
+  color: #333;
+  font-weight: 600;
+}
+.tangz-addr-label .tangz-addr-eye { margin-left: auto; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; }
+.tangz-addr-eye svg { width: 22px; height: 22px; }
+.tangz-addr-eye .tangz-eye-on { display: none; }
+.tangz-addr-eye.tangz-eye-open .tangz-eye-on { display: block; }
+.tangz-addr-eye.tangz-eye-open .tangz-eye-off { display: none; }
+
+.tangz-addr-card {
+  background: #fff;
+  padding: 16px 60px 14px 16px;
+  margin-bottom: 8px;
+  position: relative;
+}
+.tangz-addr-title { display: flex; align-items: center; gap: 7px; }
+.tangz-addr-title h3 {
+  font-size: 16px;
+  font-weight: 800;
+  color: #222;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tangz-addr-tag { flex: none; font-size: 11px; font-weight: 700; border-radius: 4px; padding: 2px 6px; }
+.tangz-tag-home { background: #ffe9d2; color: #f08200; }
+.tangz-tag-school { background: #e0f5e8; color: #2faf5e; }
+.tangz-addr-name { margin-top: 10px; font-size: 13px; color: #555; }
+.tangz-addr-contact { margin-top: 6px; font-size: 13px; color: #888; }
+.tangz-addr-edit {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tangz-addr-edit svg { width: 24px; height: 24px; }
+.tangz-addr-addbtn {
+  position: fixed;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 48px);
+  max-width: 372px;
+  background: var(--tangz-red);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 24px;
+  padding: 13px 0;
+  text-align: center;
+  box-shadow: 0 6px 16px rgba(226, 35, 26, 0.35);
+  z-index: 60;
+}
+
+/* ---------- 本店热卖(到店自取) hotmenu.html ---------- */
+.tangz-hm-head {
+  background: linear-gradient(180deg, #f03026 0%, var(--tangz-red) 100%);
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 26px;
+}
+.tangz-hm-hotword {
+  position: absolute;
+  top: -10px;
+  left: -6px;
+  font-size: 88px;
+  font-weight: 900;
+  font-style: italic;
+  font-family: "Arial Black", Arial;
+  letter-spacing: 4px;
+  color: rgba(255, 255, 255, 0.09);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.tangz-hm-headrow { display: flex; align-items: center; padding: 8px 14px 0; position: relative; }
+.tangz-hm-headrow h1 { color: #fff; font-size: 19px; font-weight: 800; margin-left: 6px; }
+.tangz-hm-backbtn { width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; }
+.tangz-hm-backbtn svg { width: 20px; height: 20px; }
+.tangz-hm-search {
+  margin-left: auto;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+}
+.tangz-hm-search svg { width: 17px; height: 17px; }
+.tangz-hm-pin {
+  width: 34px;
+  height: 34px;
+  margin-left: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ff6a5e, #c31a12);
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  color: #fff;
+  font-weight: 900;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tangz-hm-carousel {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 14px 12px 2px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  position: relative;
+}
+.tangz-hm-carousel::-webkit-scrollbar { display: none; }
+.tangz-hm-ccard {
+  flex: 0 0 31%;
+  background: #fff;
+  border-radius: 12px;
+  padding: 8px 8px 10px;
+  scroll-snap-align: start;
+}
+.tangz-hm-ccard img { width: 100%; height: 64px; object-fit: cover; border-radius: 8px; background: #f6dcdc; }
+.tangz-hm-cname {
+  font-size: 12px;
+  font-weight: 600;
+  color: #333;
+  margin-top: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tangz-hm-crow { display: flex; align-items: center; margin-top: 6px; }
+.tangz-hm-cprice { color: var(--tangz-red); font-size: 15px; font-weight: 900; }
+.tangz-hm-cadd {
+  margin-left: auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--tangz-red);
+  color: #fff;
+  font-size: 15px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tangz-hm-sheet {
+  background: #fff;
+  border-radius: 18px 18px 0 0;
+  margin-top: -18px;
+  position: relative;
+  z-index: 2;
+  padding: 16px 14px 0;
+}
+.tangz-hm-storerow { display: flex; align-items: center; }
+.tangz-hm-storeicon { width: 26px; height: 26px; flex: none; }
+.tangz-hm-storename { font-size: 19px; font-weight: 900; margin-left: 7px; color: #222; }
+.tangz-hm-book {
+  margin-left: auto;
+  border: 1.5px solid var(--tangz-red);
+  color: var(--tangz-red);
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 16px;
+  padding: 5px 16px;
+  background: #fff;
+}
+.tangz-hm-storeaddr { font-size: 12px; color: #999; margin-top: 5px; }
+.tangz-hm-tabs { display: flex; gap: 24px; margin-top: 14px; border-bottom: 1px solid #f2f2f2; }
+.tangz-hm-tab { position: relative; font-size: 16px; color: #666; padding: 6px 2px 10px; font-weight: 600; }
+.tangz-hm-tab-active { color: #222; font-weight: 800; }
+.tangz-hm-tab-active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: 28px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--tangz-red);
+}
+.tangz-hm-zhuan {
+  position: absolute;
+  top: -7px;
+  right: -26px;
+  background: var(--tangz-red);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  border-radius: 8px 8px 8px 2px;
+  padding: 2px 5px;
+}
+.tangz-hm-save { text-align: center; font-size: 12px; color: #3f9b53; padding: 10px 0 4px; }
+
+.tangz-hm-body { display: flex; min-height: 420px; }
+.tangz-hm-cats {
+  width: 76px;
+  flex: none;
+  background: #f6f6f6;
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.tangz-hm-cat {
+  position: relative;
+  font-size: 13px;
+  color: #555;
+  padding: 17px 4px;
+  text-align: center;
+  line-height: 1.35;
+}
+.tangz-hm-cat-active { background: #fff; color: var(--tangz-red); font-weight: 800; }
+.tangz-hm-catpin {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: 17px;
+  height: 17px;
+  background: var(--tangz-red);
+  color: #fff;
+  border-radius: 5px;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 900;
+  line-height: 17px;
+  text-align: center;
+}
+.tangz-hm-list { flex: 1; min-width: 0; padding: 10px 2px 96px 12px; }
+.tangz-hm-empty { text-align: center; color: #999; font-size: 13px; padding: 46px 0; }
+
+.tangz-hm-feat {
+  border: 2px solid var(--tangz-red);
+  border-radius: 12px;
+  padding: 8px;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.tangz-hm-feat > img { width: 86px; height: 64px; object-fit: cover; border-radius: 8px; flex: none; background: #f6dcdc; }
+.tangz-hm-featinfo { flex: 1; min-width: 0; }
+.tangz-hm-featname { font-size: 14px; font-weight: 800; color: #222; }
+.tangz-hm-feattags { display: flex; gap: 5px; margin-top: 5px; }
+.tangz-hm-feattags span { font-size: 9px; border-radius: 4px; padding: 2px 5px; }
+.tangz-hm-feattags span:first-child { background: var(--tangz-red); color: #fff; }
+.tangz-hm-feattags span:last-child { background: #ffe9d2; color: #f08200; }
+.tangz-hm-featrow { display: flex; align-items: center; margin-top: 7px; }
+.tangz-hm-featprice { color: var(--tangz-red); font-size: 19px; font-weight: 900; }
+.tangz-hm-featbtn {
+  margin-left: auto;
+  background: var(--tangz-red);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 14px;
+  padding: 6px 12px;
+}
+
+.tangz-hm-catname { font-size: 14px; font-weight: 700; color: #333; padding: 13px 2px 3px; }
+.tangz-hm-item {
+  position: relative;
+  display: flex;
+  gap: 10px;
+  padding: 10px 0 14px;
+  border-bottom: 1px solid #f5f5f5;
+}
+.tangz-hm-item:last-child { border-bottom: none; }
+.tangz-hm-item > img { width: 116px; height: 86px; object-fit: cover; border-radius: 10px; flex: none; background: #f6dcdc; }
+.tangz-hm-info { flex: 1; min-width: 0; display: flex; flex-direction: column; padding-right: 2px; }
+.tangz-hm-iname { font-size: 14px; font-weight: 700; color: #222; }
+.tangz-hm-isub { font-size: 12px; color: #999; margin-top: 3px; }
+.tangz-hm-itags { position: absolute; right: 2px; top: 12px; display: flex; gap: 4px; }
+.tangz-hm-itags span {
+  font-size: 9px;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--tangz-red);
+  color: #fff;
+}
+.tangz-hm-iprice { margin-top: auto; display: flex; align-items: flex-end; }
+.tangz-hm-iprice s { color: #bbb; font-size: 11px; margin-right: 6px; }
+.tangz-hm-iprice b { color: #222; font-size: 17px; font-weight: 900; }
+.tangz-hm-isuffix { font-style: normal; font-size: 11px; color: #666; margin-left: 2px; }
+.tangz-hm-add {
+  margin-left: auto;
+  background: var(--tangz-red);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 14px;
+  padding: 6px 12px;
+}
+
+.tangz-hm-bar {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 24px);
+  max-width: 396px;
+  z-index: 60;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.tangz-hm-barhelp {
+  flex: none;
+  background: #1d1d20;
+  border-radius: 15px;
+  color: #fff;
+  text-align: center;
+  padding: 6px 12px;
+  font-size: 10px;
+  line-height: 1.4;
+}
+.tangz-hm-barhelp b { display: block; font-size: 13px; font-weight: 800; }
+.tangz-hm-barmain {
+  flex: 1;
+  min-width: 0;
+  background: #46464c;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-size: 14px;
+  min-height: 50px;
+  padding: 0 14px;
+}
+.tangz-hm-barmain svg { width: 20px; height: 20px; flex: none; }
+.tangz-hm-bartxt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tangz-hm-bartxt em { font-style: normal; font-size: 11px; opacity: 0.75; display: block; }
+.tangz-hm-barprice { margin-left: auto; font-size: 16px; font-weight: 900; }
+.tangz-hm-bargo {
+  background: var(--tangz-red);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 14px;
+  padding: 7px 14px;
+}
+
+/* ---------- 确认订单(购物车) checkout.html ---------- */
+.tangz-ck-body { padding-bottom: 96px; }
+.tangz-ck-store { background: #fff; margin: 10px 12px 0; border-radius: 14px; padding: 16px; }
+.tangz-ck-storerow { display: flex; align-items: center; }
+.tangz-ck-modetag {
+  background: var(--tangz-red);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 6px;
+  padding: 3px 7px;
+  flex: none;
+}
+.tangz-ck-storeicon { width: 30px; height: 30px; margin-left: 8px; flex: none; }
+.tangz-ck-storename { font-size: 20px; font-weight: 900; margin-left: 8px; color: #222; }
+.tangz-ck-storearrow {
+  margin-left: auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #2d2d31;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  flex: none;
+}
+.tangz-ck-storenote { font-size: 13px; color: #666; margin-top: 7px; padding-left: 2px; }
+.tangz-ck-modes { display: flex; gap: 12px; margin-top: 14px; }
+.tangz-ck-mode {
+  position: relative;
+  flex: 1;
+  border: 1.5px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 12px 10px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #fff;
+  text-align: left;
+}
+.tangz-ck-mode-on { border: 2px solid var(--tangz-red); }
+.tangz-ck-modeicon { width: 36px; height: 36px; flex: none; }
+.tangz-ck-modename { font-size: 15px; font-weight: 800; color: #222; }
+.tangz-ck-modesub { font-size: 11px; color: #999; margin-top: 2px; }
+.tangz-ck-modecheck {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 20px;
+  height: 20px;
+  background: var(--tangz-red);
+  border-radius: 0 12px 0 12px;
+  color: #fff;
+  font-size: 11px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.tangz-ck-mode-on .tangz-ck-modecheck { display: flex; }
+.tangz-ck-wait { font-size: 13px; color: #333; padding: 14px 4px 2px; }
+.tangz-ck-wait b { color: var(--tangz-red); font-size: 16px; margin: 0 3px; font-weight: 800; }
+.tangz-ck-phone {
+  background: #fff;
+  margin: 12px 12px 0;
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: #333;
+}
+.tangz-ck-phone b { margin-left: auto; font-weight: 600; color: #222; font-size: 15px; }
+
+.tangz-ck-detail { margin: 16px 12px 0; }
+.tangz-ck-detail h2 { font-size: 17px; font-weight: 900; padding: 0 4px 10px; color: #222; }
+.tangz-ck-item { background: #fff; border-radius: 14px; padding: 14px; display: flex; gap: 10px; }
+.tangz-ck-item > img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; flex: none; background: #f6dcdc; }
+.tangz-ck-iteminfo { flex: 1; min-width: 0; }
+.tangz-ck-itemname { font-size: 15px; font-weight: 800; color: #222; }
+.tangz-ck-itemsubs { margin-top: 4px; }
+.tangz-ck-itemsubs p { font-size: 12px; color: #888; line-height: 1.7; }
+.tangz-ck-itemcount { font-size: 12px; color: #555; margin-top: 4px; }
+.tangz-ck-itemprice { margin-left: auto; text-align: right; flex: none; }
+.tangz-ck-itemprice b { display: block; font-size: 15px; color: #222; }
+.tangz-ck-itemprice s { font-size: 11px; color: #bbb; }
+
+.tangz-ck-recbox { background: #fdf3ee; border-radius: 14px; margin-top: 12px; padding: 14px; }
+.tangz-ck-rechead { font-size: 14px; font-weight: 700; color: #333; display: flex; align-items: center; gap: 6px; }
+.tangz-ck-rechead svg { width: 18px; height: 18px; flex: none; }
+.tangz-ck-rechead i { font-style: normal; color: var(--tangz-red); }
+.tangz-ck-rec { display: flex; align-items: center; gap: 10px; margin-top: 13px; }
+.tangz-ck-rec > img { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; flex: none; background: #f6dcdc; }
+.tangz-ck-recinfo { flex: 1; min-width: 0; }
+.tangz-ck-recname { font-size: 14px; font-weight: 700; color: #222; }
+.tangz-ck-recprice { margin-top: 3px; }
+.tangz-ck-recprice b { color: var(--tangz-red); font-size: 14px; }
+.tangz-ck-recprice s { color: #bbb; font-size: 11px; margin-left: 5px; }
+.tangz-ck-recadd {
+  margin-left: auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--tangz-red);
+  color: #fff;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  transition: transform 0.2s, background 0.2s;
+}
+.tangz-ck-recadd:active { transform: scale(0.85); }
+.tangz-ck-recadded { background: #2faf5e; }
+
+.tangz-ck-bar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 420px;
+  background: #fff;
+  border-top: 1px solid #f0f0f0;
+  display: flex;
+  align-items: center;
+  padding: 10px 14px 14px;
+  z-index: 60;
+}
+.tangz-ck-totalwrap { margin-left: auto; text-align: right; margin-right: 12px; }
+.tangz-ck-totallabel { font-size: 13px; color: #333; }
+.tangz-ck-total { color: var(--tangz-red); font-size: 20px; font-weight: 900; }
+.tangz-ck-save { display: block; font-size: 11px; color: var(--tangz-red); margin-top: 2px; }
+.tangz-ck-submit {
+  background: var(--tangz-red);
+  color: #fff;
+  border-radius: 26px;
+  padding: 8px 22px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.35;
+  flex: none;
+}
+.tangz-ck-submit em { display: block; font-style: normal; font-size: 10px; font-weight: 400; opacity: 0.85; }
+
+/* ---------- 我的订单 orders.html ---------- */
+.tangz-od-tabs {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: #fff;
+  padding: 0 14px;
+  border-bottom: 1px solid #f2f2f2;
+  position: sticky;
+  top: 48px;
+  z-index: 40;
+}
+.tangz-od-tab { position: relative; font-size: 15px; color: #666; padding: 12px 0 10px; }
+.tangz-od-tab-active { color: #111; font-weight: 800; }
+.tangz-od-tab-active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: 24px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--tangz-red);
+}
+.tangz-od-vip { margin-left: auto; display: flex; align-items: center; gap: 4px; color: #888; font-size: 12px; }
+.tangz-od-vip svg { width: 17px; height: 17px; }
+
+.tangz-od-list { padding: 10px 12px 20px; }
+.tangz-od-card { background: #fff; border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+.tangz-od-top { display: flex; align-items: center; }
+.tangz-od-tag {
+  border: 1px solid var(--tangz-red);
+  color: var(--tangz-red);
+  font-size: 11px;
+  border-radius: 4px;
+  padding: 1px 5px;
+  flex: none;
+}
+.tangz-od-store { font-size: 16px; font-weight: 800; margin-left: 8px; color: #222; }
+.tangz-od-status { margin-left: auto; font-size: 13px; color: #888; }
+.tangz-od-status i { font-style: normal; margin-left: 2px; }
+.tangz-od-time { font-size: 12px; color: #999; margin-top: 6px; }
+.tangz-od-body { display: flex; align-items: center; margin-top: 10px; }
+.tangz-od-body img { width: 96px; height: 72px; object-fit: cover; border-radius: 10px; background: #f6dcdc; }
+.tangz-od-price { margin-left: auto; text-align: right; }
+.tangz-od-price b { font-size: 17px; font-weight: 900; color: #222; }
+.tangz-od-price span { display: block; font-size: 12px; color: #999; margin-top: 4px; }
+.tangz-od-btns { display: flex; justify-content: flex-end; gap: 10px; margin-top: 12px; }
+.tangz-od-invoice {
+  border: 1px solid #ddd;
+  background: #fff;
+  color: #333;
+  font-size: 13px;
+  border-radius: 18px;
+  padding: 8px 18px;
+}
+.tangz-od-rebuy {
+  background: var(--tangz-red);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 18px;
+  padding: 8px 18px;
+}
+.tangz-od-empty { text-align: center; color: #999; font-size: 13px; padding: 60px 0; }
+.tangz-od-foot { text-align: center; font-size: 13px; color: #999; padding: 26px 0 40px; }

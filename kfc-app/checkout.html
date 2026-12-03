@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!-- ============================================
+  页面: 肯德基APP - 确认订单/购物车(三级内容页)
+  学生: 汤智科  学号: 24001010902
+  课程: 高级网页设计I 期末作品(仿肯德基手机APP, 仅供学习)
+  布局选择器: tangz_ckStore / tangz_ckItem / tangz_ckRecs / tangz_ckBar
+============================================ -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>24001010902 汤智科 - 肯德基APP - 确认订单</title>
+  <link rel="stylesheet" href="css/tangz.css">
+</head>
+<body data-page="checkout">
+<div class="tangz-app">
+
+  <div class="tangz-statusbar">
+    <span>15:05</span>
+    <span class="tangz-sb-right"><i>4G</i><i>5G</i><span class="tangz-sb-batt">52</span></span>
+  </div>
+
+  <header class="tangz-subhead">
+    <a class="tangz-back" href="hotmenu.html" aria-label="返回">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2.2"><path d="M15 4 L7 12 L15 20" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <h1>确认订单</h1>
+  </header>
+
+  <main class="tangz-ck-body">
+    <!-- 门店 + 就餐方式 -->
+    <section class="tangz-ck-store">
+      <div class="tangz-ck-storerow">
+        <span class="tangz-ck-modetag">自取</span>
+        <svg class="tangz-ck-storeicon" viewBox="0 0 24 24" fill="none" stroke="#e2231a" stroke-width="1.9"><path d="M4 9 L5.5 4.5 H18.5 L20 9" stroke-linejoin="round"/><path d="M4 9 h16 v10 h-16 z" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="5"/></svg>
+        <b class="tangz-ck-storename" id="tangz_ckStore">大连东软</b>
+        <span class="tangz-ck-storearrow">›</span>
+      </div>
+      <p class="tangz-ck-storenote">尽快取餐 ›</p>
+
+      <div class="tangz-ck-modes">
+        <button class="tangz-ck-mode" data-mode="dine">
+          <svg class="tangz-ck-modeicon" viewBox="0 0 40 40" fill="none"><path d="M8 8 h10 l-1.4 12 h-7.2 z" stroke="#e2231a" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 20 a6 6 0 0 0 7 0" stroke="#e2231a" stroke-width="1.8"/><path d="M22 22 a6 6 0 0 1 12 0 v6 h-12 z" fill="#e2231a"/><rect x="20" y="28" width="16" height="3.4" rx="1.7" fill="#e2231a"/></svg>
+          <span><b class="tangz-ck-modename">堂食</b><i class="tangz-ck-modesub" style="display:block">店内就餐</i></span>
+        </button>
+        <button class="tangz-ck-mode tangz-ck-mode-on" data-mode="takeout">
+          <svg class="tangz-ck-modeicon" viewBox="0 0 40 40" fill="none"><path d="M10 13 h20 l-2 18 h-16 z" stroke="#e2231a" stroke-width="2" stroke-linejoin="round" fill="#fdecea"/><path d="M15 13 V10 a5 5 0 0 1 10 0 v3" stroke="#e2231a" stroke-width="2"/></svg>
+          <span><b class="tangz-ck-modename">外带</b><i class="tangz-ck-modesub" style="display:block">到店自提</i></span>
+          <span class="tangz-ck-modecheck">✓</span>
+        </button>
+      </div>
+      <p class="tangz-ck-wait" id="tangz_ckWait">前面约 <b>2</b> 单制作中，预计等待 <b>7</b> 分钟后取餐</p>
+    </section>
+
+    <!-- 联系电话 -->
+    <section class="tangz-ck-phone">联系电话<b id="tangz_ckPhone">18167565146</b></section>
+
+    <!-- 餐品详情 -->
+    <section class="tangz-ck-detail">
+      <h2>餐品详情</h2>
+      <div class="tangz-ck-item" id="tangz_ckItem"></div>
+
+      <!-- 优惠搭配推荐 (布局选择器: tangz_ckRecs) -->
+      <div class="tangz-ck-recbox">
+        <div class="tangz-ck-rechead">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#e2231a" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1" fill="#e2231a" stroke="none"/><circle cx="15" cy="10" r="1" fill="#e2231a" stroke="none"/><path d="M8.5 14.5 c1.8 1.8 5.2 1.8 7 0" stroke-linecap="round"/></svg>
+          为您推荐<i>优惠搭配</i>！
+        </div>
+        <div id="tangz_ckRecs"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 底部结算条 (布局选择器: tangz_ckBar) -->
+  <div class="tangz-ck-bar">
+    <div class="tangz-ck-totalwrap">
+      <span class="tangz-ck-totallabel">合计:</span> <b class="tangz-ck-total" id="tangz_ckTotal">¥14.9</b>
+      <span class="tangz-ck-save" id="tangz_ckSave">共优惠 ¥22.7</span>
+    </div>
+    <button class="tangz-ck-submit" id="tangz_ckSubmit">提交订单<em>Checkout</em></button>
+  </div>
+</div>
+
+<script src="js/tangz-data.js"></script>
+<script src="js/tangz.js"></script>
+</body>
+</html>

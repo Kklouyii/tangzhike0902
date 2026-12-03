@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<!-- ============================================
+  页面: 肯德基APP - AI点餐(二级页面)
+  学生: 汤智科  学号: 24001010902
+  课程: 高级网页设计I 期末作品(仿肯德基手机APP, 仅供学习)
+  布局选择器: tangz_header / tangz_main / tangz_footer / tangz_nav
+============================================ -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>24001010902 汤智科 - 肯德基APP - AI点餐</title>
+  <link rel="stylesheet" href="css/tangz.css">
+</head>
+<body data-page="ai">
+<div class="tangz-app tangz-app-ai">
+  <div class="tangz-ai-page">
+
+    <div class="tangz-ai-stars"></div>
+
+    <!-- 顶部栏 -->
+    <header id="tangz_header" class="tangz-ai-topbar">
+      <button class="tangz-ai-back" onclick="history.length>1?history.back():location.href='index.html'">‹</button>
+      <button class="tangz-ai-voice">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9 v6 h4 l5 4 V5 L8 9 Z" fill="currentColor" stroke="none"/><line x1="16" y1="9" x2="21" y2="15"/><line x1="21" y1="9" x2="16" y2="15"/></svg>
+        默认语音<i>▾</i>
+      </button>
+    </header>
+
+    <!-- 品牌主视觉: KFC × 三体 -->
+    <section class="tangz-ai-hero">
+      <!-- 炸鸡彗星 -->
+      <svg class="tangz-ai-comet tangz-ai-comet1" viewBox="0 0 140 70" aria-hidden="true">
+        <defs><linearGradient id="tangzFlame1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff7b2d" stop-opacity="0"/><stop offset="0.55" stop-color="#ff9d3c" stop-opacity="0.5"/><stop offset="1" stop-color="#ffd28a"/></linearGradient></defs>
+        <path d="M4 42 Q50 22 94 34" stroke="url(#tangzFlame1)" stroke-width="16" fill="none" stroke-linecap="round"/>
+        <g transform="translate(102 32) rotate(-28)"><ellipse cx="8" cy="0" rx="16" ry="11" fill="#d98a3f"/><ellipse cx="5" cy="-3" rx="6" ry="4" fill="#c8772f"/><ellipse cx="12" cy="4" rx="4" ry="3" fill="#c8772f"/><rect x="-14" y="-2.5" width="14" height="5" rx="2.5" fill="#f6e8d4"/><circle cx="-14" cy="0" r="4" fill="#f6e8d4"/></g>
+      </svg>
+      <svg class="tangz-ai-comet tangz-ai-comet2" viewBox="0 0 140 70" aria-hidden="true">
+        <defs><linearGradient id="tangzFlame2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff7b2d" stop-opacity="0"/><stop offset="0.55" stop-color="#ff9d3c" stop-opacity="0.5"/><stop offset="1" stop-color="#ffd28a"/></linearGradient></defs>
+        <path d="M4 42 Q50 22 94 34" stroke="url(#tangzFlame2)" stroke-width="16" fill="none" stroke-linecap="round"/>
+        <g transform="translate(102 32) rotate(-28)"><ellipse cx="8" cy="0" rx="16" ry="11" fill="#d98a3f"/><ellipse cx="5" cy="-3" rx="6" ry="4" fill="#c8772f"/><ellipse cx="12" cy="4" rx="4" ry="3" fill="#c8772f"/><rect x="-14" y="-2.5" width="14" height="5" rx="2.5" fill="#f6e8d4"/><circle cx="-14" cy="0" r="4" fill="#f6e8d4"/></g>
+      </svg>
+      <svg class="tangz-ai-comet tangz-ai-comet3" viewBox="0 0 140 70" aria-hidden="true">
+        <defs><linearGradient id="tangzFlame3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff7b2d" stop-opacity="0"/><stop offset="0.55" stop-color="#ff9d3c" stop-opacity="0.5"/><stop offset="1" stop-color="#ffd28a"/></linearGradient></defs>
+        <path d="M4 42 Q50 22 94 34" stroke="url(#tangzFlame3)" stroke-width="16" fill="none" stroke-linecap="round"/>
+        <g transform="translate(102 32) rotate(-28)"><ellipse cx="8" cy="0" rx="16" ry="11" fill="#d98a3f"/><ellipse cx="5" cy="-3" rx="6" ry="4" fill="#c8772f"/><ellipse cx="12" cy="4" rx="4" ry="3" fill="#c8772f"/><rect x="-14" y="-2.5" width="14" height="5" rx="2.5" fill="#f6e8d4"/><circle cx="-14" cy="0" r="4" fill="#f6e8d4"/></g>
+      </svg>
+
+      <div class="tangz-ai-hero-brand">
+        <b>KFC</b><i>三体</i><em>三体<br>20周年</em>
+      </div>
+      <h1>天生翅粉<br>宇宙同频</h1>
+    </section>
+
+    <!-- 对话主体 (布局选择器: tangz_main) -->
+    <main id="tangz_main">
+      <div class="tangz-ai-card">
+        <div class="tangz-ai-msgs" id="tangz_aiMsgs">
+          <p class="tangz-ai-greet">你好！<br>我是小K，您的智能点餐助手~</p>
+          <p class="tangz-ai-greet-sub">你来说，我来点。轻松下单交给我吧</p>
+          <p class="tangz-ai-hint">你可以按住小K，这样说：<i>"来份单人餐""我要喝咖啡""发射坐标"</i></p>
+          <p class="tangz-ai-quicktitle">你也可以快速点击以下</p>
+          <div class="tangz-ai-chips">
+            <button class="tangz-ai-chip" data-label="周末疯狂拼，抽行李箱大奖！">周末疯狂拼，抽行李箱大奖！<i>↑</i></button>
+            <button class="tangz-ai-chip" data-label="人气热卖">人气热卖<i>↑</i></button>
+            <button class="tangz-ai-chip" data-label="发射坐标">发射坐标<i>↑</i></button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- 语音操作区 -->
+    <div class="tangz-ai-controls">
+      <button class="tangz-ai-roundbtn" onclick="tangzToast('键盘输入即将上线')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2.5"/><line x1="6.5" y1="9.5" x2="6.5" y2="9.5"/><line x1="10" y1="9.5" x2="10" y2="9.5"/><line x1="13.5" y1="9.5" x2="13.5" y2="9.5"/><line x1="17" y1="9.5" x2="17" y2="9.5"/><line x1="7" y1="14.5" x2="17" y2="14.5" stroke-linecap="round"/></svg>
+      </button>
+      <button class="tangz-ai-hold" id="tangz_aiHold">
+        <span class="tangz-ai-hold-k">K</span>按住说话
+        <span class="tangz-ai-waves" style="position:absolute;right:16px;top:20px;"><i></i><i></i><i></i><i></i><i></i></span>
+      </button>
+      <button class="tangz-ai-roundbtn" onclick="tangzToast('音量已调至最大')">
+        <span class="tangz-ai-waves"><i></i><i></i><i></i><i></i><i></i></span>
+      </button>
+    </div>
+
+    <!-- 页脚 (布局选择器: tangz_footer) -->
+    <footer id="tangz_footer" class="tangz-ai-footer">
+      <p>请在使用本功能前阅读并接受<i>《授权协议》</i></p>
+      <p>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L15 9 H22 L16.5 13.5 L18.5 21 L12 16.8 L5.5 21 L7.5 13.5 L2 9 H9 Z"/></svg>
+        通义千问 提供大模型服务
+      </p>
+      <p style="opacity:.45;font-size:10px;">24001010902 汤智科 · 高级网页设计I 期末作品</p>
+    </footer>
+  </div>
+</div>
+
+<script src="js/tangz-data.js"></script>
+<script src="js/tangz.js"></script>
+</body>
+</html>

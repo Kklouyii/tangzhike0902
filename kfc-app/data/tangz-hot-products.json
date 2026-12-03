@@ -1,0 +1,8 @@
+{
+  "products": [
+    { "id": 1, "name": "周末疯狂拼畅选4件桶", "tag": "4件299", "img": "images/tangz-food-combo4.jpg" },
+    { "id": 2, "name": "周末疯狂拼畅选8件桶", "tag": "8件499", "img": "images/tangz-food-combo8.jpg" },
+    { "id": 3, "name": "肉霸堡单人餐", "tag": "人气单品", "img": "images/tangz-food-burger1.jpg" },
+    { "id": 4, "name": "肉霸堡人气餐", "tag": "热销TOP1", "img": "images/tangz-food-burger2.jpg" }
+  ]
+}
