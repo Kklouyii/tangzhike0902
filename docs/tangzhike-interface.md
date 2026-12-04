@@ -1,6 +1,6 @@
 # 味见校园 · 接口文档
 
-> 姓名：张同学　学号：2026xxxxxx　时间：2026-12-03
+> 姓名：汤智科　学号：24001010902　时间：2026-12-03
 > 基础地址：`http://localhost:3000`
 > 统一响应：`{ "code": 0, "message": "ok", "data": ... }`；`code === 0` 表示成功，`401` 未登录，`403` 无权限。
 
@@ -44,7 +44,7 @@
 
 ```json
 {
-  "username": "zhang_xiaoyu",
+  "username": "tangzhike_xiaoyu",
   "password": "abc123456",
   "nickname": "小雨同学",
   "phone": "13800000002",
@@ -65,7 +65,7 @@
     "token": "eyJ1aWQiOjIsInJvbGUiOiJ1c2VyIiwiZXhwIjoxNzY1...2c9a",
     "user": {
       "id": 2,
-      "username": "zhang_xiaoyu",
+      "username": "tangzhike_xiaoyu",
       "nickname": "小雨同学",
       "phone": "13800000002",
       "role": "user",
@@ -81,7 +81,7 @@
 
 ```json
 {
-  "username": "zhang_admin",
+  "username": "tangzhike_admin",
   "password": "admin123456",
   "captchaId": "2f1c9b0e-...",
   "captcha": "A3F9"
@@ -100,7 +100,7 @@
   "message": "ok",
   "data": {
     "id": 2,
-    "username": "zhang_xiaoyu",
+    "username": "tangzhike_xiaoyu",
     "nickname": "小雨同学",
     "phone": "13800000002",
     "role": "user",
@@ -239,7 +239,7 @@
       "content": "味道没得说，就是晚高峰排队有点久。",
       "created_at": "2026-11-29 14:17:33",
       "nickname": "林同学",
-      "username": "zhang_lin"
+      "username": "tangzhike_lin"
     }
   ]
 }

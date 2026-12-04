@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   味见校园 · 注册页
-  姓名：张同学    学号：2026xxxxxx    时间：2026-12-03
+  姓名：汤智科    学号：24001010902    时间：2026-12-03
 -->
 <html lang="zh-CN">
 <head>
@@ -11,74 +11,74 @@
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
   <meta name="description" content="注册味见校园账号，加入校园美食分享社区。">
   <title>注册 · 味见校园</title>
-  <link rel="stylesheet" href="css/zhang.css">
+  <link rel="stylesheet" href="css/tangzhike.css">
 </head>
-<body class="zhang-body" data-page="register">
-  <div class="zhang-app zhang-app--plain zhang-auth">
-    <header class="zhang-auth__head">
-      <a class="zhang-auth__back" href="login.html" aria-label="返回登录">
-        <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-back"></use></svg>
+<body class="tangzhike-body" data-page="register">
+  <div class="tangzhike-app tangzhike-app--plain tangzhike-auth">
+    <header class="tangzhike-auth__head">
+      <a class="tangzhike-auth__back" href="login.html" aria-label="返回登录">
+        <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-back"></use></svg>
       </a>
       <h1>加入味见</h1>
       <p>注册一个账号 · 记录你在校园吃过的每一口</p>
     </header>
 
-    <main class="zhang-auth__body">
-      <form id="zhang-register-form" novalidate>
-        <div class="zhang-field">
-          <label class="zhang-field__label" for="zhang-username">用户名 <span>4-16 位字母数字下划线</span></label>
-          <input class="zhang-input" id="zhang-username" name="username" type="text" autocomplete="username" placeholder="字母开头，如 zhang_xiaoyu">
-          <div class="zhang-error" id="zhang-username-error"></div>
+    <main class="tangzhike-auth__body">
+      <form id="tangzhike-register-form" novalidate>
+        <div class="tangzhike-field">
+          <label class="tangzhike-field__label" for="tangzhike-username">用户名 <span>4-16 位字母数字下划线</span></label>
+          <input class="tangzhike-input" id="tangzhike-username" name="username" type="text" autocomplete="username" placeholder="字母开头，如 tangzhike_xiaoyu">
+          <div class="tangzhike-error" id="tangzhike-username-error"></div>
         </div>
 
-        <div class="zhang-field">
-          <label class="zhang-field__label" for="zhang-nickname">昵称 <span>选填，最多 12 字</span></label>
-          <input class="zhang-input" id="zhang-nickname" name="nickname" type="text" maxlength="12" placeholder="同学们怎么称呼你">
-          <div class="zhang-error" id="zhang-nickname-error"></div>
+        <div class="tangzhike-field">
+          <label class="tangzhike-field__label" for="tangzhike-nickname">昵称 <span>选填，最多 12 字</span></label>
+          <input class="tangzhike-input" id="tangzhike-nickname" name="nickname" type="text" maxlength="12" placeholder="同学们怎么称呼你">
+          <div class="tangzhike-error" id="tangzhike-nickname-error"></div>
         </div>
 
-        <div class="zhang-field">
-          <label class="zhang-field__label" for="zhang-phone">手机号 <span>选填</span></label>
-          <input class="zhang-input" id="zhang-phone" name="phone" type="tel" inputmode="numeric" maxlength="11" placeholder="用于找回账号">
-          <div class="zhang-error" id="zhang-phone-error"></div>
+        <div class="tangzhike-field">
+          <label class="tangzhike-field__label" for="tangzhike-phone">手机号 <span>选填</span></label>
+          <input class="tangzhike-input" id="tangzhike-phone" name="phone" type="tel" inputmode="numeric" maxlength="11" placeholder="用于找回账号">
+          <div class="tangzhike-error" id="tangzhike-phone-error"></div>
         </div>
 
-        <div class="zhang-field">
-          <label class="zhang-field__label" for="zhang-password">密码 <span>6-20 位，含字母和数字</span></label>
-          <input class="zhang-input" id="zhang-password" name="password" type="password" autocomplete="new-password" placeholder="请设置登录密码">
-          <div class="zhang-hint">
-            <span id="zhang-strength-text">密码强度：未输入</span>
+        <div class="tangzhike-field">
+          <label class="tangzhike-field__label" for="tangzhike-password">密码 <span>6-20 位，含字母和数字</span></label>
+          <input class="tangzhike-input" id="tangzhike-password" name="password" type="password" autocomplete="new-password" placeholder="请设置登录密码">
+          <div class="tangzhike-hint">
+            <span id="tangzhike-strength-text">密码强度：未输入</span>
           </div>
-          <div class="zhang-error" id="zhang-password-error"></div>
+          <div class="tangzhike-error" id="tangzhike-password-error"></div>
         </div>
 
-        <div class="zhang-field">
-          <label class="zhang-field__label" for="zhang-password2">确认密码 <span>再输入一次</span></label>
-          <input class="zhang-input" id="zhang-password2" name="password2" type="password" autocomplete="new-password" placeholder="请再次输入密码">
-          <div class="zhang-error" id="zhang-password2-error"></div>
+        <div class="tangzhike-field">
+          <label class="tangzhike-field__label" for="tangzhike-password2">确认密码 <span>再输入一次</span></label>
+          <input class="tangzhike-input" id="tangzhike-password2" name="password2" type="password" autocomplete="new-password" placeholder="请再次输入密码">
+          <div class="tangzhike-error" id="tangzhike-password2-error"></div>
         </div>
 
-        <div class="zhang-field">
-          <label class="zhang-field__label" for="zhang-captcha">图形验证码 <span>CAPTCHA</span></label>
-          <div class="zhang-input-group">
-            <input class="zhang-input" id="zhang-captcha" name="captcha" type="text" maxlength="4" autocomplete="off" placeholder="输入右侧 4 位字符">
-            <button type="button" class="zhang-captcha" id="zhang-captcha-btn" aria-label="点击刷新验证码">
+        <div class="tangzhike-field">
+          <label class="tangzhike-field__label" for="tangzhike-captcha">图形验证码 <span>CAPTCHA</span></label>
+          <div class="tangzhike-input-group">
+            <input class="tangzhike-input" id="tangzhike-captcha" name="captcha" type="text" maxlength="4" autocomplete="off" placeholder="输入右侧 4 位字符">
+            <button type="button" class="tangzhike-captcha" id="tangzhike-captcha-btn" aria-label="点击刷新验证码">
               <img src="" alt="图形验证码">
             </button>
           </div>
-          <div class="zhang-error" id="zhang-captcha-error"></div>
+          <div class="tangzhike-error" id="tangzhike-captcha-error"></div>
         </div>
 
-        <div class="zhang-error" id="zhang-register-error"></div>
-        <button type="submit" class="zhang-btn zhang-btn--primary zhang-btn--block" id="zhang-register-submit">注 册</button>
+        <div class="tangzhike-error" id="tangzhike-register-error"></div>
+        <button type="submit" class="tangzhike-btn tangzhike-btn--primary tangzhike-btn--block" id="tangzhike-register-submit">注 册</button>
       </form>
 
-      <p class="zhang-auth__switch">已经有账号？<a href="login.html">直接登录</a></p>
+      <p class="tangzhike-auth__switch">已经有账号？<a href="login.html">直接登录</a></p>
     </main>
 
-    <footer class="zhang-footer" style="margin-top:26px">
-      <div class="zhang-footer__brand">味见校园</div>
-      <small>高级网页设计 I · 三级项目 · 张同学 2026xxxxxx<br>注册信息仅用于课程项目演示 · 密码加密存储</small>
+    <footer class="tangzhike-footer" style="margin-top:26px">
+      <div class="tangzhike-footer__brand">味见校园</div>
+      <small>高级网页设计 I · 三级项目 · 汤智科 24001010902<br>注册信息仅用于课程项目演示 · 密码加密存储</small>
     </footer>
   </div>
 

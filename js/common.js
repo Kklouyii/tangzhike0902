@@ -1,13 +1,13 @@
 /**
  * 味见校园 · 公共组件与工具
- * 姓名：张同学    学号：2026xxxxxx    时间：2026-12-03
+ * 姓名：汤智科    学号：24001010902    时间：2026-12-03
  */
-(function zhangCommonModule() {
+(function tangzhikeCommonModule() {
   'use strict';
 
-  const ZHANG_FAV_KEY = 'zhang_favorites';
+  const TANGZHIKE_FAV_KEY = 'tangzhike_favorites';
 
-  function zhangEsc(value) {
+  function tangzhikeEsc(value) {
     return String(value === undefined || value === null ? '' : value)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
@@ -16,129 +16,129 @@
       .replace(/'/g, '&#39;');
   }
 
-  function zhangIcon(name, className = '') {
-    return `<svg class="zhang-icon ${className}" aria-hidden="true"><use href="images/icons.svg#icon-${name}"></use></svg>`;
+  function tangzhikeIcon(name, className = '') {
+    return `<svg class="tangzhike-icon ${className}" aria-hidden="true"><use href="images/icons.svg#icon-${name}"></use></svg>`;
   }
 
-  function zhangQuery(name) {
+  function tangzhikeQuery(name) {
     return new URLSearchParams(location.search).get(name) || '';
   }
 
-  function zhangPrice(value) {
+  function tangzhikePrice(value) {
     const number = Number(value) || 0;
     return Number.isInteger(number) ? String(number) : number.toFixed(1);
   }
 
-  function zhangFmtViews(value) {
+  function tangzhikeFmtViews(value) {
     const number = Number(value) || 0;
     if (number >= 10000) return `${(number / 10000).toFixed(1)}w`;
     if (number >= 1000) return `${(number / 1000).toFixed(1)}k`;
     return String(number);
   }
 
-  function zhangRatingHtml(rating) {
+  function tangzhikeRatingHtml(rating) {
     const score = Number(rating || 0).toFixed(1);
-    return `<span class="zhang-rating">${zhangIcon('star', 'zhang-icon--fill')}${score}<em>分</em></span>`;
+    return `<span class="tangzhike-rating">${tangzhikeIcon('star', 'tangzhike-icon--fill')}${score}<em>分</em></span>`;
   }
 
-  function zhangToast(message, type = 'ok') {
-    let wrap = document.querySelector('.zhang-toast-wrap');
+  function tangzhikeToast(message, type = 'ok') {
+    let wrap = document.querySelector('.tangzhike-toast-wrap');
     if (!wrap) {
       wrap = document.createElement('div');
-      wrap.className = 'zhang-toast-wrap';
+      wrap.className = 'tangzhike-toast-wrap';
       document.body.appendChild(wrap);
     }
     const icon = type === 'err' ? 'close' : 'check';
     const toast = document.createElement('div');
-    toast.className = `zhang-toast zhang-toast--${type === 'err' ? 'err' : 'ok'}`;
-    toast.innerHTML = `${zhangIcon(icon, 'zhang-icon--sm')}<span>${zhangEsc(message)}</span>`;
+    toast.className = `tangzhike-toast tangzhike-toast--${type === 'err' ? 'err' : 'ok'}`;
+    toast.innerHTML = `${tangzhikeIcon(icon, 'tangzhike-icon--sm')}<span>${tangzhikeEsc(message)}</span>`;
     wrap.appendChild(toast);
     setTimeout(() => {
-      toast.classList.add('zhang-toast--out');
+      toast.classList.add('tangzhike-toast--out');
       setTimeout(() => toast.remove(), 300);
     }, 2200);
   }
 
-  function zhangShopCardHtml(shop, index = 0) {
+  function tangzhikeShopCardHtml(shop, index = 0) {
     return `
-      <a class="zhang-shopcard" href="detail.html?id=${Number(shop.id)}" style="animation-delay:${index * 60}ms">
-        <div class="zhang-shopcard__media">
-          <img src="${zhangEsc(shop.cover)}" alt="${zhangEsc(shop.name)}" loading="lazy">
-          <span class="zhang-shopcard__cate">${zhangEsc(shop.category_name || '')}</span>
+      <a class="tangzhike-shopcard" href="detail.html?id=${Number(shop.id)}" style="animation-delay:${index * 60}ms">
+        <div class="tangzhike-shopcard__media">
+          <img src="${tangzhikeEsc(shop.cover)}" alt="${tangzhikeEsc(shop.name)}" loading="lazy">
+          <span class="tangzhike-shopcard__cate">${tangzhikeEsc(shop.category_name || '')}</span>
         </div>
-        <div class="zhang-shopcard__body">
-          <div class="zhang-shopcard__name">${zhangEsc(shop.name)}</div>
-          <div class="zhang-shopcard__meta">
-            ${zhangRatingHtml(shop.rating)}
-            <span class="zhang-shopcard__price">¥${zhangPrice(shop.price)}<em>/人</em></span>
+        <div class="tangzhike-shopcard__body">
+          <div class="tangzhike-shopcard__name">${tangzhikeEsc(shop.name)}</div>
+          <div class="tangzhike-shopcard__meta">
+            ${tangzhikeRatingHtml(shop.rating)}
+            <span class="tangzhike-shopcard__price">¥${tangzhikePrice(shop.price)}<em>/人</em></span>
           </div>
         </div>
       </a>`;
   }
 
-  function zhangRowCardHtml(shop, index = 0) {
+  function tangzhikeRowCardHtml(shop, index = 0) {
     const tags = String(shop.tags || '')
       .split(',')
       .filter(Boolean)
       .slice(0, 2)
-      .map((tag) => `<span class="zhang-tag">${zhangEsc(tag)}</span>`)
+      .map((tag) => `<span class="tangzhike-tag">${tangzhikeEsc(tag)}</span>`)
       .join('');
     return `
-      <a class="zhang-rowcard" href="detail.html?id=${Number(shop.id)}" style="animation-delay:${index * 45}ms">
-        <div class="zhang-rowcard__media">
-          <img src="${zhangEsc(shop.cover)}" alt="${zhangEsc(shop.name)}" loading="lazy">
+      <a class="tangzhike-rowcard" href="detail.html?id=${Number(shop.id)}" style="animation-delay:${index * 45}ms">
+        <div class="tangzhike-rowcard__media">
+          <img src="${tangzhikeEsc(shop.cover)}" alt="${tangzhikeEsc(shop.name)}" loading="lazy">
         </div>
-        <div class="zhang-rowcard__body">
-          <div class="zhang-rowcard__top">
-            <span class="zhang-rowcard__name">${zhangEsc(shop.name)}</span>
-            ${zhangRatingHtml(shop.rating)}
+        <div class="tangzhike-rowcard__body">
+          <div class="tangzhike-rowcard__top">
+            <span class="tangzhike-rowcard__name">${tangzhikeEsc(shop.name)}</span>
+            ${tangzhikeRatingHtml(shop.rating)}
           </div>
-          <p class="zhang-rowcard__intro">${zhangEsc(shop.intro || '')}</p>
-          <div class="zhang-rowcard__foot">
-            <div class="zhang-rowcard__tags">${tags}</div>
-            <span class="zhang-rowcard__price">¥${zhangPrice(shop.price)}<em> /人</em></span>
+          <p class="tangzhike-rowcard__intro">${tangzhikeEsc(shop.intro || '')}</p>
+          <div class="tangzhike-rowcard__foot">
+            <div class="tangzhike-rowcard__tags">${tags}</div>
+            <span class="tangzhike-rowcard__price">¥${tangzhikePrice(shop.price)}<em> /人</em></span>
           </div>
         </div>
       </a>`;
   }
 
-  function zhangEmptyHtml(title, desc = '') {
-    return `<div class="zhang-empty">${zhangIcon('empty', 'zhang-icon--lg')}<h3>${zhangEsc(title)}</h3>${
-      desc ? `<p>${zhangEsc(desc)}</p>` : ''
+  function tangzhikeEmptyHtml(title, desc = '') {
+    return `<div class="tangzhike-empty">${tangzhikeIcon('empty', 'tangzhike-icon--lg')}<h3>${tangzhikeEsc(title)}</h3>${
+      desc ? `<p>${tangzhikeEsc(desc)}</p>` : ''
     }</div>`;
   }
 
-  function zhangSkeletonHtml(count = 3, height = 96) {
+  function tangzhikeSkeletonHtml(count = 3, height = 96) {
     return Array.from({ length: count })
-      .map(() => `<div class="zhang-skeleton" style="height:${height}px"></div>`)
+      .map(() => `<div class="tangzhike-skeleton" style="height:${height}px"></div>`)
       .join('');
   }
 
-  function zhangButtonLoading(button, loading) {
+  function tangzhikeButtonLoading(button, loading) {
     if (!button) return;
     if (loading) {
-      if (button.dataset.zhangText === undefined) button.dataset.zhangText = button.innerHTML;
+      if (button.dataset.tangzhikeText === undefined) button.dataset.tangzhikeText = button.innerHTML;
       button.disabled = true;
-      button.innerHTML = `<span class="zhang-btn__loading"></span><span>处理中</span>`;
+      button.innerHTML = `<span class="tangzhike-btn__loading"></span><span>处理中</span>`;
     } else {
       button.disabled = false;
-      if (button.dataset.zhangText !== undefined) button.innerHTML = button.dataset.zhangText;
+      if (button.dataset.tangzhikeText !== undefined) button.innerHTML = button.dataset.tangzhikeText;
     }
   }
 
-  function zhangDebounce(fn, delay = 300) {
+  function tangzhikeDebounce(fn, delay = 300) {
     let timer = 0;
-    return function zhangDebounced(...args) {
+    return function tangzhikeDebounced(...args) {
       clearTimeout(timer);
       timer = setTimeout(() => fn.apply(this, args), delay);
     };
   }
 
   // 本地收藏（localStorage）
-  const zhangFavorites = {
+  const tangzhikeFavorites = {
     ids() {
       try {
-        const list = JSON.parse(localStorage.getItem(ZHANG_FAV_KEY) || '[]');
+        const list = JSON.parse(localStorage.getItem(TANGZHIKE_FAV_KEY) || '[]');
         return Array.isArray(list) ? list.map(Number).filter((id) => Number.isInteger(id) && id > 0) : [];
       } catch {
         return [];
@@ -153,7 +153,7 @@
       const index = list.indexOf(value);
       if (index >= 0) list.splice(index, 1);
       else list.unshift(value);
-      localStorage.setItem(ZHANG_FAV_KEY, JSON.stringify(list));
+      localStorage.setItem(TANGZHIKE_FAV_KEY, JSON.stringify(list));
       return index < 0;
     },
     count() {
@@ -161,27 +161,27 @@
     }
   };
 
-  function zhangInitChrome() {
-    if (document.body.classList.contains('zhang-admin')) return;
+  function tangzhikeInitChrome() {
+    if (document.body.classList.contains('tangzhike-admin')) return;
     const page = document.body.dataset.page || '';
-    document.querySelectorAll('.zhang-tabbar__item').forEach((item) => {
-      if (item.dataset.nav === page) item.classList.add('zhang-tabbar__item--active');
+    document.querySelectorAll('.tangzhike-tabbar__item').forEach((item) => {
+      if (item.dataset.nav === page) item.classList.add('tangzhike-tabbar__item--active');
     });
 
-    const header = document.querySelector('.zhang-topbar, .zhang-pagehead');
+    const header = document.querySelector('.tangzhike-topbar, .tangzhike-pagehead');
     const topButton = document.createElement('button');
-    topButton.className = 'zhang-top';
+    topButton.className = 'tangzhike-top';
     topButton.type = 'button';
     topButton.setAttribute('aria-label', '返回顶部');
-    topButton.innerHTML = zhangIcon('arrow-up');
+    topButton.innerHTML = tangzhikeIcon('arrow-up');
     document.body.appendChild(topButton);
 
     const onScroll = () => {
       if (header) {
-        header.classList.toggle('zhang-topbar--scrolled', window.scrollY > 12);
-        header.classList.toggle('zhang-pagehead--scrolled', window.scrollY > 12);
+        header.classList.toggle('tangzhike-topbar--scrolled', window.scrollY > 12);
+        header.classList.toggle('tangzhike-pagehead--scrolled', window.scrollY > 12);
       }
-      topButton.classList.toggle('zhang-top--show', window.scrollY > 420);
+      topButton.classList.toggle('tangzhike-top--show', window.scrollY > 420);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
@@ -189,21 +189,21 @@
     topButton.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   }
 
-  window.zhangEsc = zhangEsc;
-  window.zhangIcon = zhangIcon;
-  window.zhangQuery = zhangQuery;
-  window.zhangPrice = zhangPrice;
-  window.zhangFmtViews = zhangFmtViews;
-  window.zhangRatingHtml = zhangRatingHtml;
-  window.zhangToast = zhangToast;
-  window.zhangShopCardHtml = zhangShopCardHtml;
-  window.zhangRowCardHtml = zhangRowCardHtml;
-  window.zhangEmptyHtml = zhangEmptyHtml;
-  window.zhangSkeletonHtml = zhangSkeletonHtml;
-  window.zhangButtonLoading = zhangButtonLoading;
-  window.zhangDebounce = zhangDebounce;
-  window.zhangFavorites = zhangFavorites;
-  window.zhangInitChrome = zhangInitChrome;
+  window.tangzhikeEsc = tangzhikeEsc;
+  window.tangzhikeIcon = tangzhikeIcon;
+  window.tangzhikeQuery = tangzhikeQuery;
+  window.tangzhikePrice = tangzhikePrice;
+  window.tangzhikeFmtViews = tangzhikeFmtViews;
+  window.tangzhikeRatingHtml = tangzhikeRatingHtml;
+  window.tangzhikeToast = tangzhikeToast;
+  window.tangzhikeShopCardHtml = tangzhikeShopCardHtml;
+  window.tangzhikeRowCardHtml = tangzhikeRowCardHtml;
+  window.tangzhikeEmptyHtml = tangzhikeEmptyHtml;
+  window.tangzhikeSkeletonHtml = tangzhikeSkeletonHtml;
+  window.tangzhikeButtonLoading = tangzhikeButtonLoading;
+  window.tangzhikeDebounce = tangzhikeDebounce;
+  window.tangzhikeFavorites = tangzhikeFavorites;
+  window.tangzhikeInitChrome = tangzhikeInitChrome;
 
-  document.addEventListener('DOMContentLoaded', zhangInitChrome);
+  document.addEventListener('DOMContentLoaded', tangzhikeInitChrome);
 })();

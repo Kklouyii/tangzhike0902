@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   味见校园 · 后台管理
-  姓名：张同学    学号：2026xxxxxx    时间：2026-12-03
+  姓名：汤智科    学号：24001010902    时间：2026-12-03
   说明：仅管理员可进入，含仪表盘与店铺 / 分类 / 用户 / 评价四类实体管理
 -->
 <html lang="zh-CN">
@@ -12,14 +12,14 @@
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
   <meta name="description" content="味见校园后台管理：仪表盘、店铺、分类、用户与评价管理。">
   <title>后台管理 · 味见校园</title>
-  <link rel="stylesheet" href="css/zhang.css">
+  <link rel="stylesheet" href="css/tangzhike.css">
 </head>
-<body class="zhang-admin" data-page="admin">
-  <div class="zhang-admin-shell">
-    <aside class="zhang-admin-side">
-      <div class="zhang-admin-brand">
-        <span class="zhang-brand__mark">
-          <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-logo"></use></svg>
+<body class="tangzhike-admin" data-page="admin">
+  <div class="tangzhike-admin-shell">
+    <aside class="tangzhike-admin-side">
+      <div class="tangzhike-admin-brand">
+        <span class="tangzhike-brand__mark">
+          <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-logo"></use></svg>
         </span>
         <div>
           <h1>味见校园</h1>
@@ -27,246 +27,246 @@
         </div>
       </div>
 
-      <nav class="zhang-admin-nav" id="zhang-admin-nav">
-        <button type="button" class="zhang-admin-nav--active" data-section="dashboard">
-          <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-chart"></use></svg>仪表盘
+      <nav class="tangzhike-admin-nav" id="tangzhike-admin-nav">
+        <button type="button" class="tangzhike-admin-nav--active" data-section="dashboard">
+          <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-chart"></use></svg>仪表盘
         </button>
         <button type="button" data-section="shops">
-          <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-shop"></use></svg>店铺管理
+          <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-shop"></use></svg>店铺管理
         </button>
         <button type="button" data-section="categories">
-          <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-cate"></use></svg>分类管理
+          <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-cate"></use></svg>分类管理
         </button>
         <button type="button" data-section="users">
-          <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-users"></use></svg>用户管理
+          <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-users"></use></svg>用户管理
         </button>
         <button type="button" data-section="reviews">
-          <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-comment"></use></svg>评价管理
+          <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-comment"></use></svg>评价管理
         </button>
       </nav>
 
-      <div class="zhang-admin-side__foot">
-        <strong id="zhang-admin-nickname">管理员</strong>
+      <div class="tangzhike-admin-side__foot">
+        <strong id="tangzhike-admin-nickname">管理员</strong>
         登录态由 token 校验，接口统一鉴权
       </div>
     </aside>
 
-    <main class="zhang-admin-main">
-      <div class="zhang-admin-top">
+    <main class="tangzhike-admin-main">
+      <div class="tangzhike-admin-top">
         <div>
-          <h2 id="zhang-admin-title">仪表盘</h2>
-          <p id="zhang-admin-subtitle">数据来自统计接口，图表实时渲染</p>
+          <h2 id="tangzhike-admin-title">仪表盘</h2>
+          <p id="tangzhike-admin-subtitle">数据来自统计接口，图表实时渲染</p>
         </div>
-        <div class="zhang-admin-top__actions">
-          <a class="zhang-btn zhang-btn--ghost zhang-btn--sm" href="index.html">查看前台</a>
-          <div class="zhang-admin-user">
-            <span class="zhang-avatar" id="zhang-admin-avatar">管</span>
-            <span id="zhang-admin-username">—</span>
-            <button type="button" class="zhang-table__btn" id="zhang-admin-logout">退出</button>
+        <div class="tangzhike-admin-top__actions">
+          <a class="tangzhike-btn tangzhike-btn--ghost tangzhike-btn--sm" href="index.html">查看前台</a>
+          <div class="tangzhike-admin-user">
+            <span class="tangzhike-avatar" id="tangzhike-admin-avatar">管</span>
+            <span id="tangzhike-admin-username">—</span>
+            <button type="button" class="tangzhike-table__btn" id="tangzhike-admin-logout">退出</button>
           </div>
         </div>
       </div>
 
       <!-- 仪表盘 -->
-      <section class="zhang-admin-section zhang-admin-section--active" data-section="dashboard">
-        <div class="zhang-admin-stats">
-          <div class="zhang-statcard">
-            <div class="zhang-statcard__label">
-              <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-shop"></use></svg>店铺总数
+      <section class="tangzhike-admin-section tangzhike-admin-section--active" data-section="dashboard">
+        <div class="tangzhike-admin-stats">
+          <div class="tangzhike-statcard">
+            <div class="tangzhike-statcard__label">
+              <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-shop"></use></svg>店铺总数
             </div>
-            <div class="zhang-statcard__num" id="zhang-ov-shops">—</div>
-            <div class="zhang-statcard__trend">覆盖 5 个品类</div>
+            <div class="tangzhike-statcard__num" id="tangzhike-ov-shops">—</div>
+            <div class="tangzhike-statcard__trend">覆盖 5 个品类</div>
           </div>
-          <div class="zhang-statcard">
-            <div class="zhang-statcard__label">
-              <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-users"></use></svg>注册用户
+          <div class="tangzhike-statcard">
+            <div class="tangzhike-statcard__label">
+              <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-users"></use></svg>注册用户
             </div>
-            <div class="zhang-statcard__num" id="zhang-ov-users">—</div>
-            <div class="zhang-statcard__trend">含 1 名管理员</div>
+            <div class="tangzhike-statcard__num" id="tangzhike-ov-users">—</div>
+            <div class="tangzhike-statcard__trend">含 1 名管理员</div>
           </div>
-          <div class="zhang-statcard">
-            <div class="zhang-statcard__label">
-              <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-comment"></use></svg>真实评价
+          <div class="tangzhike-statcard">
+            <div class="tangzhike-statcard__label">
+              <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-comment"></use></svg>真实评价
             </div>
-            <div class="zhang-statcard__num" id="zhang-ov-reviews">—</div>
-            <div class="zhang-statcard__trend">来自登录用户</div>
+            <div class="tangzhike-statcard__num" id="tangzhike-ov-reviews">—</div>
+            <div class="tangzhike-statcard__trend">来自登录用户</div>
           </div>
-          <div class="zhang-statcard">
-            <div class="zhang-statcard__label">
-              <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-eye"></use></svg>累计浏览
+          <div class="tangzhike-statcard">
+            <div class="tangzhike-statcard__label">
+              <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-eye"></use></svg>累计浏览
             </div>
-            <div class="zhang-statcard__num" id="zhang-ov-views">—</div>
-            <div class="zhang-statcard__trend" id="zhang-ov-rating">平均评分 —</div>
+            <div class="tangzhike-statcard__num" id="tangzhike-ov-views">—</div>
+            <div class="tangzhike-statcard__trend" id="tangzhike-ov-rating">平均评分 —</div>
           </div>
         </div>
 
-        <div class="zhang-admin-grid">
-          <div class="zhang-admin-card">
-            <div class="zhang-admin-card__head">
+        <div class="tangzhike-admin-grid">
+          <div class="tangzhike-admin-card">
+            <div class="tangzhike-admin-card__head">
               <h3>各分类店铺数量</h3>
               <span>CATEGORY</span>
             </div>
-            <div class="zhang-chart" id="zhang-chart-category"></div>
+            <div class="tangzhike-chart" id="tangzhike-chart-category"></div>
           </div>
-          <div class="zhang-admin-card">
-            <div class="zhang-admin-card__head">
+          <div class="tangzhike-admin-card">
+            <div class="tangzhike-admin-card__head">
               <h3>近 7 天新增评价</h3>
               <span>LAST 7 DAYS</span>
             </div>
-            <div class="zhang-chart" id="zhang-chart-trend"></div>
+            <div class="tangzhike-chart" id="tangzhike-chart-trend"></div>
           </div>
         </div>
 
-        <div class="zhang-admin-card" style="margin-top:14px">
-          <div class="zhang-admin-card__head">
+        <div class="tangzhike-admin-card" style="margin-top:14px">
+          <div class="tangzhike-admin-card__head">
             <h3>人气店铺 TOP5</h3>
             <span>BY VIEWS</span>
           </div>
-          <div id="zhang-admin-topshops">
-            <div class="zhang-skeleton" style="height:44px;margin-bottom:8px"></div>
-            <div class="zhang-skeleton" style="height:44px"></div>
+          <div id="tangzhike-admin-topshops">
+            <div class="tangzhike-skeleton" style="height:44px;margin-bottom:8px"></div>
+            <div class="tangzhike-skeleton" style="height:44px"></div>
           </div>
         </div>
       </section>
 
       <!-- 店铺 -->
-      <section class="zhang-admin-section" data-section="shops">
-        <div class="zhang-admin-panel">
-          <div class="zhang-admin-panel__head">
+      <section class="tangzhike-admin-section" data-section="shops">
+        <div class="tangzhike-admin-panel">
+          <div class="tangzhike-admin-panel__head">
             <div>
               <h3>店铺管理</h3>
               <p>维护前台列表与详情展示的主要内容</p>
             </div>
-            <div class="zhang-admin-toolbar" style="margin:0">
-              <label class="zhang-admin-search">
-                <svg class="zhang-icon zhang-icon--sm" aria-hidden="true"><use href="images/icons.svg#icon-search"></use></svg>
-                <input type="search" id="zhang-shops-kw" placeholder="搜索店铺名称 / 标签">
+            <div class="tangzhike-admin-toolbar" style="margin:0">
+              <label class="tangzhike-admin-search">
+                <svg class="tangzhike-icon tangzhike-icon--sm" aria-hidden="true"><use href="images/icons.svg#icon-search"></use></svg>
+                <input type="search" id="tangzhike-shops-kw" placeholder="搜索店铺名称 / 标签">
               </label>
-              <button type="button" class="zhang-btn zhang-btn--primary zhang-btn--sm" id="zhang-shops-add">
-                <svg class="zhang-icon zhang-icon--sm" aria-hidden="true"><use href="images/icons.svg#icon-plus"></use></svg>新增店铺
+              <button type="button" class="tangzhike-btn tangzhike-btn--primary tangzhike-btn--sm" id="tangzhike-shops-add">
+                <svg class="tangzhike-icon tangzhike-icon--sm" aria-hidden="true"><use href="images/icons.svg#icon-plus"></use></svg>新增店铺
               </button>
             </div>
           </div>
-          <div class="zhang-admin-tablewrap">
-            <table class="zhang-table">
+          <div class="tangzhike-admin-tablewrap">
+            <table class="tangzhike-table">
               <thead>
                 <tr>
                   <th>ID</th><th>封面</th><th>店铺名称</th><th>分类</th><th>人均</th><th>评分</th><th>状态</th><th>操作</th>
                 </tr>
               </thead>
-              <tbody id="zhang-shops-body"><tr><td colspan="8">加载中…</td></tr></tbody>
+              <tbody id="tangzhike-shops-body"><tr><td colspan="8">加载中…</td></tr></tbody>
             </table>
           </div>
-          <div class="zhang-pagination" id="zhang-shops-pager"></div>
+          <div class="tangzhike-pagination" id="tangzhike-shops-pager"></div>
         </div>
       </section>
 
       <!-- 分类 -->
-      <section class="zhang-admin-section" data-section="categories">
-        <div class="zhang-admin-panel">
-          <div class="zhang-admin-panel__head">
+      <section class="tangzhike-admin-section" data-section="categories">
+        <div class="tangzhike-admin-panel">
+          <div class="tangzhike-admin-panel__head">
             <div>
               <h3>分类管理</h3>
               <p>分类将展示在前台首页导航与筛选栏</p>
             </div>
-            <div class="zhang-admin-toolbar" style="margin:0">
-              <label class="zhang-admin-search">
-                <svg class="zhang-icon zhang-icon--sm" aria-hidden="true"><use href="images/icons.svg#icon-search"></use></svg>
-                <input type="search" id="zhang-categories-kw" placeholder="搜索分类名称">
+            <div class="tangzhike-admin-toolbar" style="margin:0">
+              <label class="tangzhike-admin-search">
+                <svg class="tangzhike-icon tangzhike-icon--sm" aria-hidden="true"><use href="images/icons.svg#icon-search"></use></svg>
+                <input type="search" id="tangzhike-categories-kw" placeholder="搜索分类名称">
               </label>
-              <button type="button" class="zhang-btn zhang-btn--primary zhang-btn--sm" id="zhang-categories-add">
-                <svg class="zhang-icon zhang-icon--sm" aria-hidden="true"><use href="images/icons.svg#icon-plus"></use></svg>新增分类
+              <button type="button" class="tangzhike-btn tangzhike-btn--primary tangzhike-btn--sm" id="tangzhike-categories-add">
+                <svg class="tangzhike-icon tangzhike-icon--sm" aria-hidden="true"><use href="images/icons.svg#icon-plus"></use></svg>新增分类
               </button>
             </div>
           </div>
-          <div class="zhang-admin-tablewrap">
-            <table class="zhang-table">
+          <div class="tangzhike-admin-tablewrap">
+            <table class="tangzhike-table">
               <thead>
                 <tr><th>ID</th><th>分类名称</th><th>图标</th><th>排序</th><th>店铺数</th><th>操作</th></tr>
               </thead>
-              <tbody id="zhang-categories-body"><tr><td colspan="6">加载中…</td></tr></tbody>
+              <tbody id="tangzhike-categories-body"><tr><td colspan="6">加载中…</td></tr></tbody>
             </table>
           </div>
-          <div class="zhang-pagination" id="zhang-categories-pager"></div>
+          <div class="tangzhike-pagination" id="tangzhike-categories-pager"></div>
         </div>
       </section>
 
       <!-- 用户 -->
-      <section class="zhang-admin-section" data-section="users">
-        <div class="zhang-admin-panel">
-          <div class="zhang-admin-panel__head">
+      <section class="tangzhike-admin-section" data-section="users">
+        <div class="tangzhike-admin-panel">
+          <div class="tangzhike-admin-panel__head">
             <div>
               <h3>用户管理</h3>
               <p>密码不会明文返回，新增时由服务端加密存储</p>
             </div>
-            <div class="zhang-admin-toolbar" style="margin:0">
-              <label class="zhang-admin-search">
-                <svg class="zhang-icon zhang-icon--sm" aria-hidden="true"><use href="images/icons.svg#icon-search"></use></svg>
-                <input type="search" id="zhang-users-kw" placeholder="搜索用户名 / 昵称 / 手机号">
+            <div class="tangzhike-admin-toolbar" style="margin:0">
+              <label class="tangzhike-admin-search">
+                <svg class="tangzhike-icon tangzhike-icon--sm" aria-hidden="true"><use href="images/icons.svg#icon-search"></use></svg>
+                <input type="search" id="tangzhike-users-kw" placeholder="搜索用户名 / 昵称 / 手机号">
               </label>
-              <button type="button" class="zhang-btn zhang-btn--primary zhang-btn--sm" id="zhang-users-add">
-                <svg class="zhang-icon zhang-icon--sm" aria-hidden="true"><use href="images/icons.svg#icon-plus"></use></svg>新增用户
+              <button type="button" class="tangzhike-btn tangzhike-btn--primary tangzhike-btn--sm" id="tangzhike-users-add">
+                <svg class="tangzhike-icon tangzhike-icon--sm" aria-hidden="true"><use href="images/icons.svg#icon-plus"></use></svg>新增用户
               </button>
             </div>
           </div>
-          <div class="zhang-admin-tablewrap">
-            <table class="zhang-table">
+          <div class="tangzhike-admin-tablewrap">
+            <table class="tangzhike-table">
               <thead>
                 <tr><th>ID</th><th>用户名</th><th>昵称</th><th>手机号</th><th>角色</th><th>评价数</th><th>注册时间</th><th>操作</th></tr>
               </thead>
-              <tbody id="zhang-users-body"><tr><td colspan="8">加载中…</td></tr></tbody>
+              <tbody id="tangzhike-users-body"><tr><td colspan="8">加载中…</td></tr></tbody>
             </table>
           </div>
-          <div class="zhang-pagination" id="zhang-users-pager"></div>
+          <div class="tangzhike-pagination" id="tangzhike-users-pager"></div>
         </div>
       </section>
 
       <!-- 评价 -->
-      <section class="zhang-admin-section" data-section="reviews">
-        <div class="zhang-admin-panel">
-          <div class="zhang-admin-panel__head">
+      <section class="tangzhike-admin-section" data-section="reviews">
+        <div class="tangzhike-admin-panel">
+          <div class="tangzhike-admin-panel__head">
             <div>
               <h3>评价管理</h3>
               <p>评价会展示在详情页，并纳入统计图表</p>
             </div>
-            <div class="zhang-admin-toolbar" style="margin:0">
-              <label class="zhang-admin-search">
-                <svg class="zhang-icon zhang-icon--sm" aria-hidden="true"><use href="images/icons.svg#icon-search"></use></svg>
-                <input type="search" id="zhang-reviews-kw" placeholder="搜索内容 / 店铺 / 用户">
+            <div class="tangzhike-admin-toolbar" style="margin:0">
+              <label class="tangzhike-admin-search">
+                <svg class="tangzhike-icon tangzhike-icon--sm" aria-hidden="true"><use href="images/icons.svg#icon-search"></use></svg>
+                <input type="search" id="tangzhike-reviews-kw" placeholder="搜索内容 / 店铺 / 用户">
               </label>
-              <button type="button" class="zhang-btn zhang-btn--primary zhang-btn--sm" id="zhang-reviews-add">
-                <svg class="zhang-icon zhang-icon--sm" aria-hidden="true"><use href="images/icons.svg#icon-plus"></use></svg>新增评价
+              <button type="button" class="tangzhike-btn tangzhike-btn--primary tangzhike-btn--sm" id="tangzhike-reviews-add">
+                <svg class="tangzhike-icon tangzhike-icon--sm" aria-hidden="true"><use href="images/icons.svg#icon-plus"></use></svg>新增评价
               </button>
             </div>
           </div>
-          <div class="zhang-admin-tablewrap">
-            <table class="zhang-table">
+          <div class="tangzhike-admin-tablewrap">
+            <table class="tangzhike-table">
               <thead>
                 <tr><th>ID</th><th>店铺</th><th>用户</th><th>评分</th><th>内容</th><th>时间</th><th>操作</th></tr>
               </thead>
-              <tbody id="zhang-reviews-body"><tr><td colspan="7">加载中…</td></tr></tbody>
+              <tbody id="tangzhike-reviews-body"><tr><td colspan="7">加载中…</td></tr></tbody>
             </table>
           </div>
-          <div class="zhang-pagination" id="zhang-reviews-pager"></div>
+          <div class="tangzhike-pagination" id="tangzhike-reviews-pager"></div>
         </div>
       </section>
     </main>
   </div>
 
   <!-- 通用表单弹窗 -->
-  <div class="zhang-modal" id="zhang-admin-modal">
-    <div class="zhang-modal__box">
-      <div class="zhang-modal__head">
-        <h3 id="zhang-modal-title">新增</h3>
-        <button type="button" class="zhang-modal__close" id="zhang-modal-close" aria-label="关闭">
-          <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-close"></use></svg>
+  <div class="tangzhike-modal" id="tangzhike-admin-modal">
+    <div class="tangzhike-modal__box">
+      <div class="tangzhike-modal__head">
+        <h3 id="tangzhike-modal-title">新增</h3>
+        <button type="button" class="tangzhike-modal__close" id="tangzhike-modal-close" aria-label="关闭">
+          <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-close"></use></svg>
         </button>
       </div>
-      <form id="zhang-admin-form">
-        <div class="zhang-modal__body" id="zhang-admin-form-body"></div>
-        <div class="zhang-modal__foot">
-          <button type="button" class="zhang-btn zhang-btn--ghost zhang-btn--sm" id="zhang-modal-cancel">取消</button>
-          <button type="submit" class="zhang-btn zhang-btn--primary zhang-btn--sm" id="zhang-modal-save">保存</button>
+      <form id="tangzhike-admin-form">
+        <div class="tangzhike-modal__body" id="tangzhike-admin-form-body"></div>
+        <div class="tangzhike-modal__foot">
+          <button type="button" class="tangzhike-btn tangzhike-btn--ghost tangzhike-btn--sm" id="tangzhike-modal-cancel">取消</button>
+          <button type="submit" class="tangzhike-btn tangzhike-btn--primary tangzhike-btn--sm" id="tangzhike-modal-save">保存</button>
         </div>
       </form>
     </div>

@@ -1,6 +1,6 @@
 # 味见校园 · 提示词记录
 
-> 姓名：张同学　学号：2026xxxxxx　时间：2026-12-03
+> 姓名：汤智科　学号：24001010902　时间：2026-12-03
 > 使用工具：Trae AI 编辑器（模型：DeepSeek-V4.1-Flash / Claude 系列）
 > 说明：以下记录按开发顺序追加，包含提示词、产出与人工验证 / 修改，共 14 条。
 
@@ -16,7 +16,7 @@
 你是前端讲师。请阅读《高级网页设计I 三级项目实验指导书》，帮我做移动端校园美食网站。
 要求：一人一题、至少 8 个前台页面（首页/列表/详情/登录/注册/个人中心/搜索/关于），
 后台至少 3 个实体 CRUD + 搜索 + 分页 + 仪表盘；接口不少于 5 个且含列表、详情、搜索；
-禁止 Vue/React/jQuery/Bootstrap 和 CDN；类名变量以本人姓拼音 zhang 开头。
+禁止 Vue/React/jQuery/Bootstrap 和 CDN；类名变量以本人姓拼音 tangzhike 开头。
 先输出页面清单、信息架构、接口清单和目录结构，不要写代码。
 ```
 
@@ -32,9 +32,9 @@
 - 提示词：
 
 ```text
-基于上面的规划，为 SQLite 设计 4 张表：zhang_category、zhang_shop、zhang_user、zhang_review。
+基于上面的规划，为 SQLite 设计 4 张表：tangzhike_category、tangzhike_shop、tangzhike_user、tangzhike_review。
 要求：
-1. 表名和字段全部 zhang_ 前缀或小写下划线；
+1. 表名和字段全部 tangzhike_ 前缀或小写下划线；
 2. 写清主键、外键、唯一约束、默认值；
 3. 店铺表字段要能同时支撑列表卡片和详情页（封面、人均、评分、标签、简介、详情、浏览量）；
 4. 评价表外键要级联删除，并给出索引；
@@ -79,7 +79,7 @@
 5. 说明为什么登录失败不能返回 401（会触发前端统一跳转）。
 ```
 
-- 产出：`hashPassword`、`signToken`、`verifyToken`、`zhangAuth`、`zhangAdminOnly`。
+- 产出：`hashPassword`、`signToken`、`verifyToken`、`tangzhikeAuth`、`tangzhikeAdminOnly`。
 - 人工修改：登录失败改为 `code: 400`；token 过期提示文案统一为「未登录或登录已过期」；用户被删除后 token 立即失效（每次请求回查数据库）。
 
 ---
@@ -99,7 +99,7 @@
 5. 登录失败要自动刷新验证码。
 ```
 
-- 产出：`zhangCreateCaptcha`、`zhangCheckCaptcha`、前端 `zhangRefreshCaptcha`。
+- 产出：`tangzhikeCreateCaptcha`、`tangzhikeCheckCaptcha`、前端 `tangzhikeRefreshCaptcha`。
 - 人工修改：排除易混淆字符 I/O/0/1；验证码容器固定 118×46，点击整块刷新；登录 / 注册失败后清空输入并刷新。
 
 ---
@@ -119,7 +119,7 @@
 5. 不要使用 Swiper 等库。
 ```
 
-- 产出：`zhangInitCarousel`、`zhangInitCanvas`（`js/index.js`）。
+- 产出：`tangzhikeInitCarousel`、`tangzhikeInitCanvas`（`js/index.js`）。
 - 人工修改：轮播切换加 1.2s transform 缓动；把 canvas 放在遮罩之上、文案之下；粒子透明度整体降低，避免干扰文字。
 
 ---
@@ -137,7 +137,7 @@
 所有接口文本必须转义，禁止直接拼接未转义内容。
 ```
 
-- 产出：`zhangSwitchCategory`、`zhangLoadShops`、`zhangShopCardHtml`。
+- 产出：`tangzhikeSwitchCategory`、`tangzhikeLoadShops`、`tangzhikeShopCardHtml`。
 - 人工修改：分类图标由数据库 icon 字段映射到本地 SVG symbol；增加请求竞态判断（旧分类响应不覆盖新分类）；卡片入场动画加 60ms 递增延迟。
 
 ---
@@ -171,7 +171,7 @@
 ```text
 详情页 detail.html?id=1：
 1. 用 URLSearchParams 取 id，调用 /api/shops/:id，再并行取 reviews 和 related；
-2. 收藏按钮写入 localStorage 的 zhang_favorites，图标在实心/描边间切换并有心跳动画；
+2. 收藏按钮写入 localStorage 的 tangzhike_favorites，图标在实心/描边间切换并有心跳动画；
 3. 登录用户显示星级 + 文本框 + 发布评价，未登录显示登录引导；
 4. 评价发布成功后刷新列表并更新条数；
 5. 店铺不存在时展示友好的空状态。
@@ -197,7 +197,7 @@
 5. 窗口 resize 时图表自适应。
 ```
 
-- 产出：`zhangLoadDashboard`、`zhangRenderCharts`（`js/admin.js`）。
+- 产出：`tangzhikeLoadDashboard`、`tangzhikeRenderCharts`（`js/admin.js`）。
 - 人工修改：空数据时 y 轴 `minInterval: 1`；图表容器高度固定 260px；切换回仪表盘时调用 resize，避免宽度为 0。
 
 ---
@@ -217,7 +217,7 @@
 5. 所有操作成功后刷新表格和仪表盘。
 ```
 
-- 产出：`zhangLoadShops/Categories/Users/Reviews`、`zhangOpenModal`、`zhangSubmitForm`。
+- 产出：`tangzhikeLoadShops/Categories/Users/Reviews`、`tangzhikeOpenModal`、`tangzhikeSubmitForm`。
 - 人工修改：弹窗底部按钮改为 sticky，长表单在移动端也能直接保存；表格按钮使用事件委托；分类修改后刷新下拉缓存。
 
 ---

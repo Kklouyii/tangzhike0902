@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   味见校园 · 关于页
-  姓名：张同学    学号：2026xxxxxx    时间：2026-12-03
+  姓名：汤智科    学号：24001010902    时间：2026-12-03
 -->
 <html lang="zh-CN">
 <head>
@@ -11,148 +11,148 @@
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
   <meta name="description" content="关于味见校园：项目介绍、技术栈与常见问题。">
   <title>关于 · 味见校园</title>
-  <link rel="stylesheet" href="css/zhang.css">
+  <link rel="stylesheet" href="css/tangzhike.css">
 </head>
-<body class="zhang-body" data-page="about">
-  <div class="zhang-app zhang-app--plain">
-    <header class="zhang-pagehead">
-      <a class="zhang-iconbtn" href="index.html" aria-label="返回首页">
-        <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-back"></use></svg>
+<body class="tangzhike-body" data-page="about">
+  <div class="tangzhike-app tangzhike-app--plain">
+    <header class="tangzhike-pagehead">
+      <a class="tangzhike-iconbtn" href="index.html" aria-label="返回首页">
+        <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-back"></use></svg>
       </a>
-      <div class="zhang-pagehead__title">关于<em>ABOUT</em></div>
+      <div class="tangzhike-pagehead__title">关于<em>ABOUT</em></div>
       <span></span>
     </header>
 
-    <main class="zhang-main">
-      <section class="zhang-about-hero">
-        <span class="zhang-hero__tag">高级网页设计 I · 三级项目</span>
+    <main class="tangzhike-main">
+      <section class="tangzhike-about-hero">
+        <span class="tangzhike-hero__tag">高级网页设计 I · 三级项目</span>
         <h1>味见校园</h1>
         <p>把校园周边的好味道都尝一遍。这里收录了 10 家实测小店，每一家都有真实的到店信息、同学们的评价，以及一段 AI 写的推荐语。</p>
       </section>
 
-      <section class="zhang-section">
-        <div class="zhang-section__head">
+      <section class="tangzhike-section">
+        <div class="tangzhike-section__head">
           <h2><em>WHAT WE DO</em>我们在做什么</h2>
         </div>
-        <div class="zhang-panel">
+        <div class="tangzhike-panel">
           <p>味见校园是一个移动端的美食推荐网站，面向在校学生，解决“今天吃什么”的日常难题。店铺数据全部来自后端 SQLite 数据库，通过 RESTful 接口以 JSON 形式驱动页面渲染。</p>
           <p>项目采用前后端分离结构：前端使用 HTML5、CSS3 与原生 JavaScript（ES6+）实现，没有使用 Vue、React、jQuery 或任何 UI 框架；后端使用 Node.js + Express + SQLite，提供列表、详情、搜索、登录注册、后台管理与统计接口。</p>
         </div>
 
-        <div class="zhang-feature-grid">
-          <div class="zhang-feature-cell">
-            <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-image"></use></svg>
+        <div class="tangzhike-feature-grid">
+          <div class="tangzhike-feature-cell">
+            <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-image"></use></svg>
             <h4>本地资源</h4>
             <p>图片、图标、字体全部本地存放，无 CDN、无外链。</p>
           </div>
-          <div class="zhang-feature-cell">
-            <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-chart"></use></svg>
+          <div class="tangzhike-feature-cell">
+            <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-chart"></use></svg>
             <h4>数据驱动</h4>
             <p>列表与详情由接口数据渲染，URL 传参按 id 加载。</p>
           </div>
-          <div class="zhang-feature-cell">
-            <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-sparkle"></use></svg>
+          <div class="tangzhike-feature-cell">
+            <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-sparkle"></use></svg>
             <h4>AI 摘要</h4>
             <p>服务端代理调用大模型生成食评，密钥不进前端。</p>
           </div>
-          <div class="zhang-feature-cell">
-            <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-shield"></use></svg>
+          <div class="tangzhike-feature-cell">
+            <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-shield"></use></svg>
             <h4>安全鉴权</h4>
             <p>scrypt 加盐存储密码，token 鉴权，未登录拦截。</p>
           </div>
         </div>
       </section>
 
-      <section class="zhang-section">
-        <div class="zhang-section__head">
+      <section class="tangzhike-section">
+        <div class="tangzhike-section__head">
           <h2><em>FAQs</em>常见问题</h2>
         </div>
-        <div class="zhang-accordion" id="zhang-accordion">
-          <div class="zhang-accordion__item">
-            <button type="button" class="zhang-accordion__head">
+        <div class="tangzhike-accordion" id="tangzhike-accordion">
+          <div class="tangzhike-accordion__item">
+            <button type="button" class="tangzhike-accordion__head">
               店铺数据是真实的吗？
-              <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-chevron-down"></use></svg>
+              <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-chevron-down"></use></svg>
             </button>
-            <div class="zhang-accordion__body"><p>店铺信息是围绕校园周边真实场景整理的课程项目演示数据，包含门店地址、营业时间、人均价格与菜品描述，用于展示完整的数据驱动流程，不作为实际消费依据。</p></div>
+            <div class="tangzhike-accordion__body"><p>店铺信息是围绕校园周边真实场景整理的课程项目演示数据，包含门店地址、营业时间、人均价格与菜品描述，用于展示完整的数据驱动流程，不作为实际消费依据。</p></div>
           </div>
-          <div class="zhang-accordion__item">
-            <button type="button" class="zhang-accordion__head">
+          <div class="tangzhike-accordion__item">
+            <button type="button" class="tangzhike-accordion__head">
               收藏的数据存在哪里？
-              <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-chevron-down"></use></svg>
+              <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-chevron-down"></use></svg>
             </button>
-            <div class="zhang-accordion__body"><p>收藏使用浏览器的 localStorage 保存在本机，键名为 <code>zhang_favorites</code>，不会上传服务器，因此换设备或清除浏览器数据后不会同步。</p></div>
+            <div class="tangzhike-accordion__body"><p>收藏使用浏览器的 localStorage 保存在本机，键名为 <code>tangzhike_favorites</code>，不会上传服务器，因此换设备或清除浏览器数据后不会同步。</p></div>
           </div>
-          <div class="zhang-accordion__item">
-            <button type="button" class="zhang-accordion__head">
+          <div class="tangzhike-accordion__item">
+            <button type="button" class="tangzhike-accordion__head">
               AI 摘要是怎么生成的？
-              <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-chevron-down"></use></svg>
+              <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-chevron-down"></use></svg>
             </button>
-            <div class="zhang-accordion__body"><p>详情页请求后端 <code>/api/ai/summary</code>，由服务端携带密钥调用兼容 OpenAI 协议的大模型接口。未配置密钥或调用失败时，自动回退为根据店铺字段拼接的本地摘要，保证页面始终可用。</p></div>
+            <div class="tangzhike-accordion__body"><p>详情页请求后端 <code>/api/ai/summary</code>，由服务端携带密钥调用兼容 OpenAI 协议的大模型接口。未配置密钥或调用失败时，自动回退为根据店铺字段拼接的本地摘要，保证页面始终可用。</p></div>
           </div>
-          <div class="zhang-accordion__item">
-            <button type="button" class="zhang-accordion__head">
+          <div class="tangzhike-accordion__item">
+            <button type="button" class="tangzhike-accordion__head">
               为什么没有使用前端框架？
-              <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-chevron-down"></use></svg>
+              <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-chevron-down"></use></svg>
             </button>
-            <div class="zhang-accordion__body"><p>课程要求使用原生技术完成页面与交互，因此项目中的所有渲染、事件绑定、分页与状态管理都由原生 JavaScript 实现，便于理解浏览器与 DOM 的底层机制。</p></div>
+            <div class="tangzhike-accordion__body"><p>课程要求使用原生技术完成页面与交互，因此项目中的所有渲染、事件绑定、分页与状态管理都由原生 JavaScript 实现，便于理解浏览器与 DOM 的底层机制。</p></div>
           </div>
         </div>
       </section>
 
-      <section class="zhang-section">
-        <div class="zhang-section__head">
+      <section class="tangzhike-section">
+        <div class="tangzhike-section__head">
           <h2><em>TECH STACK</em>技术栈</h2>
         </div>
-        <div class="zhang-panel">
-          <div class="zhang-info-row">
-            <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-check"></use></svg>
+        <div class="tangzhike-panel">
+          <div class="tangzhike-info-row">
+            <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-check"></use></svg>
             <div><strong>前端</strong>HTML5 · CSS3（Flex / Grid / 变量 / 动画）· ES6+ · Canvas</div>
           </div>
-          <div class="zhang-info-row">
-            <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-check"></use></svg>
+          <div class="tangzhike-info-row">
+            <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-check"></use></svg>
             <div><strong>后端</strong>Node.js 24 · Express 5 · SQLite（node:sqlite）</div>
           </div>
-          <div class="zhang-info-row">
-            <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-check"></use></svg>
+          <div class="tangzhike-info-row">
+            <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-check"></use></svg>
             <div><strong>可视化</strong>ECharts（本地文件，非 CDN）· 后台仪表盘</div>
           </div>
-          <div class="zhang-info-row">
-            <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-check"></use></svg>
-            <div><strong>规范</strong>zhang_ 前缀命名 · 统一响应结构 · Git 版本管理</div>
+          <div class="tangzhike-info-row">
+            <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-check"></use></svg>
+            <div><strong>规范</strong>tangzhike_ 前缀命名 · 统一响应结构 · Git 版本管理</div>
           </div>
         </div>
       </section>
 
-      <section class="zhang-section">
-        <div class="zhang-section__head">
+      <section class="tangzhike-section">
+        <div class="tangzhike-section__head">
           <h2><em>CONTACT</em>项目信息</h2>
         </div>
-        <div class="zhang-panel">
-          <div class="zhang-info-row">
-            <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-user"></use></svg>
-            <div><strong>作者</strong>张同学 · 2026xxxxxx</div>
+        <div class="tangzhike-panel">
+          <div class="tangzhike-info-row">
+            <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-user"></use></svg>
+            <div><strong>作者</strong>汤智科 · 24001010902</div>
           </div>
-          <div class="zhang-info-row">
-            <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-shop"></use></svg>
+          <div class="tangzhike-info-row">
+            <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-shop"></use></svg>
             <div><strong>课程</strong>高级网页设计 I · 三级项目（网站设计与实现）</div>
           </div>
-          <div class="zhang-info-row">
-            <svg class="zhang-icon" aria-hidden="true"><use href="images/icons.svg#icon-phone"></use></svg>
-            <div><strong>联系</strong>zhang@campus.example（课程演示邮箱）</div>
+          <div class="tangzhike-info-row">
+            <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-phone"></use></svg>
+            <div><strong>联系</strong>tangzhike@campus.example（课程演示邮箱）</div>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="zhang-footer">
-      <div class="zhang-footer__brand">味见校园</div>
-      <div class="zhang-footer__links">
+    <footer class="tangzhike-footer">
+      <div class="tangzhike-footer__brand">味见校园</div>
+      <div class="tangzhike-footer__links">
         <a href="index.html">首页</a>
         <a href="list.html">发现</a>
         <a href="search.html">搜索</a>
         <a href="profile.html">我的</a>
       </div>
-      <small>高级网页设计 I · 三级项目 · 张同学 2026xxxxxx<br>所有图片与图标均为本地资源 · 无 CDN 引用</small>
+      <small>高级网页设计 I · 三级项目 · 汤智科 24001010902<br>所有图片与图标均为本地资源 · 无 CDN 引用</small>
     </footer>
   </div>
 

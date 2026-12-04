@@ -1,62 +1,62 @@
 /**
  * 味见校园 · 搜索页脚本
- * 姓名：张同学    学号：2026xxxxxx    时间：2026-12-03
+ * 姓名：汤智科    学号：24001010902    时间：2026-12-03
  * 功能：关键词搜索、搜索历史（localStorage）、热门词、结果渲染
  */
-(function zhangSearchModule() {
+(function tangzhikeSearchModule() {
   'use strict';
 
-  const ZHANG_HISTORY_KEY = 'zhang_search_history';
-  const input = document.getElementById('zhang-search-input');
-  const form = document.getElementById('zhang-search-form');
-  const panel = document.getElementById('zhang-search-panel');
-  const resultSection = document.getElementById('zhang-search-result');
-  const resultList = document.getElementById('zhang-result-list');
+  const TANGZHIKE_HISTORY_KEY = 'tangzhike_search_history';
+  const input = document.getElementById('tangzhike-search-input');
+  const form = document.getElementById('tangzhike-search-form');
+  const panel = document.getElementById('tangzhike-search-panel');
+  const resultSection = document.getElementById('tangzhike-search-result');
+  const resultList = document.getElementById('tangzhike-result-list');
 
   document.addEventListener('DOMContentLoaded', () => {
-    zhangRenderHistory();
+    tangzhikeRenderHistory();
     form.addEventListener('submit', (event) => {
       event.preventDefault();
-      zhangSearch(input.value.trim());
+      tangzhikeSearch(input.value.trim());
     });
-    document.getElementById('zhang-hot-words').querySelectorAll('[data-word]').forEach((button) => {
+    document.getElementById('tangzhike-hot-words').querySelectorAll('[data-word]').forEach((button) => {
       button.addEventListener('click', () => {
         input.value = button.dataset.word;
-        zhangSearch(button.dataset.word);
+        tangzhikeSearch(button.dataset.word);
       });
     });
-    document.getElementById('zhang-history-clear').addEventListener('click', () => {
-      localStorage.removeItem(ZHANG_HISTORY_KEY);
-      zhangRenderHistory();
-      zhangToast('搜索历史已清空', 'ok');
+    document.getElementById('tangzhike-history-clear').addEventListener('click', () => {
+      localStorage.removeItem(TANGZHIKE_HISTORY_KEY);
+      tangzhikeRenderHistory();
+      tangzhikeToast('搜索历史已清空', 'ok');
     });
 
-    const kw = zhangQuery('kw');
+    const kw = tangzhikeQuery('kw');
     if (kw) {
       input.value = kw;
-      zhangSearch(kw);
+      tangzhikeSearch(kw);
     }
   });
 
-  function zhangReadHistory() {
+  function tangzhikeReadHistory() {
     try {
-      const list = JSON.parse(localStorage.getItem(ZHANG_HISTORY_KEY) || '[]');
+      const list = JSON.parse(localStorage.getItem(TANGZHIKE_HISTORY_KEY) || '[]');
       return Array.isArray(list) ? list.slice(0, 8) : [];
     } catch {
       return [];
     }
   }
 
-  function zhangSaveHistory(keyword) {
-    const list = zhangReadHistory().filter((item) => item !== keyword);
+  function tangzhikeSaveHistory(keyword) {
+    const list = tangzhikeReadHistory().filter((item) => item !== keyword);
     list.unshift(keyword);
-    localStorage.setItem(ZHANG_HISTORY_KEY, JSON.stringify(list.slice(0, 8)));
+    localStorage.setItem(TANGZHIKE_HISTORY_KEY, JSON.stringify(list.slice(0, 8)));
   }
 
-  function zhangRenderHistory() {
-    const list = zhangReadHistory();
-    const head = document.getElementById('zhang-history-head');
-    const box = document.getElementById('zhang-history-chips');
+  function tangzhikeRenderHistory() {
+    const list = tangzhikeReadHistory();
+    const head = document.getElementById('tangzhike-history-head');
+    const box = document.getElementById('tangzhike-history-chips');
     if (!list.length) {
       head.hidden = true;
       box.innerHTML = '';
@@ -64,40 +64,40 @@
     }
     head.hidden = false;
     box.innerHTML = list
-      .map((item) => `<button type="button" class="zhang-chip" data-word="${zhangEsc(item)}">${zhangEsc(item)}</button>`)
+      .map((item) => `<button type="button" class="tangzhike-chip" data-word="${tangzhikeEsc(item)}">${tangzhikeEsc(item)}</button>`)
       .join('');
     box.querySelectorAll('[data-word]').forEach((button) => {
       button.addEventListener('click', () => {
         input.value = button.dataset.word;
-        zhangSearch(button.dataset.word);
+        tangzhikeSearch(button.dataset.word);
       });
     });
   }
 
-  async function zhangSearch(keyword) {
+  async function tangzhikeSearch(keyword) {
     if (!keyword) {
-      zhangToast('先输入想吃的关键词', 'err');
+      tangzhikeToast('先输入想吃的关键词', 'err');
       input.focus();
       return;
     }
     input.value = keyword;
-    zhangSaveHistory(keyword);
-    zhangRenderHistory();
+    tangzhikeSaveHistory(keyword);
+    tangzhikeRenderHistory();
 
     panel.hidden = true;
     resultSection.hidden = false;
-    document.getElementById('zhang-result-count').textContent = '搜索中…';
-    resultList.innerHTML = zhangSkeletonHtml(3, 124);
+    document.getElementById('tangzhike-result-count').textContent = '搜索中…';
+    resultList.innerHTML = tangzhikeSkeletonHtml(3, 124);
     history.replaceState(null, '', `search.html?kw=${encodeURIComponent(keyword)}`);
 
     try {
-      const res = await zhangApi.get(`/api/shops/search?kw=${encodeURIComponent(keyword)}&page=1&size=20`, { quiet: true });
+      const res = await tangzhikeApi.get(`/api/shops/search?kw=${encodeURIComponent(keyword)}&page=1&size=20`, { quiet: true });
       const list = res.data.list || [];
-      document.getElementById('zhang-result-count').textContent = `「${keyword}」共 ${res.data.total || 0} 家`;
+      document.getElementById('tangzhike-result-count').textContent = `「${keyword}」共 ${res.data.total || 0} 家`;
       if (!list.length) {
-        resultList.innerHTML = `${zhangEmptyHtml('没有搜到相关店铺', '试试“麻辣烫”“奶茶”这些关键词')}
-          <button type="button" class="zhang-btn zhang-btn--ghost zhang-btn--block zhang-btn--sm" id="zhang-back-hot">看看热门搜索</button>`;
-        const back = document.getElementById('zhang-back-hot');
+        resultList.innerHTML = `${tangzhikeEmptyHtml('没有搜到相关店铺', '试试“麻辣烫”“奶茶”这些关键词')}
+          <button type="button" class="tangzhike-btn tangzhike-btn--ghost tangzhike-btn--block tangzhike-btn--sm" id="tangzhike-back-hot">看看热门搜索</button>`;
+        const back = document.getElementById('tangzhike-back-hot');
         if (back) {
           back.addEventListener('click', () => {
             resultSection.hidden = true;
@@ -108,10 +108,10 @@
         }
         return;
       }
-      resultList.innerHTML = list.map((shop, index) => zhangRowCardHtml(shop, index)).join('');
+      resultList.innerHTML = list.map((shop, index) => tangzhikeRowCardHtml(shop, index)).join('');
     } catch {
-      document.getElementById('zhang-result-count').textContent = '搜索失败';
-      resultList.innerHTML = zhangEmptyHtml('搜索失败', '请确认后端服务已启动后重试');
+      document.getElementById('tangzhike-result-count').textContent = '搜索失败';
+      resultList.innerHTML = tangzhikeEmptyHtml('搜索失败', '请确认后端服务已启动后重试');
     }
   }
 })();

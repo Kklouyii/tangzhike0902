@@ -1,6 +1,6 @@
 # 味见校园 · 数据库文档
 
-> 姓名：张同学　学号：2026xxxxxx　时间：2026-12-03
+> 姓名：汤智科　学号：24001010902　时间：2026-12-03
 > 数据库：SQLite 3（Node.js 内置 `node:sqlite`）　文件：`backend/data/app.db`
 
 ## 一、概述
@@ -9,24 +9,24 @@
 
 | 表名 | 说明 | 与前台对应 |
 | --- | --- | --- |
-| `zhang_category` | 美食分类 | 首页分类导航、列表筛选 |
-| `zhang_shop` | 店铺 / 内容主数据 | 列表页、详情页 |
-| `zhang_user` | 用户与管理员 | 登录、注册、个人中心、后台 |
-| `zhang_review` | 评价 | 详情页评价、后台评价管理、仪表盘趋势 |
+| `tangzhike_category` | 美食分类 | 首页分类导航、列表筛选 |
+| `tangzhike_shop` | 店铺 / 内容主数据 | 列表页、详情页 |
+| `tangzhike_user` | 用户与管理员 | 登录、注册、个人中心、后台 |
+| `tangzhike_review` | 评价 | 详情页评价、后台评价管理、仪表盘趋势 |
 
 关系：
 
 ```text
-zhang_category 1 ── n zhang_shop 1 ── n zhang_review n ── 1 zhang_user
+tangzhike_category 1 ── n tangzhike_shop 1 ── n tangzhike_review n ── 1 tangzhike_user
 ```
 
-- `zhang_shop.category_id` → `zhang_category.id`
-- `zhang_review.shop_id` → `zhang_shop.id`（删除店铺级联删除评价）
-- `zhang_review.user_id` → `zhang_user.id`（删除用户级联删除评价）
+- `tangzhike_shop.category_id` → `tangzhike_category.id`
+- `tangzhike_review.shop_id` → `tangzhike_shop.id`（删除店铺级联删除评价）
+- `tangzhike_review.user_id` → `tangzhike_user.id`（删除用户级联删除评价）
 
 ## 二、表结构
 
-### 1. zhang_category（分类）
+### 1. tangzhike_category（分类）
 
 | 字段 | 类型 | 约束 | 说明 |
 | --- | --- | --- | --- |
@@ -36,7 +36,7 @@ zhang_category 1 ── n zhang_shop 1 ── n zhang_review n ── 1 zhang_us
 | sort | INTEGER | NOT NULL DEFAULT 0 | 排序，越小越靠前 |
 | created_at | TEXT | NOT NULL | 创建时间 |
 
-### 2. zhang_shop（店铺）
+### 2. tangzhike_shop（店铺）
 
 | 字段 | 类型 | 约束 | 说明 |
 | --- | --- | --- | --- |
@@ -57,9 +57,9 @@ zhang_category 1 ── n zhang_shop 1 ── n zhang_review n ── 1 zhang_us
 | likes | INTEGER | DEFAULT 0 | 点赞数 |
 | created_at | TEXT | NOT NULL | 创建时间 |
 
-索引：`idx_zhang_shop_category(category_id)`。
+索引：`idx_tangzhike_shop_category(category_id)`。
 
-### 3. zhang_user（用户）
+### 3. tangzhike_user（用户）
 
 | 字段 | 类型 | 约束 | 说明 |
 | --- | --- | --- | --- |
@@ -74,7 +74,7 @@ zhang_category 1 ── n zhang_shop 1 ── n zhang_review n ── 1 zhang_us
 
 密码存储方式：`scryptSync(password, salt, 64).toString('hex')`，登录时使用 `crypto.timingSafeEqual` 比较，不保存明文。
 
-### 4. zhang_review（评价）
+### 4. tangzhike_review（评价）
 
 | 字段 | 类型 | 约束 | 说明 |
 | --- | --- | --- | --- |
@@ -85,7 +85,7 @@ zhang_category 1 ── n zhang_shop 1 ── n zhang_review n ── 1 zhang_us
 | content | TEXT | NOT NULL | 评价内容（2-200 字） |
 | created_at | TEXT | NOT NULL | 发布时间 |
 
-索引：`idx_zhang_review_shop(shop_id)`。
+索引：`idx_tangzhike_review_shop(shop_id)`。
 
 ## 三、SQL 文件与执行顺序
 
@@ -93,7 +93,7 @@ zhang_category 1 ── n zhang_shop 1 ── n zhang_review n ── 1 zhang_us
 | --- | --- | --- |
 | 1 | `backend/sql/schema.sql` | 4 张表、外键、索引 |
 | 2 | `backend/sql/seed.sql` | 5 个分类、10 家店铺、3 个用户、12 条评价 |
-| 合并 | `backend/sql/zhang_database.sql` | 建表 + 测试数据，可一次性重建 |
+| 合并 | `backend/sql/tangzhike_database.sql` | 建表 + 测试数据，可一次性重建 |
 
 重建方式（两种任选）：
 
@@ -103,7 +103,7 @@ Remove-Item backend/data/app.db   # 如需彻底重建
 npm run init-db
 
 # 方式二：直接执行合并 SQL
-sqlite3 backend/data/app.db < backend/sql/zhang_database.sql
+sqlite3 backend/data/app.db < backend/sql/tangzhike_database.sql
 ```
 
 `init-db.js` 具有幂等性：表已存在不会重复创建，分类表非空时不会重复写入种子数据。
@@ -112,18 +112,18 @@ sqlite3 backend/data/app.db < backend/sql/zhang_database.sql
 
 | 表 | 条数 | 说明 |
 | --- | --- | --- |
-| zhang_category | 5 | 快餐饭食、面食粉类、小吃烧烤、饮品甜品、早餐轻食 |
-| zhang_shop | 10 | 覆盖 5 个分类，价格 8-35 元，评分 4.4-4.9 |
-| zhang_user | 3 | 1 名管理员 + 2 名普通用户 |
-| zhang_review | 12 | 分布在 1/2/3/4/5/6/7/9/10 号店铺 |
+| tangzhike_category | 5 | 快餐饭食、面食粉类、小吃烧烤、饮品甜品、早餐轻食 |
+| tangzhike_shop | 10 | 覆盖 5 个分类，价格 8-35 元，评分 4.4-4.9 |
+| tangzhike_user | 3 | 1 名管理员 + 2 名普通用户 |
+| tangzhike_review | 12 | 分布在 1/2/3/4/5/6/7/9/10 号店铺 |
 
 演示账号（明文密码仅用于文档说明，数据库中为哈希）：
 
 | 用户名 | 密码 | 角色 |
 | --- | --- | --- |
-| zhang_admin | admin123456 | admin |
-| zhang_xiaoyu | 123456 | user |
-| zhang_lin | lin123456 | user |
+| tangzhike_admin | admin123456 | admin |
+| tangzhike_xiaoyu | 123456 | user |
+| tangzhike_lin | lin123456 | user |
 
 店铺示例：
 
@@ -153,5 +153,5 @@ sqlite3 backend/data/app.db < backend/sql/zhang_database.sql
 1. 执行 `npm run init-db` 后，`backend/data/app.db` 自动生成。
 2. 访问 `GET /api/categories` 返回 5 条分类，`shop_count` 合计 10。
 3. 访问 `GET /api/shops?page=1&size=10` 返回 `total: 10`。
-4. 使用 `zhang_admin / admin123456` 登录后可访问 `/api/admin/overview`，返回统计与图表数据。
+4. 使用 `tangzhike_admin / admin123456` 登录后可访问 `/api/admin/overview`，返回统计与图表数据。
 5. 清除 localStorage 后直接访问 `admin.html`，会跳转到登录页。

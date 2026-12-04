@@ -1,37 +1,37 @@
 /**
  * 味见校园 · 列表页脚本
- * 姓名：张同学    学号：2026xxxxxx    时间：2026-12-03
+ * 姓名：汤智科    学号：24001010902    时间：2026-12-03
  * 功能：分类筛选、排序、分页、URL 状态同步
  */
-(function zhangListModule() {
+(function tangzhikeListModule() {
   'use strict';
 
   const state = {
-    page: Math.max(1, Number(zhangQuery('page')) || 1),
+    page: Math.max(1, Number(tangzhikeQuery('page')) || 1),
     size: 6,
-    category: Number(zhangQuery('category')) || 0,
-    sort: zhangQuery('sort') || 'default',
+    category: Number(tangzhikeQuery('category')) || 0,
+    sort: tangzhikeQuery('sort') || 'default',
     total: 0,
     categories: []
   };
 
   document.addEventListener('DOMContentLoaded', () => {
-    const sortBox = document.getElementById('zhang-sort');
+    const sortBox = document.getElementById('tangzhike-sort');
     sortBox.value = state.sort;
     sortBox.addEventListener('change', () => {
       state.sort = sortBox.value;
       state.page = 1;
-      zhangSyncUrl();
-      zhangLoadShops();
+      tangzhikeSyncUrl();
+      tangzhikeLoadShops();
     });
-    zhangLoadCategories();
-    zhangLoadShops();
+    tangzhikeLoadCategories();
+    tangzhikeLoadShops();
   });
 
-  async function zhangLoadCategories() {
-    const box = document.getElementById('zhang-cate-chips');
+  async function tangzhikeLoadCategories() {
+    const box = document.getElementById('tangzhike-cate-chips');
     try {
-      const res = await zhangApi.get('/api/categories', { quiet: true });
+      const res = await tangzhikeApi.get('/api/categories', { quiet: true });
       state.categories = res.data || [];
       if (state.category && !state.categories.some((item) => Number(item.id) === state.category)) {
         state.category = 0;
@@ -40,27 +40,27 @@
       box.innerHTML = list
         .map(
           (item) =>
-            `<button type="button" class="zhang-chip${Number(item.id) === state.category ? ' zhang-chip--active' : ''}" data-cate="${Number(item.id)}">${zhangEsc(item.name)}</button>`
+            `<button type="button" class="tangzhike-chip${Number(item.id) === state.category ? ' tangzhike-chip--active' : ''}" data-cate="${Number(item.id)}">${tangzhikeEsc(item.name)}</button>`
         )
         .join('');
-      box.querySelectorAll('.zhang-chip').forEach((button) => {
+      box.querySelectorAll('.tangzhike-chip').forEach((button) => {
         button.addEventListener('click', () => {
           state.category = Number(button.dataset.cate);
           state.page = 1;
-          box.querySelectorAll('.zhang-chip').forEach((item) => item.classList.toggle('zhang-chip--active', item === button));
-          zhangSyncUrl();
-          zhangLoadShops();
+          box.querySelectorAll('.tangzhike-chip').forEach((item) => item.classList.toggle('tangzhike-chip--active', item === button));
+          tangzhikeSyncUrl();
+          tangzhikeLoadShops();
         });
       });
     } catch {
-      box.innerHTML = '<span class="zhang-chip zhang-chip--active">全部</span>';
+      box.innerHTML = '<span class="tangzhike-chip tangzhike-chip--active">全部</span>';
     }
   }
 
-  async function zhangLoadShops() {
-    const listBox = document.getElementById('zhang-list');
-    const pager = document.getElementById('zhang-pager');
-    listBox.innerHTML = zhangSkeletonHtml(3, 124);
+  async function tangzhikeLoadShops() {
+    const listBox = document.getElementById('tangzhike-list');
+    const pager = document.getElementById('tangzhike-pager');
+    listBox.innerHTML = tangzhikeSkeletonHtml(3, 124);
     pager.innerHTML = '';
 
     const query = new URLSearchParams({
@@ -71,47 +71,47 @@
     if (state.category) query.set('category', String(state.category));
 
     try {
-      const res = await zhangApi.get(`/api/shops?${query.toString()}`, { quiet: true });
+      const res = await tangzhikeApi.get(`/api/shops?${query.toString()}`, { quiet: true });
       const data = res.data;
       state.total = data.total || 0;
-      document.getElementById('zhang-total').textContent = String(state.total);
+      document.getElementById('tangzhike-total').textContent = String(state.total);
 
       if (!data.list || !data.list.length) {
-        listBox.innerHTML = `${zhangEmptyHtml('暂时没有找到店铺', '换个分类或排序方式试试')}
-          <button type="button" class="zhang-btn zhang-btn--ghost zhang-btn--block" id="zhang-reset-filter">重置筛选</button>`;
-        const reset = document.getElementById('zhang-reset-filter');
+        listBox.innerHTML = `${tangzhikeEmptyHtml('暂时没有找到店铺', '换个分类或排序方式试试')}
+          <button type="button" class="tangzhike-btn tangzhike-btn--ghost tangzhike-btn--block" id="tangzhike-reset-filter">重置筛选</button>`;
+        const reset = document.getElementById('tangzhike-reset-filter');
         if (reset) {
           reset.addEventListener('click', () => {
             state.category = 0;
             state.sort = 'default';
             state.page = 1;
-            document.getElementById('zhang-sort').value = 'default';
-            document.querySelectorAll('#zhang-cate-chips .zhang-chip').forEach((chip, index) => {
-              chip.classList.toggle('zhang-chip--active', index === 0);
+            document.getElementById('tangzhike-sort').value = 'default';
+            document.querySelectorAll('#tangzhike-cate-chips .tangzhike-chip').forEach((chip, index) => {
+              chip.classList.toggle('tangzhike-chip--active', index === 0);
             });
-            zhangSyncUrl();
-            zhangLoadShops();
+            tangzhikeSyncUrl();
+            tangzhikeLoadShops();
           });
         }
         return;
       }
 
-      listBox.innerHTML = data.list.map((shop, index) => zhangRowCardHtml(shop, index)).join('');
-      zhangRenderPager();
+      listBox.innerHTML = data.list.map((shop, index) => tangzhikeRowCardHtml(shop, index)).join('');
+      tangzhikeRenderPager();
     } catch {
       listBox.innerHTML = zhEmptyError();
     }
   }
 
   function zhEmptyError() {
-    return `<div class="zhang-empty">
+    return `<div class="tangzhike-empty">
       <h3>列表加载失败</h3>
       <p>请确认后端服务已启动（npm start）后刷新页面</p>
-      <button type="button" class="zhang-btn zhang-btn--ghost zhang-btn--sm" onclick="location.reload()" style="margin-top:12px">重新加载</button>
+      <button type="button" class="tangzhike-btn tangzhike-btn--ghost tangzhike-btn--sm" onclick="location.reload()" style="margin-top:12px">重新加载</button>
     </div>`;
   }
 
-  function zhangSyncUrl() {
+  function tangzhikeSyncUrl() {
     const query = new URLSearchParams();
     if (state.category) query.set('category', String(state.category));
     if (state.sort !== 'default') query.set('sort', state.sort);
@@ -120,8 +120,8 @@
     history.replaceState(null, '', `list.html${suffix ? `?${suffix}` : ''}`);
   }
 
-  function zhangRenderPager() {
-    const pager = document.getElementById('zhang-pager');
+  function tangzhikeRenderPager() {
+    const pager = document.getElementById('tangzhike-pager');
     const pages = Math.ceil(state.total / state.size);
     if (pages <= 1) {
       pager.innerHTML = '';
@@ -142,18 +142,18 @@
     }
 
     pager.innerHTML = `
-      <button type="button" class="zhang-pager__btn" data-page="${state.page - 1}" ${state.page === 1 ? 'disabled' : ''} aria-label="上一页">
-        ${zhangIcon('back', 'zhang-icon--sm')}
+      <button type="button" class="tangzhike-pager__btn" data-page="${state.page - 1}" ${state.page === 1 ? 'disabled' : ''} aria-label="上一页">
+        ${tangzhikeIcon('back', 'tangzhike-icon--sm')}
       </button>
       ${numbers
         .map((item) =>
           item === '…'
-            ? '<span class="zhang-pager__btn" style="border:0;background:transparent">…</span>'
-            : `<button type="button" class="zhang-pager__btn${item === state.page ? ' zhang-pager__btn--active' : ''}" data-page="${item}">${item}</button>`
+            ? '<span class="tangzhike-pager__btn" style="border:0;background:transparent">…</span>'
+            : `<button type="button" class="tangzhike-pager__btn${item === state.page ? ' tangzhike-pager__btn--active' : ''}" data-page="${item}">${item}</button>`
         )
         .join('')}
-      <button type="button" class="zhang-pager__btn" data-page="${state.page + 1}" ${state.page === pages ? 'disabled' : ''} aria-label="下一页">
-        <span style="transform:rotate(180deg);display:inline-block">${zhangIcon('back', 'zhang-icon--sm')}</span>
+      <button type="button" class="tangzhike-pager__btn" data-page="${state.page + 1}" ${state.page === pages ? 'disabled' : ''} aria-label="下一页">
+        <span style="transform:rotate(180deg);display:inline-block">${tangzhikeIcon('back', 'tangzhike-icon--sm')}</span>
       </button>`;
 
     pager.querySelectorAll('button[data-page]').forEach((button) => {
@@ -161,9 +161,9 @@
         const target = Number(button.dataset.page);
         if (!target || target === state.page || target < 1 || target > pages) return;
         state.page = target;
-        zhangSyncUrl();
-        zhangLoadShops();
-        const top = document.querySelector('.zhang-filterbar').getBoundingClientRect().top + window.scrollY - 70;
+        tangzhikeSyncUrl();
+        tangzhikeLoadShops();
+        const top = document.querySelector('.tangzhike-filterbar').getBoundingClientRect().top + window.scrollY - 70;
         window.scrollTo({ top, behavior: 'smooth' });
       });
     });

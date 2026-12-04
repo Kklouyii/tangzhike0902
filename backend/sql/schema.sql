@@ -1,12 +1,12 @@
 -- =============================================================
 -- 味见校园 · 数据库建表脚本（SQLite）
--- 姓名：张同学    学号：2026xxxxxx    时间：2026-12-03
+-- 姓名：汤智科    学号：24001010902    时间：2026-12-03
 -- 使用顺序：先执行 schema.sql，再执行 seed.sql
 -- =============================================================
 PRAGMA foreign_keys = ON;
 
 -- 1. 分类表
-CREATE TABLE IF NOT EXISTS zhang_category (
+CREATE TABLE IF NOT EXISTS tangzhike_category (
   id         INTEGER PRIMARY KEY AUTOINCREMENT,
   name       TEXT    NOT NULL UNIQUE,
   icon       TEXT    NOT NULL DEFAULT 'icon-cate',
@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS zhang_category (
 );
 
 -- 2. 美食店铺表（前台列表 / 详情主数据）
-CREATE TABLE IF NOT EXISTS zhang_shop (
+CREATE TABLE IF NOT EXISTS tangzhike_shop (
   id          INTEGER PRIMARY KEY AUTOINCREMENT,
   name        TEXT    NOT NULL,
   category_id INTEGER NOT NULL,
@@ -32,13 +32,13 @@ CREATE TABLE IF NOT EXISTS zhang_shop (
   views       INTEGER NOT NULL DEFAULT 0,
   likes       INTEGER NOT NULL DEFAULT 0,
   created_at  TEXT    NOT NULL DEFAULT (datetime('now', 'localtime')),
-  FOREIGN KEY (category_id) REFERENCES zhang_category (id)
+  FOREIGN KEY (category_id) REFERENCES tangzhike_category (id)
 );
 
-CREATE INDEX IF NOT EXISTS idx_zhang_shop_category ON zhang_shop (category_id);
+CREATE INDEX IF NOT EXISTS idx_tangzhike_shop_category ON tangzhike_shop (category_id);
 
 -- 3. 用户表（登录 / 注册 / 后台）
-CREATE TABLE IF NOT EXISTS zhang_user (
+CREATE TABLE IF NOT EXISTS tangzhike_user (
   id         INTEGER PRIMARY KEY AUTOINCREMENT,
   username   TEXT    NOT NULL UNIQUE,
   password   TEXT    NOT NULL,
@@ -50,15 +50,15 @@ CREATE TABLE IF NOT EXISTS zhang_user (
 );
 
 -- 4. 评价表（详情页评论 + 后台管理）
-CREATE TABLE IF NOT EXISTS zhang_review (
+CREATE TABLE IF NOT EXISTS tangzhike_review (
   id         INTEGER PRIMARY KEY AUTOINCREMENT,
   shop_id    INTEGER NOT NULL,
   user_id    INTEGER NOT NULL,
   rating     INTEGER NOT NULL DEFAULT 5,
   content    TEXT    NOT NULL,
   created_at TEXT    NOT NULL DEFAULT (datetime('now', 'localtime')),
-  FOREIGN KEY (shop_id) REFERENCES zhang_shop (id) ON DELETE CASCADE,
-  FOREIGN KEY (user_id) REFERENCES zhang_user (id) ON DELETE CASCADE
+  FOREIGN KEY (shop_id) REFERENCES tangzhike_shop (id) ON DELETE CASCADE,
+  FOREIGN KEY (user_id) REFERENCES tangzhike_user (id) ON DELETE CASCADE
 );
 
-CREATE INDEX IF NOT EXISTS idx_zhang_review_shop ON zhang_review (shop_id);
+CREATE INDEX IF NOT EXISTS idx_tangzhike_review_shop ON tangzhike_review (shop_id);

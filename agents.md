@@ -8,10 +8,10 @@
 
 | 类型 | 规则 | 示例 |
 | --- | --- | --- |
-| CSS 类名 | `zhang-` 前缀 + BEM 风格（块__元素--修饰） | `zhang-card`、`zhang-card__title`、`zhang-tab--active` |
-| JS 全局对象 | `zhang` 前缀 + 小驼峰 | `zhangApi`、`zhangToast`、`zhangFmtPrice` |
-| JS 变量 / 函数 | 模块内变量小驼峰，业务函数以 `zhang` 开头 | `zhangShopList`、`zhangRenderShopCard` |
-| 数据库表名 | `zhang_` 前缀 + 小写下划线 | `zhang_shop`、`zhang_category`、`zhang_review` |
+| CSS 类名 | `tangzhike-` 前缀 + BEM 风格（块__元素--修饰） | `tangzhike-card`、`tangzhike-card__title`、`tangzhike-tab--active` |
+| JS 全局对象 | `tangzhike` 前缀 + 小驼峰 | `tangzhikeApi`、`tangzhikeToast`、`tangzhikeFmtPrice` |
+| JS 变量 / 函数 | 模块内变量小驼峰，业务函数以 `tangzhike` 开头 | `tangzhikeShopList`、`tangzhikeRenderShopCard` |
+| 数据库表名 | `tangzhike_` 前缀 + 小写下划线 | `tangzhike_shop`、`tangzhike_category`、`tangzhike_review` |
 | 数据库字段 | 小写下划线 | `category_id`、`created_at` |
 | 接口路径 | 小写复数资源名，接近 RESTful | `/api/shops`、`/api/admin/reviews` |
 | 文件 / 目录 | 全英文小写，短横线连接 | `shop-detail.js`、`images/hero-1.jpg` |
@@ -23,7 +23,7 @@
 ```text
 /
 ├── *.html                 # 前台 8 页 + admin.html 后台（后台不计入 8 页）
-├── css/zhang.css          # 全站唯一样式文件（含设计变量与后台样式）
+├── css/tangzhike.css          # 全站唯一样式文件（含设计变量与后台样式）
 ├── js/
 │   ├── api.js             # 请求封装、token 管理、401 拦截
 │   ├── common.js          # 公共组件：Toast、图标、页头页脚、格式化
@@ -44,11 +44,11 @@
 
 - HTML5，语义化标签（`header/main/nav/section/footer`），每页必须设置 `<meta name="viewport" content="width=device-width, initial-scale=1.0">`。
 - 每个文件头部注释包含：姓名、学号、日期、文件说明。
-- CSS 统一使用 `zhang-` 前缀与 CSS 变量（`--zhang-primary` 等），禁止内联样式（动态计算的少量宽高除外）。
+- CSS 统一使用 `tangzhike-` 前缀与 CSS 变量（`--tangzhike-primary` 等），禁止内联样式（动态计算的少量宽高除外）。
 - JS 使用 ES6+，`const/let`，箭头函数，`async/await`；事件使用 `addEventListener`；禁止 `innerHTML` 拼接未转义的用户输入。
 - 每个页面脚本使用 IIFE 或 `type="module"` 隔离作用域，避免全局污染；仅暴露必要方法。
 - 接口响应统一结构 `{ code, message, data }`；`code === 0` 表示成功，`401` 表示未登录。
-- 登录态使用 `localStorage` 的 `zhang_token` / `zhang_user`，所有管理接口携带 `Authorization: Bearer <token>`。
+- 登录态使用 `localStorage` 的 `tangzhike_token` / `tangzhike_user`，所有管理接口携带 `Authorization: Bearer <token>`。
 - 所有静态资源本地化，禁止 CDN、Vue、React、jQuery、Bootstrap 及任何 UI/CSS 框架。
 - 提交信息遵循 Conventional Commits：`feat: 新增列表分页`、`fix: 修复详情页 id 解析`、`docs: 补充接口文档`。
 
@@ -61,5 +61,5 @@
 
 ## 5. AI 使用约定
 
-- 每次使用 AI 后，将时间、模型、提示词全文、产出与人工修改记录追加到 `docs/zhang-prompt.md`，只追加不覆盖。
+- 每次使用 AI 后，将时间、模型、提示词全文、产出与人工修改记录追加到 `docs/tangzhike-prompt.md`，只追加不覆盖。
 - AI 生成的代码必须人工阅读、运行验证后方可合入，关键修改在提示词记录中说明。

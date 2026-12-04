@@ -1,12 +1,12 @@
 -- =============================================================
 -- 味见校园 · 测试数据（SQLite）
--- 姓名：张同学    学号：2026xxxxxx    时间：2026-12-03
+-- 姓名：汤智科    学号：24001010902    时间：2026-12-03
 -- 说明：所有用户密码均使用 scrypt 加盐加密存储，演示密码见 docs 文档
 -- 执行顺序：schema.sql -> seed.sql
 -- =============================================================
 
 -- 分类
-INSERT OR IGNORE INTO zhang_category (id, name, icon, sort) VALUES
+INSERT OR IGNORE INTO tangzhike_category (id, name, icon, sort) VALUES
   (1, '快餐饭食', 'icon-rice', 1),
   (2, '面食粉类', 'icon-noodle', 2),
   (3, '小吃烧烤', 'icon-bbq', 3),
@@ -14,19 +14,19 @@ INSERT OR IGNORE INTO zhang_category (id, name, icon, sort) VALUES
   (5, '早餐轻食', 'icon-light', 5);
 
 -- 用户（密码：admin123456 / 123456 / lin123456）
-INSERT OR IGNORE INTO zhang_user (id, username, password, salt, nickname, phone, role, created_at) VALUES
-  (1, 'zhang_admin',
+INSERT OR IGNORE INTO tangzhike_user (id, username, password, salt, nickname, phone, role, created_at) VALUES
+  (1, 'tangzhike_admin',
    '412bb5087785d04a41fa9a5032359ad209f5bcb657bb636ca5a2b7ebeefa3c57dcf2c8a812e1832b615f123627ea33dc0ca68d1b656f76dd910229b505db490f',
    'c48b11acef033f6818e084b19b2f3756', '味见小管家', '13800000001', 'admin', datetime('now', '-30 days', 'localtime')),
-  (2, 'zhang_xiaoyu',
+  (2, 'tangzhike_xiaoyu',
    '48a5e0a53b46ba72fa046354f9539e5422919034f13ea7b5d5088e86a090f05eea31e2a1c3bf22273193f0b741fb5feade55b03d20c52250cb1941d432c3cef8',
    '625591cf141aa7ad853991a28a1d2f2a', '小雨同学', '13800000002', 'user', datetime('now', '-20 days', 'localtime')),
-  (3, 'zhang_lin',
+  (3, 'tangzhike_lin',
    'a4c75c28ee46ec2eb492ec46047e167c275543908574a11b17e10bb72cce21a9c3849af0813aaedc9418c80b00f1872bc2deca13a7b23a45f1de633112f6390d',
    '3a06fa245d73f9244ac228d4eafd4806', '林同学', '13800000003', 'user', datetime('now', '-12 days', 'localtime'));
 
 -- 店铺（前台列表 / 详情主数据）
-INSERT OR IGNORE INTO zhang_shop
+INSERT OR IGNORE INTO tangzhike_shop
   (id, name, category_id, cover, price, rating, address, open_time, phone, tags, intro, detail, status, views, likes, created_at) VALUES
   (1, '老王麻辣烫', 3, 'images/shop-malatang.jpg', 16.8, 4.8,
    '软件园路 18 号 · 学生二食堂 2F 12 号档口', '10:00 - 21:30', '0411-8800-1201',
@@ -119,7 +119,7 @@ INSERT OR IGNORE INTO zhang_shop
    1, 2680, 331, datetime('now', '-15 days', 'localtime'));
 
 -- 评价
-INSERT OR IGNORE INTO zhang_review (id, shop_id, user_id, rating, content, created_at) VALUES
+INSERT OR IGNORE INTO tangzhike_review (id, shop_id, user_id, rating, content, created_at) VALUES
   (1, 1, 2, 5, '汤底真的很香，微辣刚刚好，宽粉和油豆皮必点，冬天来一碗太治愈了。', datetime('now', '-6 days', 'localtime')),
   (2, 1, 3, 4, '味道没得说，就是晚高峰排队有点久，建议八点半以后去。', datetime('now', '-4 days', 'localtime')),
   (3, 2, 2, 5, '二细加肉，汤清味浓，早八前十分钟吃完刚好赶上上课。', datetime('now', '-3 days', 'localtime')),

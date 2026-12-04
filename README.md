@@ -1,7 +1,7 @@
 # 味见校园 · 校园美食推荐移动端网站
 
 > 《高级网页设计 I》三级项目 · 网站设计与实现
-> 作者：张同学（学号：2026xxxxxx，待替换）
+> 作者：汤智科（学号：24001010902）
 > 技术路径：路径 A（Node.js + Express + SQLite 真实数据库）
 
 ## 一、项目概况
@@ -41,7 +41,7 @@
 ├── admin.html             # 后台管理（仪表盘 + 4 实体 CRUD）
 ├── agents.md              # 项目规则（命名 / 目录 / 风格约定）
 ├── README.md
-├── css/zhang.css          # 全站唯一样式文件
+├── css/tangzhike.css          # 全站唯一样式文件
 ├── js/
 │   ├── api.js             # 请求封装 / token / 401 拦截
 │   ├── common.js          # 公共组件与工具
@@ -61,12 +61,12 @@
 │   ├── init-db.js
 │   ├── sql/schema.sql     # 建表 SQL
 │   ├── sql/seed.sql       # 测试数据
-│   ├── sql/zhang_database.sql # 建表 + 数据合并导出
+│   ├── sql/tangzhike_database.sql # 建表 + 数据合并导出
 │   └── data/app.db        # 运行时数据库（已加入 .gitignore）
 └── docs/
-    ├── zhang-interface.md # 接口文档（含请求与响应示例）
-    ├── zhang-database.md  # 数据库文档（可据此重建）
-    └── zhang-prompt.md    # 提示词记录（12 条）
+    ├── tangzhike-interface.md # 接口文档（含请求与响应示例）
+    ├── tangzhike-database.md  # 数据库文档（可据此重建）
+    └── tangzhike-prompt.md    # 提示词记录（12 条）
 ```
 
 ## 四、本地运行步骤
@@ -96,9 +96,9 @@ npm start
 
 | 角色 | 用户名 | 密码 | 说明 |
 | --- | --- | --- | --- |
-| 管理员 | `zhang_admin` | `admin123456` | 可进入后台，管理四个实体 |
-| 普通用户 | `zhang_xiaoyu` | `123456` | 可收藏、发评价 |
-| 普通用户 | `zhang_lin` | `lin123456` | 可收藏、发评价 |
+| 管理员 | `tangzhike_admin` | `admin123456` | 可进入后台，管理四个实体 |
+| 普通用户 | `tangzhike_xiaoyu` | `123456` | 可收藏、发评价 |
+| 普通用户 | `tangzhike_lin` | `lin123456` | 可收藏、发评价 |
 
 > 所有密码均以 scrypt + 随机盐哈希存储，数据库中不保存明文。
 
@@ -123,7 +123,7 @@ npm start
 2. 分类选项卡：点击切换接口数据，无刷新更新推荐区
 3. 搜索过滤：输入关键词回车调用搜索接口，结果实时渲染
 4. 滚动监听：页头吸顶阴影 + 返回顶部按钮
-5. 本地存储：收藏（`zhang_favorites`）与搜索历史（`zhang_search_history`）
+5. 本地存储：收藏（`tangzhike_favorites`）与搜索历史（`tangzhike_search_history`）
 6. 表单校验：登录 / 注册 / 评价 / 后台表单的实时校验
 7. 分页与排序：列表页、后台表格
 8. FAQ 手风琴：最大高度过渡展开
@@ -142,9 +142,9 @@ npm start
 
 ## 七、接口与文档
 
-- 接口文档：[docs/zhang-interface.md](docs/zhang-interface.md)
-- 数据库文档：[docs/zhang-database.md](docs/zhang-database.md)
-- 提示词记录：[docs/zhang-prompt.md](docs/zhang-prompt.md)
+- 接口文档：[docs/tangzhike-interface.md](docs/tangzhike-interface.md)
+- 数据库文档：[docs/tangzhike-database.md](docs/tangzhike-database.md)
+- 提示词记录：[docs/tangzhike-prompt.md](docs/tangzhike-prompt.md)
 - 项目规则：[agents.md](agents.md)
 
 ## 八、AI / LLM 配置（可选）
@@ -163,7 +163,7 @@ npm start
 
 ## 九、开发规范
 
-- 类名 / 变量 / 函数 / 表名统一使用 `zhang_` 或 `zhang-` 前缀
+- 类名 / 变量 / 函数 / 表名统一使用 `tangzhike_` 或 `tangzhike-` 前缀
 - 每个文件头部注释包含姓名、学号、日期
 - 接口响应统一 `{ code, message, data }`，`code === 0` 为成功
 - 提交信息遵循 Conventional Commits（`feat:` / `fix:` / `docs:`）
@@ -173,7 +173,7 @@ npm start
 
 - 仓库地址：（待填写 GitHub / Gitee 公开链接）
 - 在线演示地址：（待填写，可选）
-- 首次提交前请将全站「张同学 / 2026xxxxxx」替换为本人姓名与学号
+- 作者信息与命名前缀已按「汤智科 / 24001010902」配置
 
 ## 十一、已知说明
 

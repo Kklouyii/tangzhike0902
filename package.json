@@ -1,5 +1,5 @@
 {
-  "name": "zhang-campus-food",
+  "name": "tangzhike-campus-food",
   "version": "1.0.0",
   "private": true,
   "description": "味见校园 · 校园美食推荐移动端网站（高级网页设计I 三级项目）",
@@ -10,7 +10,7 @@
     "init-db": "node backend/init-db.js"
   },
   "keywords": ["campus-food", "mobile-web", "express", "sqlite"],
-  "author": "zhang",
+  "author": "tangzhike",
   "license": "MIT",
   "dependencies": {
     "echarts": "^6.1.0",
