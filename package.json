@@ -12,6 +12,9 @@
   "keywords": ["campus-food", "mobile-web", "express", "sqlite"],
   "author": "tangzhike",
   "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
   "dependencies": {
     "echarts": "^6.1.0",
     "express": "^5.3.0"

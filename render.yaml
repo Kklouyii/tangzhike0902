@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: tangzhike-campus-food
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/categories
+    envVars:
+      - key: NODE_VERSION
+        value: 24
+      - key: TOKEN_SECRET
+        generateValue: true
