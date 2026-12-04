@@ -71,7 +71,7 @@
 
 ## 四、本地运行步骤
 
-环境要求：Node.js ≥ 22（项目使用内置 `node:sqlite`，开发环境为 Node 24），npm。
+环境要求：Node.js 24（项目使用内置 `node:sqlite`；Node 22.5+ 也可运行，但可能提示实验特性），npm。
 
 ```bash
 # 1. 安装依赖
@@ -90,7 +90,7 @@ npm start
 - 后台管理：http://localhost:3000/admin.html
 - 接口根路径：http://localhost:3000/api
 
-端口可通过环境变量修改：`PORT=4000 npm start`。
+端口可通过环境变量修改（Windows PowerShell）：`$env:PORT=4000; npm start`。
 
 ## 五、演示账号
 
