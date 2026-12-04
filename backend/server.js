@@ -731,7 +731,13 @@ tangzhikeApp.use((req, res, next) => {
 
 tangzhikeApp.get('/admin', (req, res) => res.redirect('/admin.html'));
 
-tangzhikeApp.use(express.static(TANGZHIKE_ROOT, { index: 'index.html', dotfiles: 'ignore' }));
+tangzhikeApp.use(express.static(TANGZHIKE_ROOT, {
+  index: 'index.html',
+  dotfiles: 'ignore',
+  setHeaders(res, filePath) {
+    if (filePath.endsWith('.html')) res.setHeader('Cache-Control', 'no-cache');
+  }
+}));
 
 tangzhikeApp.use('/api', (req, res) => tangzhikeFail(res, 404, '接口不存在'));
 
