@@ -3,6 +3,7 @@ services:
     name: tangzhike-campus-food
     runtime: node
     plan: free
+    branch: campus-food
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /api/categories
