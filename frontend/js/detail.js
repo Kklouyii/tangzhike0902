@@ -153,6 +153,10 @@
     };
     paint();
     fav.addEventListener('click', () => {
+      if (!tangzhikeApi.isLogin()) {
+        tangzhikeToast('请先登录后收藏', 'err');
+        return;
+      }
       const added = tangzhikeFavorites.toggle(shop.id);
       paint();
       tangzhikeToast(added ? '已收藏，可在个人中心查看' : '已取消收藏', 'ok');

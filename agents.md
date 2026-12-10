@@ -22,23 +22,25 @@
 
 ```text
 /
-├── *.html                 # 前台 8 页 + admin.html 后台（后台不计入 8 页）
-├── css/tangzhike.css          # 全站唯一样式文件（含设计变量与后台样式）
-├── js/
-│   ├── api.js             # 请求封装、token 管理、401 拦截
-│   ├── common.js          # 公共组件：Toast、图标、页头页脚、格式化
-│   ├── lib/echarts.min.js # 本地 ECharts（禁止 CDN）
-│   └── 各页面业务脚本.js
-├── images/                # 本地图片 + icons.svg 图标雪碧图
-├── backend/
+├── frontend/              # 前端：只放页面与静态资源
+│   ├── *.html             # 前台 8 页 + admin.html 后台（后台不计入 8 页）
+│   ├── css/tangzhike.css  # 全站唯一样式文件（含设计变量与后台样式）
+│   ├── js/                # api.js、common.js、各页面脚本、lib/echarts.min.js
+│   └── images/            # 本地图片 + icons.svg 图标雪碧图
+├── backend/               # 后端：只放服务端代码与数据库
 │   ├── server.js          # Express 应用与全部接口
 │   ├── db.js              # SQLite 连接与初始化
 │   ├── init-db.js         # 建库脚本
 │   ├── sql/schema.sql     # 建表 SQL（按执行顺序）
 │   ├── sql/seed.sql       # 测试数据
 │   └── data/app.db        # 运行时数据库（不入库）
-└── docs/                  # 接口文档、数据库文档、提示词记录
+├── docs/                  # 接口文档、数据库文档、提示词记录与截图
+├── .env.example           # 环境变量模板（复制为 .env）
+├── start.bat              # 一键启动
+└── package.json
 ```
+
+约定：前端页面不直接访问数据库，只通过 `/api/*` 请求后端；后端不修改 `frontend/` 下的静态文件。
 
 ## 3. 代码风格
 

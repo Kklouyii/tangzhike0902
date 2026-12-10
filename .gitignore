@@ -2,5 +2,8 @@ node_modules/
 backend/data/*.db
 backend/data/*.db-journal
 .env
+.screenshots/
+~$*
+*.doc
 *.log
 .DS_Store

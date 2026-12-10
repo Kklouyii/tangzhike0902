@@ -10,7 +10,7 @@ const { tangzhikeDb } = require('./db');
 
 const tangzhikeApp = express();
 const TANGZHIKE_PORT = Number(process.env.PORT) || 3000;
-const TANGZHIKE_ROOT = path.join(__dirname, '..');
+const TANGZHIKE_ROOT = path.join(__dirname, '..', 'frontend');
 const TANGZHIKE_TOKEN_SECRET = process.env.TOKEN_SECRET || 'tangzhike-campus-food-2026-secret';
 const TANGZHIKE_TOKEN_TTL = 7 * 24 * 60 * 60 * 1000;
 
