@@ -45,30 +45,61 @@
   }
 
   /* ============================================================
-   * 在线探测：只发一次，结果缓存
+   * 在线探测：结果用 sessionStorage 缓存 30 秒（同会话只探一次），
+   * 模块加载即后台启动探测。状态三态：true 在线 / false 离线 / null 未知。
    * ============================================================ */
+  const TANGZHIKE_PROBE_CACHE_KEY = 'tangzhike_probe_cache';
+  let tangzhikeOnlineState = null;
   let tangzhikeProbePromise = null;
-  let tangzhikeOnline = false;
 
-  function tangzhikeProbeAPI() {
-    if (tangzhikeProbePromise) return tangzhikeProbePromise;
-    if (location.protocol === 'file:') {
-      tangzhikeOnline = false;
-      tangzhikeProbePromise = Promise.resolve(false);
-      return tangzhikeProbePromise;
-    }
-    tangzhikeProbePromise = fetch('api/health', { headers: { Accept: 'application/json' } })
+  function tangzhikeReadProbeCache() {
+    try {
+      const raw = sessionStorage.getItem(TANGZHIKE_PROBE_CACHE_KEY);
+      if (!raw) return null;
+      const obj = JSON.parse(raw);
+      if (obj && typeof obj.online === 'boolean' && Date.now() - obj.t < 30000) return obj.online;
+    } catch { /* ignore */ }
+    return null;
+  }
+  function tangzhikeWriteProbeCache(online) {
+    try {
+      sessionStorage.setItem(TANGZHIKE_PROBE_CACHE_KEY, JSON.stringify({ online, t: Date.now() }));
+    } catch { /* ignore */ }
+  }
+  function tangzhikeDoProbe() {
+    if (location.protocol === 'file:') return Promise.resolve(false);
+    return fetch('api/health', { headers: { Accept: 'application/json' } })
       .then((res) => (res.ok ? res.json() : null))
-      .then((json) => {
-        tangzhikeOnline = !!(json && json.code === 0);
-        return tangzhikeOnline;
-      })
-      .catch(() => {
-        tangzhikeOnline = false;
-        return false;
+      .then((json) => !!(json && json.code === 0))
+      .catch(() => false);
+  }
+  function tangzhikeProbeAPI() {
+    const cached = tangzhikeReadProbeCache();
+    if (cached !== null) {
+      tangzhikeOnlineState = cached;
+      // 后台异步刷新缓存，不阻塞调用者
+      if (!tangzhikeProbePromise) {
+        tangzhikeProbePromise = tangzhikeDoProbe().then((online) => {
+          tangzhikeOnlineState = online;
+          tangzhikeWriteProbeCache(online);
+          tangzhikeProbePromise = null;
+          return online;
+        });
+      }
+      return Promise.resolve(cached);
+    }
+    if (!tangzhikeProbePromise) {
+      tangzhikeProbePromise = tangzhikeDoProbe().then((online) => {
+        tangzhikeOnlineState = online;
+        tangzhikeWriteProbeCache(online);
+        return online;
       });
+    }
     return tangzhikeProbePromise;
   }
+
+  // 模块加载即后台启动探测，与页面渲染并行
+  tangzhikeProbeAPI();
 
   /* ============================================================
    * 离线数据层：加载 frontend/data/*.json，写操作持久化到 localStorage
@@ -138,6 +169,9 @@
       this.db = { categories: [], shops: [], reviews: [], users: [] };
     }
   };
+
+  // 预加载离线数据，与后台探测并行，加快首次渲染
+  tangzhikeOffline.ensureLoaded();
 
   function tangzhikeFetchJson(url) {
     return fetch(url, { headers: { Accept: 'application/json' } }).then((res) => {
@@ -681,9 +715,25 @@
    * ============================================================ */
   async function tangzhikeRequest(path, options = {}) {
     const { method = 'GET', body, auth = false, quiet = false } = options;
-    await tangzhikeProbeAPI();
 
-    if (tangzhikeOnline) {
+    // 状态未知（首次访问）：GET 与探测竞速——300ms 内探测到在线则走在线（保证本地全栈取最新数据），
+    // 否则先走离线数据渲染（静态托管不阻塞首屏）；写操作必须等探测确定，防止写错端。
+    if (tangzhikeOnlineState === null) {
+      if (method === 'GET') {
+        const result = await Promise.race([
+          tangzhikeProbeAPI(),
+          new Promise((resolve) => setTimeout(() => resolve('__timeout__'), 300))
+        ]);
+        if (result !== true) {
+          return tangzhikeRunOffline(method, path, body, { auth, quiet });
+        }
+        // result === true，落到下方在线分支
+      } else {
+        await tangzhikeProbeAPI();
+      }
+    }
+
+    if (tangzhikeOnlineState === true) {
       const headers = {};
       if (body !== undefined) headers['Content-Type'] = 'application/json';
       const token = tangzhikeGetToken();
@@ -704,6 +754,11 @@
       return tangzhikeApplyResponse(payload, { auth, quiet });
     }
 
+    return tangzhikeRunOffline(method, path, body, { auth, quiet });
+  }
+
+  async function tangzhikeRunOffline(method, path, body, opts) {
+    const { auth = false, quiet = false } = opts;
     let payload;
     try {
       payload = await tangzhikeOfflineHandle(method, path, body);
@@ -732,7 +787,7 @@
     put: (path, body, options = {}) => tangzhikeRequest(path, { ...options, method: 'PUT', body }),
     del: (path, options = {}) => tangzhikeRequest(path, { ...options, method: 'DELETE' }),
     isLogin: () => Boolean(tangzhikeGetToken()),
-    isOnline: () => tangzhikeOnline,
+    isOnline: () => tangzhikeOnlineState === true,
     ensureProbe: tangzhikeProbeAPI,
     resetOffline: () => tangzhikeOffline.reset()
   };
