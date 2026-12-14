@@ -13,3 +13,4 @@ render.yaml
 start.bat
 *.log
 backend/data
+.trae-html-share-packages

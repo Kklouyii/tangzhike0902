@@ -47,6 +47,8 @@
   let categoriesCache = [];
   let modalType = '';
   let modalRow = null;
+  let shopCover = '';
+  let shopUploading = false;
   const charts = {};
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -460,6 +462,7 @@
     if (type === 'shops') {
       if (!categoriesCache.length) await tangzhikeLoadCategoriesCache();
       body.innerHTML = tangzhikeShopForm(row);
+      tangzhikeBindShopUpload();
     } else if (type === 'categories') {
       body.innerHTML = tangzhikeCategoryForm(row);
     } else if (type === 'users') {
@@ -489,8 +492,9 @@
   }
 
   function tangzhikeShopForm(row) {
+    shopCover = row?.cover || TANGZHIKE_COVERS[0];
     const coverOptions = TANGZHIKE_COVERS.map(
-      (cover) => `<option value="${cover}" ${row && row.cover === cover ? 'selected' : ''}>${cover.replace('images/', '')}</option>`
+      (cover) => `<option value="${cover}" ${shopCover === cover ? 'selected' : ''}>${cover.replace('images/', '')}</option>`
     ).join('');
     const cateOptions = categoriesCache
       .map((item) => `<option value="${item.id}" ${row && Number(row.category_id) === Number(item.id) ? 'selected' : ''}>${tangzhikeEsc(item.name)}</option>`)
@@ -503,9 +507,13 @@
         <select class="tangzhike-input" id="tangzhike-form-category">${cateOptions}</select>
       </div>
       ${tangzhikeField('评分（0-5）', 'tangzhike-form-rating', row?.rating ?? 4.5, { type: 'number', required: true, attrs: 'step="0.1" min="0" max="5"' })}
-      <div class="tangzhike-field">
-        <label class="tangzhike-field__label" for="tangzhike-form-cover">封面图</label>
-        <select class="tangzhike-input" id="tangzhike-form-cover">${coverOptions}</select>
+      <div class="tangzhike-field tangzhike-field--full">
+        <label class="tangzhike-field__label" for="tangzhike-form-cover">封面图 <span style="color:#d64545">*</span></label>
+        <div class="tangzhike-upload-preview"><img id="tangzhike-cover-preview" src="${tangzhikeEsc(shopCover)}" alt="封面预览"></div>
+        <select class="tangzhike-input" id="tangzhike-form-cover" aria-label="选择预置封面">${coverOptions}</select>
+        <label class="tangzhike-field__label" for="tangzhike-form-upload">或从电脑上传图片</label>
+        <input class="tangzhike-input tangzhike-upload-input" id="tangzhike-form-upload" type="file" accept=".jpg,.jpeg,.png,.webp,.gif,image/jpeg,image/png,image/webp,image/gif">
+        <div class="tangzhike-hint" id="tangzhike-upload-status">支持 JPG、PNG、WebP、GIF，图片不超过 2MB</div>
       </div>
       <div class="tangzhike-field">
         <label class="tangzhike-field__label" for="tangzhike-form-status">上架状态</label>
@@ -520,6 +528,66 @@
       ${tangzhikeField('标签（英文逗号分隔）', 'tangzhike-form-tags', row?.tags, { full: true, attrs: 'placeholder="麻辣鲜香,学生党最爱"' })}
       ${tangzhikeTextarea('一句话简介', 'tangzhike-form-intro', row?.intro, { rows: 2 })}
       ${tangzhikeTextarea('详情内容（空行分段）', 'tangzhike-form-detail', row?.detail, { rows: 6 })}`;
+  }
+
+  function tangzhikeBindShopUpload() {
+    const select = document.getElementById('tangzhike-form-cover');
+    const input = document.getElementById('tangzhike-form-upload');
+    const preview = document.getElementById('tangzhike-cover-preview');
+    const status = document.getElementById('tangzhike-upload-status');
+    if (!TANGZHIKE_COVERS.includes(shopCover)) select.selectedIndex = -1;
+
+    select.addEventListener('change', () => {
+      shopCover = select.value;
+      preview.src = shopCover;
+      status.textContent = '已选择预置图片';
+    });
+
+    input.addEventListener('change', async () => {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      if (!['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(file.type)) {
+        input.value = '';
+        status.textContent = '仅支持 JPG、PNG、WebP、GIF 图片';
+        return tangzhikeToast('请选择正确格式的图片', 'err');
+      }
+      if (file.size > 2 * 1024 * 1024) {
+        input.value = '';
+        status.textContent = '图片大小不能超过 2MB';
+        return tangzhikeToast('图片大小不能超过 2MB', 'err');
+      }
+
+      const save = document.getElementById('tangzhike-modal-save');
+      shopUploading = true;
+      save.disabled = true;
+      input.disabled = true;
+      status.textContent = '正在读取并上传图片…';
+      try {
+        const data = await tangzhikeReadImage(file);
+        const res = await tangzhikeApi.post('/api/admin/upload', { name: file.name, data }, { auth: true });
+        shopCover = res.data.path;
+        preview.src = shopCover;
+        select.selectedIndex = -1;
+        status.textContent = `上传成功：${file.name}`;
+        tangzhikeToast(res.message || '上传成功', 'ok');
+      } catch (error) {
+        status.textContent = `上传失败：${error.message || '请重试'}`;
+      } finally {
+        shopUploading = false;
+        save.disabled = false;
+        input.disabled = false;
+        input.value = '';
+      }
+    });
+  }
+
+  function tangzhikeReadImage(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(new Error('图片读取失败'));
+      reader.readAsDataURL(file);
+    });
   }
 
   function tangzhikeCategoryForm(row) {
@@ -591,10 +659,11 @@
     let method = 'post';
 
     if (modalType === 'shops') {
+      if (shopUploading) return tangzhikeToast('图片正在上传，请稍候', 'err');
       payload = {
         name: document.getElementById('tangzhike-form-name').value.trim(),
         category_id: document.getElementById('tangzhike-form-category').value,
-        cover: document.getElementById('tangzhike-form-cover').value,
+        cover: shopCover,
         price: document.getElementById('tangzhike-form-price').value,
         rating: document.getElementById('tangzhike-form-rating').value,
         address: document.getElementById('tangzhike-form-address').value.trim(),

@@ -1,3 +1,12 @@
+---
+title: 味见校园
+short_description: 校园美食推荐移动端全栈网站
+sdk: docker
+app_port: 7860
+license: mit
+pinned: false
+---
+
 # 味见校园 · 校园美食推荐移动端网站
 
 > 《高级网页设计 I》三级项目 · 网站设计与实现
@@ -9,7 +18,7 @@
 味见校园是一个面向在校学生的移动端美食推荐网站，收录校园周边 10 家实测店铺，提供分类浏览、关键词搜索、店铺详情、真实评价、收藏（需登录）与 AI 食评摘要，并配套完整后台管理（店铺 / 分类 / 用户 / 评价四个实体）与数据仪表盘。
 
 - 前端：8 个前台页面 + 1 个后台管理页
-- 数据：4 张数据表，16 个前台接口，17 个后台接口
+- 数据：4 张数据表，16 个前台接口，18 个后台接口（含管理员图片上传）
 - 设计：移动端优先（375-480px），暖色食物系视觉，全站统一设计变量
 - 资源：图片、SVG 图标、ECharts 全部本地化，无任何 CDN / 框架依赖
 
@@ -133,6 +142,7 @@ npm start
 
 - 仪表盘：4 个统计卡 + 分类店铺柱状图 + 近 7 天评价折线图 + 人气 TOP5
 - 店铺 / 分类 / 用户 / 评价四个实体：列表、搜索、分页、新增、编辑、删除
+- 店铺封面支持从电脑选择 JPG / PNG / WebP / GIF 图片上传（最大 2MB）、预览并同步到前台
 - 未登录访问页面会跳转登录；接口统一返回 401/403
 
 ## 七、接口与文档
@@ -173,16 +183,20 @@ LLM_MODEL=qwen-plus
 - 在线演示地址：（待填写，可选）
 - 作者信息与命名前缀已按「汤智科 / 24001010902」配置
 
-## 十一、部署到 Render（公开演示）
+## 十一、部署到 Hugging Face Spaces（公开演示）
 
-项目已包含 `render.yaml`，可直接用 Render Blueprint 部署：
+项目根目录已包含 `Dockerfile`，README 顶部也带有 Spaces 所需的 Docker 元数据。Hugging Face 会在云端构建，不需要本机安装 Docker。
 
-1. 把仓库推送到 GitHub 公开仓库。
-2. 登录 [Render](https://render.com)，选择 **New → Blueprint**，连接该仓库。
-3. Render 自动读取 `render.yaml`，构建完成后得到 `https://<服务名>.onrender.com` 地址。
-4. 把该地址填入上方「在线演示地址」。
+1. 注册并登录 [Hugging Face](https://huggingface.co)，创建一个新的 **Space**，SDK 选择 **Docker**。
+2. 将本项目推送到该 Space 的 Git 仓库，或将本仓库内容上传至 Space。
+3. 云端构建完成后，公开应用通过 `https://<空间所有者和名称>.hf.space` 访问，前后台及上传接口均运行在同一个服务中。
+4. 建议在 Space 的 **Settings → Variables and secrets** 中配置随机长字符串 `TOKEN_SECRET`；如使用大模型摘要，再配置 `LLM_API_KEY` 等变量。
 
-注意：Render 免费实例的磁盘是临时的，休眠或重新部署后 SQLite 会按种子数据重建，仅用于课程演示。
+注意：免费 Space 重启后，SQLite 数据与上传文件可能重置为初始内容，仅用于课程演示。公开地址确认后可填入上方「在线演示地址」。
+
+### 备用：Render Blueprint
+
+项目也保留了 `render.yaml`，可在支持账户验证时使用 Render 部署，构建后得到 `https://<服务名>.onrender.com`。
 
 ## 十二、Netlify 静态部署（可选）
 

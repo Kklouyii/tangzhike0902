@@ -2,7 +2,7 @@
 
 > 基础地址：`http://localhost:3000`（本地）或 Render 部署地址
 > 详细请求 / 响应示例见 [tangzhike-interface.md](tangzhike-interface.md)
-> 共 **33 个接口**：前台 16 个，后台 17 个
+> 共 **34 个接口**：前台 16 个，后台 18 个
 
 ## 一、通用约定
 
@@ -35,7 +35,7 @@
 | 15 | GET | `/api/ai/status` | 否 | 查询是否已配置大模型 |
 | 16 | POST | `/api/ai/summary` | 否 | 生成 AI 食评摘要（未配置密钥时本地摘要） |
 
-## 三、后台接口（17 个，均需管理员登录）
+## 三、后台接口（18 个，均需管理员登录）
 
 | # | 方法 | 路径 | 说明 |
 | --- | --- | --- | --- |
@@ -56,6 +56,7 @@
 | 31 | POST | `/api/admin/reviews` | 新增评价 |
 | 32 | PUT | `/api/admin/reviews/:id` | 修改评价 |
 | 33 | DELETE | `/api/admin/reviews/:id` | 删除评价 |
+| 34 | POST | `/api/admin/upload` | 上传店铺封面，支持 JPG/PNG/WebP/GIF，最大 2MB |
 
 ## 四、状态码
 

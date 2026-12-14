@@ -305,6 +305,7 @@
 | 接口 | 方法 | 路径 | 说明 |
 | --- | --- | --- | --- |
 | 仪表盘统计 | GET | `/api/admin/overview` | 店铺/用户/评价数、总浏览、分类分布、近 7 天趋势、TOP5 |
+| 图片上传 | POST | `/api/admin/upload` | base64 图片，JPG/PNG/WebP/GIF，最大 2MB |
 | 店铺列表 | GET | `/api/admin/shops?page=1&size=8&kw=` | 名称/标签搜索 + 分页 |
 | 新增店铺 | POST | `/api/admin/shops` | 字段见下 |
 | 修改店铺 | PUT | `/api/admin/shops/:id` | 全量字段 |
@@ -321,6 +322,27 @@
 | 新增评价 | POST | `/api/admin/reviews` | `shop_id` / `user_id` / `rating` / `content` |
 | 修改评价 | PUT | `/api/admin/reviews/:id` | `rating` / `content` |
 | 删除评价 | DELETE | `/api/admin/reviews/:id` | — |
+
+图片上传请求示例（`data` 为 FileReader 读取的完整 Data URL）：
+
+```json
+{
+  "name": "cover.jpg",
+  "data": "data:image/jpeg;base64,/9j/4AAQSkZJRg..."
+}
+```
+
+上传成功响应：
+
+```json
+{
+  "code": 0,
+  "message": "上传成功",
+  "data": { "path": "images/uploads/随机文件名.jpg", "size": 102400 }
+}
+```
+
+将返回的 `data.path` 作为店铺 `cover` 保存即可。图片真实写入 `frontend/images/uploads/`，保存店铺后前台通过该路径访问。
 
 店铺新增请求示例：
 

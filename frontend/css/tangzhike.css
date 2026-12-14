@@ -2719,6 +2719,28 @@ svg {
   background: #fffbf6;
 }
 
+.tangzhike-upload-preview {
+  width: 100%;
+  max-width: 240px;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 10px;
+  overflow: hidden;
+  border: 1px solid var(--tangzhike-line);
+  border-radius: 12px;
+  background: var(--tangzhike-surface);
+}
+
+.tangzhike-upload-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tangzhike-upload-input {
+  margin-top: 8px;
+  padding: 8px;
+}
+
 .tangzhike-table__thumb {
   width: 40px;
   height: 40px;

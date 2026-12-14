@@ -4,6 +4,7 @@
  * 启动：npm start  访问：http://localhost:3000
  */
 const path = require('node:path');
+const fs = require('node:fs');
 const crypto = require('node:crypto');
 const express = require('express');
 const { tangzhikeDb } = require('./db');
@@ -11,6 +12,7 @@ const { tangzhikeDb } = require('./db');
 const tangzhikeApp = express();
 const TANGZHIKE_PORT = Number(process.env.PORT) || 3000;
 const TANGZHIKE_ROOT = path.join(__dirname, '..', 'frontend');
+const TANGZHIKE_UPLOAD_DIR = path.join(TANGZHIKE_ROOT, 'images', 'uploads');
 const TANGZHIKE_TOKEN_SECRET = process.env.TOKEN_SECRET || 'tangzhike-campus-food-2026-secret';
 const TANGZHIKE_TOKEN_TTL = 7 * 24 * 60 * 60 * 1000;
 
@@ -21,7 +23,8 @@ const TANGZHIKE_LLM = {
   model: process.env.LLM_MODEL || 'qwen-plus'
 };
 
-tangzhikeApp.use(express.json({ limit: '1mb' }));
+// 上传接口使用 base64 JSON；2MB 原图编码后低于 4MB，其余接口仍按字段长度校验
+tangzhikeApp.use(express.json({ limit: '4mb' }));
 
 // 路径参数 id 统一校验，避免非法值进入 SQL
 tangzhikeApp.param('id', (req, res, next, id) => {
@@ -147,19 +150,6 @@ setInterval(() => {
     if (value.expire < now) tangzhikeCaptchaStore.delete(key);
   }
 }, 60 * 1000).unref();
-
-// ------------------------------------------------------------------
-// 健康检查（供前端探测后端是否在线，决定是否回退到离线静态数据）
-// ------------------------------------------------------------------
-tangzhikeApp.get('/api/health', (req, res) => {
-  let dbStatus = 'connected';
-  try {
-    tangzhikeDb.prepare('SELECT 1').get();
-  } catch {
-    dbStatus = 'error';
-  }
-  tangzhikeOk(res, { db: dbStatus, time: Date.now() });
-});
 
 // ------------------------------------------------------------------
 // 登录注册
@@ -500,6 +490,29 @@ function tangzhikeValidateShop(body, partial = false) {
   }
   return errors;
 }
+
+// 管理员图片上传：仅接收常见位图，解码后不超过 2MB；随机文件名防止路径穿越
+tangzhikeApp.post('/api/admin/upload', tangzhikeAuth, tangzhikeAdminOnly, (req, res) => {
+  const match = String(req.body?.data || '').match(/^data:image\/(jpeg|png|webp|gif);base64,([A-Za-z0-9+/=]+)$/);
+  if (!match) return tangzhikeFail(res, 400, '仅支持 JPG、PNG、WebP、GIF 图片');
+  const buffer = Buffer.from(match[2], 'base64');
+  if (!buffer.length || buffer.length > 2 * 1024 * 1024) return tangzhikeFail(res, 400, '图片大小不能超过 2MB');
+
+  const mime = match[1];
+  const signatures = {
+    jpeg: buffer.length > 3 && buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff,
+    png: buffer.length > 8 && buffer.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])),
+    gif: buffer.length > 6 && ['GIF87a', 'GIF89a'].includes(buffer.subarray(0, 6).toString('ascii')),
+    webp: buffer.length > 12 && buffer.subarray(0, 4).toString('ascii') === 'RIFF' && buffer.subarray(8, 12).toString('ascii') === 'WEBP'
+  };
+  if (!signatures[mime]) return tangzhikeFail(res, 400, '文件内容不是有效的图片');
+
+  const extension = mime === 'jpeg' ? 'jpg' : mime;
+  const filename = `${Date.now()}-${crypto.randomBytes(6).toString('hex')}.${extension}`;
+  fs.mkdirSync(TANGZHIKE_UPLOAD_DIR, { recursive: true });
+  fs.writeFileSync(path.join(TANGZHIKE_UPLOAD_DIR, filename), buffer, { flag: 'wx' });
+  tangzhikeOk(res, { path: `images/uploads/${filename}`, size: buffer.length }, '上传成功');
+});
 
 tangzhikeApp.get('/api/admin/shops', tangzhikeAuth, tangzhikeAdminOnly, (req, res) => {
   const page = Math.max(1, Number(req.query.page) || 1);
