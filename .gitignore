@@ -1,1 +1,10 @@
-﻿node_modules/
+node_modules/
+backend/data/*.db
+backend/data/*.db-journal
+.env
+.screenshots/
+~$*
+*.doc
+!高级网页设计I 三级项目报告2026_汤智科.doc
+*.log
+.DS_Store

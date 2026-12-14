@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!--
+  味见校园 · 搜索页
+  姓名：汤智科    学号：24001010902    时间：2026-12-03
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fffaf3">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <meta name="description" content="搜索校园周边美食，支持历史记录与热门关键词。">
+  <title>搜索 · 味见校园</title>
+  <link rel="stylesheet" href="css/tangzhike.css">
+</head>
+<body class="tangzhike-body" data-page="search">
+  <div class="tangzhike-app">
+    <header class="tangzhike-pagehead">
+      <a class="tangzhike-iconbtn" href="index.html" aria-label="返回首页">
+        <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-back"></use></svg>
+      </a>
+      <div class="tangzhike-pagehead__title">搜索<em>SEARCH</em></div>
+      <span></span>
+    </header>
+
+    <main class="tangzhike-main">
+      <form class="tangzhike-searchbox" id="tangzhike-search-form">
+        <label class="tangzhike-searchbox__input" for="tangzhike-search-input">
+          <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-search"></use></svg>
+          <input id="tangzhike-search-input" type="search" autocomplete="off" placeholder="搜店名、菜品或标签" maxlength="20">
+        </label>
+        <button type="submit" class="tangzhike-searchbox__btn">搜索</button>
+      </form>
+
+      <section class="tangzhike-container" id="tangzhike-search-panel">
+        <div class="tangzhike-history__head" id="tangzhike-history-head" hidden>
+          <span>搜索历史</span>
+          <button type="button" id="tangzhike-history-clear">
+            <svg class="tangzhike-icon tangzhike-icon--sm" aria-hidden="true"><use href="images/icons.svg#icon-trash"></use></svg>清空
+          </button>
+        </div>
+        <div class="tangzhike-chips tangzhike-chips--wrap" id="tangzhike-history-chips"></div>
+
+        <div class="tangzhike-history__head">
+          <span>大家都在搜</span>
+          <span style="font-size:9.5px;color:var(--tangzhike-muted)">HOT WORDS</span>
+        </div>
+        <div class="tangzhike-hotwords" id="tangzhike-hot-words">
+          <button type="button" class="tangzhike-chip" data-word="麻辣烫">麻辣烫</button>
+          <button type="button" class="tangzhike-chip" data-word="牛肉面">牛肉面</button>
+          <button type="button" class="tangzhike-chip" data-word="奶茶">奶茶</button>
+          <button type="button" class="tangzhike-chip" data-word="夜宵">夜宵</button>
+          <button type="button" class="tangzhike-chip" data-word="甜品">甜品</button>
+          <button type="button" class="tangzhike-chip" data-word="煎饼">煎饼</button>
+        </div>
+      </section>
+
+      <section class="tangzhike-section" id="tangzhike-search-result" hidden>
+        <div class="tangzhike-section__head">
+          <h2><em>RESULTS</em>搜索结果</h2>
+          <span class="tangzhike-toolbar__count" id="tangzhike-result-count">共 0 家</span>
+        </div>
+        <div class="tangzhike-list" style="padding:0" id="tangzhike-result-list"></div>
+      </section>
+    </main>
+
+    <footer class="tangzhike-footer">
+      <div class="tangzhike-footer__brand">味见校园</div>
+      <div class="tangzhike-footer__links">
+        <a href="index.html">首页</a>
+        <a href="list.html">发现</a>
+        <a href="search.html">搜索</a>
+        <a href="about.html">关于</a>
+      </div>
+      <small>高级网页设计 I · 三级项目 · 汤智科 24001010902<br>所有图片与图标均为本地资源 · 无 CDN 引用</small>
+    </footer>
+
+    <nav class="tangzhike-tabbar" aria-label="底部导航">
+      <a class="tangzhike-tabbar__item" data-nav="home" href="index.html">
+        <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-home"></use></svg><span>首页</span>
+      </a>
+      <a class="tangzhike-tabbar__item" data-nav="list" href="list.html">
+        <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-compass"></use></svg><span>发现</span>
+      </a>
+      <a class="tangzhike-tabbar__item" data-nav="search" href="search.html">
+        <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-search"></use></svg><span>搜索</span>
+      </a>
+      <a class="tangzhike-tabbar__item" data-nav="profile" href="profile.html">
+        <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-user"></use></svg><span>我的</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>

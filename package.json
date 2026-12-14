@@ -1,0 +1,22 @@
+{
+  "name": "tangzhike-campus-food",
+  "version": "1.0.0",
+  "private": true,
+  "description": "味见校园 · 校园美食推荐移动端网站（高级网页设计I 三级项目）",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env backend/server.js",
+    "dev": "node --env-file-if-exists=.env backend/server.js",
+    "init-db": "node backend/init-db.js"
+  },
+  "keywords": ["campus-food", "mobile-web", "express", "sqlite"],
+  "author": "tangzhike",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "echarts": "^6.1.0",
+    "express": "^5.3.0"
+  }
+}

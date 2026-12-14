@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!--
+  味见校园 · 登录页
+  姓名：汤智科    学号：24001010902    时间：2026-12-03
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2b1b10">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <meta name="description" content="登录味见校园，收藏校园好味并写下你的评价。">
+  <title>登录 · 味见校园</title>
+  <link rel="stylesheet" href="css/tangzhike.css">
+</head>
+<body class="tangzhike-body" data-page="login">
+  <div class="tangzhike-app tangzhike-app--plain tangzhike-auth">
+    <header class="tangzhike-auth__head">
+      <a class="tangzhike-auth__back" href="index.html" aria-label="返回首页">
+        <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-back"></use></svg>
+      </a>
+      <h1>欢迎回来</h1>
+      <p>登录后收藏好味 · 写下你的校园食评</p>
+    </header>
+
+    <main class="tangzhike-auth__body">
+      <form id="tangzhike-login-form" novalidate>
+        <div class="tangzhike-field">
+          <label class="tangzhike-field__label" for="tangzhike-username">用户名 <span>USERNAME</span></label>
+          <input class="tangzhike-input" id="tangzhike-username" name="username" type="text" autocomplete="username" placeholder="请输入用户名">
+          <div class="tangzhike-error" id="tangzhike-username-error"></div>
+        </div>
+
+        <div class="tangzhike-field">
+          <label class="tangzhike-field__label" for="tangzhike-password">密码 <span>PASSWORD</span></label>
+          <input class="tangzhike-input" id="tangzhike-password" name="password" type="password" autocomplete="current-password" placeholder="请输入密码">
+          <div class="tangzhike-error" id="tangzhike-password-error"></div>
+        </div>
+
+        <div class="tangzhike-field">
+          <label class="tangzhike-field__label" for="tangzhike-captcha">图形验证码 <span>CAPTCHA</span></label>
+          <div class="tangzhike-input-group">
+            <input class="tangzhike-input" id="tangzhike-captcha" name="captcha" type="text" maxlength="4" autocomplete="off" placeholder="输入右侧 4 位字符">
+            <button type="button" class="tangzhike-captcha" id="tangzhike-captcha-btn" aria-label="点击刷新验证码">
+              <img src="" alt="图形验证码">
+            </button>
+          </div>
+          <div class="tangzhike-error" id="tangzhike-captcha-error"></div>
+        </div>
+
+        <div class="tangzhike-error" id="tangzhike-login-error"></div>
+        <button type="submit" class="tangzhike-btn tangzhike-btn--primary tangzhike-btn--block" id="tangzhike-login-submit">登 录</button>
+      </form>
+
+      <p class="tangzhike-auth__switch">还没有账号？<a href="register.html" id="tangzhike-register-link">立即注册</a></p>
+      <div class="tangzhike-demo-tip">
+        演示账号：<strong>tangzhike_xiaoyu / 123456</strong>（普通用户）<br>
+        后台账号：<strong>tangzhike_admin / admin123456</strong>（管理员）
+      </div>
+    </main>
+
+    <footer class="tangzhike-footer" style="margin-top:26px">
+      <div class="tangzhike-footer__brand">味见校园</div>
+      <small>高级网页设计 I · 三级项目 · 汤智科 24001010902<br>密码使用 scrypt 加盐加密存储 · 登录状态本地保持 7 天</small>
+    </footer>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

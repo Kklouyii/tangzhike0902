@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<!--
+  味见校园 · 个人中心
+  姓名：汤智科    学号：24001010902    时间：2026-12-03
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2b1b10">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <meta name="description" content="个人中心：账号信息、我的收藏与偏好设置。">
+  <title>我的 · 味见校园</title>
+  <link rel="stylesheet" href="css/tangzhike.css">
+</head>
+<body class="tangzhike-body" data-page="profile">
+  <div class="tangzhike-app">
+    <header class="tangzhike-topbar">
+      <a class="tangzhike-brand" href="index.html" aria-label="味见校园首页">
+        <span class="tangzhike-brand__mark">
+          <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-logo"></use></svg>
+        </span>
+        <span class="tangzhike-brand__text">味见校园<em>TASTE CAMPUS</em></span>
+      </a>
+      <div class="tangzhike-topbar__actions">
+        <a class="tangzhike-iconbtn" href="search.html" aria-label="搜索">
+          <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-search"></use></svg>
+        </a>
+        <a class="tangzhike-iconbtn" href="list.html" aria-label="发现">
+          <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-compass"></use></svg>
+        </a>
+      </div>
+    </header>
+
+    <main class="tangzhike-main">
+      <section class="tangzhike-profile-head" id="tangzhike-profile-head">
+        <div class="tangzhike-profile-head__top">
+          <span>个人中心 · PROFILE</span>
+          <span id="tangzhike-profile-role">访客</span>
+        </div>
+        <div class="tangzhike-profile-user">
+          <span class="tangzhike-avatar tangzhike-avatar--lg" id="tangzhike-profile-avatar">味</span>
+          <div>
+            <h1 id="tangzhike-profile-name">还没登录</h1>
+            <p id="tangzhike-profile-sub">登录后收藏好味，记录你的校园食光</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="tangzhike-profile-stats" aria-label="个人数据">
+        <div>
+          <strong id="tangzhike-stat-fav">0</strong>
+          <span>收藏好味</span>
+        </div>
+        <div>
+          <strong id="tangzhike-stat-review">0</strong>
+          <span>我的评价</span>
+        </div>
+        <div>
+          <strong id="tangzhike-stat-days">—</strong>
+          <span>加入天数</span>
+        </div>
+      </section>
+
+      <div class="tangzhike-menu" id="tangzhike-profile-menu"></div>
+
+      <section class="tangzhike-section" id="tangzhike-fav-section">
+        <div class="tangzhike-section__head">
+          <h2><em>MY FAVORITES</em>我的收藏</h2>
+          <a class="tangzhike-section__more" href="list.html">去发现 <svg class="tangzhike-icon tangzhike-icon--sm" aria-hidden="true"><use href="images/icons.svg#icon-arrow-right"></use></svg></a>
+        </div>
+        <div class="tangzhike-fav-list" id="tangzhike-fav-list">
+          <div class="tangzhike-skeleton" style="height:92px"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="tangzhike-footer">
+      <div class="tangzhike-footer__brand">味见校园</div>
+      <div class="tangzhike-footer__links">
+        <a href="index.html">首页</a>
+        <a href="list.html">发现</a>
+        <a href="search.html">搜索</a>
+        <a href="about.html">关于</a>
+      </div>
+      <small>高级网页设计 I · 三级项目 · 汤智科 24001010902<br>所有图片与图标均为本地资源 · 无 CDN 引用</small>
+    </footer>
+
+    <nav class="tangzhike-tabbar" aria-label="底部导航">
+      <a class="tangzhike-tabbar__item" data-nav="home" href="index.html">
+        <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-home"></use></svg><span>首页</span>
+      </a>
+      <a class="tangzhike-tabbar__item" data-nav="list" href="list.html">
+        <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-compass"></use></svg><span>发现</span>
+      </a>
+      <a class="tangzhike-tabbar__item" data-nav="search" href="search.html">
+        <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-search"></use></svg><span>搜索</span>
+      </a>
+      <a class="tangzhike-tabbar__item" data-nav="profile" href="profile.html">
+        <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-user"></use></svg><span>我的</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- 资料编辑弹窗 -->
+  <div class="tangzhike-modal" id="tangzhike-profile-modal">
+    <div class="tangzhike-modal__box">
+      <div class="tangzhike-modal__head">
+        <h3>编辑个人资料</h3>
+        <button type="button" class="tangzhike-modal__close" id="tangzhike-profile-modal-close" aria-label="关闭">
+          <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-close"></use></svg>
+        </button>
+      </div>
+      <form id="tangzhike-profile-form">
+        <div class="tangzhike-modal__body">
+          <div class="tangzhike-field">
+            <label class="tangzhike-field__label" for="tangzhike-edit-nickname">昵称</label>
+            <input class="tangzhike-input" id="tangzhike-edit-nickname" maxlength="12" placeholder="最多 12 个字">
+            <div class="tangzhike-error" id="tangzhike-edit-nickname-error"></div>
+          </div>
+          <div class="tangzhike-field">
+            <label class="tangzhike-field__label" for="tangzhike-edit-phone">手机号</label>
+            <input class="tangzhike-input" id="tangzhike-edit-phone" maxlength="11" placeholder="11 位手机号">
+            <div class="tangzhike-error" id="tangzhike-edit-phone-error"></div>
+          </div>
+          <div class="tangzhike-field tangzhike-field--full">
+            <label class="tangzhike-field__label" for="tangzhike-edit-password">新密码 <span>不修改请留空</span></label>
+            <input class="tangzhike-input" id="tangzhike-edit-password" type="password" autocomplete="new-password" placeholder="6-20 位，含字母和数字">
+            <div class="tangzhike-error" id="tangzhike-edit-password-error"></div>
+          </div>
+          <div class="tangzhike-error tangzhike-field--full" id="tangzhike-edit-global-error"></div>
+        </div>
+        <div class="tangzhike-modal__foot">
+          <button type="button" class="tangzhike-btn tangzhike-btn--ghost tangzhike-btn--sm" id="tangzhike-profile-modal-cancel">取消</button>
+          <button type="submit" class="tangzhike-btn tangzhike-btn--primary tangzhike-btn--sm" id="tangzhike-profile-save">保存修改</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

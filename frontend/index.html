@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<!--
+  味见校园 · 首页
+  姓名：汤智科    学号：24001010902    时间：2026-12-03
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fffaf3">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <meta name="description" content="味见校园：把校园周边的好味道都尝一遍，10 家实测好店、真实评价与 AI 推荐。">
+  <title>味见校园 · 校园美食推荐</title>
+  <link rel="stylesheet" href="css/tangzhike.css">
+</head>
+<body class="tangzhike-body" data-page="home">
+  <div class="tangzhike-app" id="tangzhike-app">
+    <header class="tangzhike-topbar">
+      <a class="tangzhike-brand" href="index.html" aria-label="味见校园首页">
+        <span class="tangzhike-brand__mark">
+          <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-logo"></use></svg>
+        </span>
+        <span class="tangzhike-brand__text">味见校园<em>TASTE CAMPUS</em></span>
+      </a>
+      <div class="tangzhike-topbar__actions">
+        <a class="tangzhike-iconbtn" href="search.html" aria-label="搜索">
+          <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-search"></use></svg>
+        </a>
+        <a class="tangzhike-iconbtn" href="profile.html" aria-label="个人中心">
+          <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-user"></use></svg>
+        </a>
+      </div>
+    </header>
+
+    <main class="tangzhike-main">
+      <!-- 轮播 -->
+      <section class="tangzhike-hero" aria-label="本周推荐">
+        <div class="tangzhike-hero__slides" id="tangzhike-hero-slides">
+          <a class="tangzhike-hero__slide tangzhike-hero__slide--active" href="list.html">
+            <img src="images/hero-1.jpg" alt="校园食堂的一桌丰盛饭菜">
+            <span class="tangzhike-hero__mask"></span>
+            <div class="tangzhike-hero__copy">
+              <span class="tangzhike-hero__tag">本周主理 · VOL.01</span>
+              <h1>把食堂吃成<br>一场小旅行</h1>
+              <p>10 家校园好味，已经替你试过了</p>
+              <span class="tangzhike-hero__cta">逛逛全部好店 →</span>
+            </div>
+          </a>
+          <a class="tangzhike-hero__slide" href="detail.html?id=2">
+            <img src="images/hero-2.jpg" alt="热气腾腾的兰州牛肉面">
+            <span class="tangzhike-hero__mask"></span>
+            <div class="tangzhike-hero__copy">
+              <span class="tangzhike-hero__tag">今日必吃 · 面食</span>
+              <h1>一碗牛肉面<br>唤醒早八</h1>
+              <p>清汤、白萝卜、红辣油，还有九种粗细</p>
+              <span class="tangzhike-hero__cta">看看这碗面 →</span>
+            </div>
+          </a>
+          <a class="tangzhike-hero__slide" href="detail.html?id=5">
+            <img src="images/hero-3.jpg" alt="奶茶与草莓蛋糕">
+            <span class="tangzhike-hero__mask"></span>
+            <div class="tangzhike-hero__copy">
+              <span class="tangzhike-hero__tag">午后限定 · 甜品</span>
+              <h1>半糖奶茶<br>配一块草莓蛋糕</h1>
+              <p>下午三点后第二杯半价，甜度自由</p>
+              <span class="tangzhike-hero__cta">去喝一杯 →</span>
+            </div>
+          </a>
+        </div>
+        <canvas class="tangzhike-hero__canvas" id="tangzhike-hero-canvas" aria-hidden="true"></canvas>
+        <div class="tangzhike-hero__dots" id="tangzhike-hero-dots" aria-label="轮播指示器"></div>
+      </section>
+
+      <a class="tangzhike-search-entry" href="search.html">
+        <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-search"></use></svg>
+        <span>搜一搜：麻辣烫 / 牛肉面 / 奶茶 / 夜宵</span>
+        <span class="tangzhike-search-entry__hot">热搜</span>
+      </a>
+
+      <!-- 分类选项卡 -->
+      <nav class="tangzhike-cates" id="tangzhike-cates" aria-label="美食品类">
+        <div class="tangzhike-empty" style="grid-column:1/-1;padding:14px">正在加载品类…</div>
+      </nav>
+
+      <section class="tangzhike-section">
+        <div class="tangzhike-section__head">
+          <h2><em>TODAY'S PICK</em>今日推荐</h2>
+          <a class="tangzhike-section__more" href="list.html" id="tangzhike-more-link">全部 <svg class="tangzhike-icon tangzhike-icon--sm" aria-hidden="true"><use href="images/icons.svg#icon-arrow-right"></use></svg></a>
+        </div>
+        <div id="tangzhike-feature-wrap">
+          <div class="tangzhike-skeleton" style="height:208px"></div>
+        </div>
+        <div class="tangzhike-grid" id="tangzhike-hot-grid">
+          <div class="tangzhike-skeleton" style="height:180px"></div>
+          <div class="tangzhike-skeleton" style="height:180px"></div>
+        </div>
+      </section>
+
+      <section class="tangzhike-section">
+        <div class="tangzhike-section__head">
+          <h2><em>TOP RATED</em>食光榜单</h2>
+          <a class="tangzhike-section__more" href="list.html?sort=rating">更多 <svg class="tangzhike-icon tangzhike-icon--sm" aria-hidden="true"><use href="images/icons.svg#icon-arrow-right"></use></svg></a>
+        </div>
+        <ol class="tangzhike-rank__list" id="tangzhike-rank-list">
+          <div class="tangzhike-skeleton" style="height:60px"></div>
+        </ol>
+      </section>
+
+      <section class="tangzhike-stats" aria-label="平台数据">
+        <div class="tangzhike-stats__item">
+          <div class="tangzhike-stats__num" id="tangzhike-stat-shops">—</div>
+          <div class="tangzhike-stats__label">家 好 店</div>
+        </div>
+        <div class="tangzhike-stats__item">
+          <div class="tangzhike-stats__num" id="tangzhike-stat-rating">—</div>
+          <div class="tangzhike-stats__label">平 均 评 分</div>
+        </div>
+        <div class="tangzhike-stats__item">
+          <div class="tangzhike-stats__num" id="tangzhike-stat-views">—</div>
+          <div class="tangzhike-stats__label">次 打 卡</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="tangzhike-footer">
+      <div class="tangzhike-footer__brand">味见校园</div>
+      <div class="tangzhike-footer__links">
+        <a href="index.html">首页</a>
+        <a href="list.html">发现</a>
+        <a href="search.html">搜索</a>
+        <a href="about.html">关于</a>
+      </div>
+      <small>高级网页设计 I · 三级项目 · 汤智科 24001010902<br>所有图片与图标均为本地资源 · 无 CDN 引用</small>
+    </footer>
+
+    <nav class="tangzhike-tabbar" aria-label="底部导航">
+      <a class="tangzhike-tabbar__item" data-nav="home" href="index.html">
+        <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-home"></use></svg><span>首页</span>
+      </a>
+      <a class="tangzhike-tabbar__item" data-nav="list" href="list.html">
+        <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-compass"></use></svg><span>发现</span>
+      </a>
+      <a class="tangzhike-tabbar__item" data-nav="search" href="search.html">
+        <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-search"></use></svg><span>搜索</span>
+      </a>
+      <a class="tangzhike-tabbar__item" data-nav="profile" href="profile.html">
+        <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-user"></use></svg><span>我的</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<!--
+  味见校园 · 发现 / 列表页
+  姓名：汤智科    学号：24001010902    时间：2026-12-03
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fffaf3">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <meta name="description" content="按品类浏览校园周边好店，支持评分、人气、人均排序与分页。">
+  <title>发现好味 · 味见校园</title>
+  <link rel="stylesheet" href="css/tangzhike.css">
+</head>
+<body class="tangzhike-body" data-page="list">
+  <div class="tangzhike-app">
+    <header class="tangzhike-pagehead">
+      <a class="tangzhike-iconbtn" href="index.html" aria-label="返回首页">
+        <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-back"></use></svg>
+      </a>
+      <div class="tangzhike-pagehead__title">发现好味<em>EXPLORE</em></div>
+      <a class="tangzhike-iconbtn" href="search.html" aria-label="搜索">
+        <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-search"></use></svg>
+      </a>
+    </header>
+
+    <main class="tangzhike-main">
+      <div class="tangzhike-filterbar">
+        <div class="tangzhike-chips" id="tangzhike-cate-chips">
+          <span class="tangzhike-chip tangzhike-chip--active">全部</span>
+        </div>
+        <div class="tangzhike-toolbar">
+          <span class="tangzhike-toolbar__count">共 <strong id="tangzhike-total">0</strong> 家好店</span>
+          <select class="tangzhike-select" id="tangzhike-sort" aria-label="排序方式">
+            <option value="default">综合推荐</option>
+            <option value="rating">评分优先</option>
+            <option value="hot">人气优先</option>
+            <option value="price">人均从低到高</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="tangzhike-list" id="tangzhike-list">
+        <div class="tangzhike-skeleton" style="height:124px"></div>
+        <div class="tangzhike-skeleton" style="height:124px"></div>
+        <div class="tangzhike-skeleton" style="height:124px"></div>
+      </div>
+
+      <div class="tangzhike-pager" id="tangzhike-pager"></div>
+    </main>
+
+    <footer class="tangzhike-footer">
+      <div class="tangzhike-footer__brand">味见校园</div>
+      <div class="tangzhike-footer__links">
+        <a href="index.html">首页</a>
+        <a href="list.html">发现</a>
+        <a href="search.html">搜索</a>
+        <a href="about.html">关于</a>
+      </div>
+      <small>高级网页设计 I · 三级项目 · 汤智科 24001010902<br>所有图片与图标均为本地资源 · 无 CDN 引用</small>
+    </footer>
+
+    <nav class="tangzhike-tabbar" aria-label="底部导航">
+      <a class="tangzhike-tabbar__item" data-nav="home" href="index.html">
+        <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-home"></use></svg><span>首页</span>
+      </a>
+      <a class="tangzhike-tabbar__item" data-nav="list" href="list.html">
+        <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-compass"></use></svg><span>发现</span>
+      </a>
+      <a class="tangzhike-tabbar__item" data-nav="search" href="search.html">
+        <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-search"></use></svg><span>搜索</span>
+      </a>
+      <a class="tangzhike-tabbar__item" data-nav="profile" href="profile.html">
+        <svg class="tangzhike-icon" aria-hidden="true"><use href="images/icons.svg#icon-user"></use></svg><span>我的</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/list.js"></script>
+</body>
+</html>
