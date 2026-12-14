@@ -25,6 +25,14 @@
       const res = await tangzhikeApi.get('/api/captcha', { quiet: true });
       captchaId = res.data.id;
       image.src = res.data.image;
+      if (res.data.offline) {
+        const input = document.getElementById('tangzhike-captcha');
+        if (input) {
+          input.value = res.data.demoCode || '8888';
+          input.setAttribute('readonly', 'readonly');
+        }
+        if (window.tangzhikeToast) tangzhikeToast('离线演示模式，验证码已自动填充', 'ok');
+      }
     } catch {
       image.alt = '验证码加载失败，点击重试';
     }

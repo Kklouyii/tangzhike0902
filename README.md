@@ -100,11 +100,10 @@ npm start
 
 | 角色 | 用户名 | 密码 | 说明 |
 | --- | --- | --- | --- |
-| 管理员 | `tangzhike_admin` | `admin123456` | 可进入后台，管理四个实体 |
 | 普通用户 | `tangzhike_xiaoyu` | `123456` | 可收藏、发评价 |
 | 普通用户 | `tangzhike_lin` | `lin123456` | 可收藏、发评价 |
 
-> 所有密码均以 scrypt + 随机盐哈希存储，数据库中不保存明文。
+> 所有密码均以 scrypt + 随机盐哈希存储，数据库中不保存明文。管理员账号仅在本机后台使用，不在公开文档中发布。
 
 ## 六、功能清单
 
@@ -161,13 +160,15 @@ npm start
 PORT=3000
 TOKEN_SECRET=换成一串随机长字符串
 LLM_API_KEY=你的密钥
-LLM_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
-LLM_MODEL=qwen-plus
+LLM_BASE_URL=https://open.bigmodel.cn/api/paas/v4
+LLM_MODEL=glm-4-flash
 ```
 
 `npm start` 和 `start.bat` 会自动读取 `.env`，不需要再手动设置环境变量。`.env` 已被 `.gitignore` 忽略，不会提交到仓库。
 
-详情页的「AI 食评摘要」通过后端 `/api/ai/summary` 代理调用大模型，密钥不会进入前端。未填写 `LLM_API_KEY` 时自动使用本地规则摘要，页面功能不受影响。兼容 OpenAI 协议的任意服务均可，只需替换 `LLM_BASE_URL` 与 `LLM_MODEL`。
+详情页的「AI 食评摘要」通过后端 `/api/ai/summary` 代理调用大模型，密钥不会进入前端。未填写 `LLM_API_KEY` 时自动使用本地规则摘要，页面功能不受影响。当前实际验证服务为智谱 BigModel `glm-4-flash`，兼容 OpenAI 协议的其他服务也可通过替换 `LLM_BASE_URL` 与 `LLM_MODEL` 接入。
+
+**真实调用证据（2026-12-14）**：[接口响应 JSON](docs/tangzhike-llm-test.json) 与 [详情页截图](docs/tangzhike-llm-test.jpg)。响应为 `source: "llm"`、`model: "glm-4-flash"`，页面显示 LLM 徽标及实际模型名称。
 
 ## 九、开发规范
 
@@ -179,8 +180,9 @@ LLM_MODEL=qwen-plus
 
 ## 十、Git 与发布
 
-- 仓库地址：（待填写 GitHub / Gitee 公开链接）
-- 在线演示地址：（待填写，可选）
+- 仓库地址：https://github.com/Kklouyii/tangzhike0902
+- 用户端公开地址：https://kklouyii.github.io/tangzhike0902/frontend/index.html
+- 说明：GitHub Pages 仅开放前台用户内容；后台管理、真实数据库与图片上传仅在本机 `npm start` 后使用。
 - 作者信息与命名前缀已按「汤智科 / 24001010902」配置
 
 ## 十一、部署到 Hugging Face Spaces（公开演示）
@@ -202,7 +204,7 @@ LLM_MODEL=qwen-plus
 
 项目根目录的 `netlify.toml` 已把发布目录配置为 `frontend`。在 Netlify 项目的 **Deploys** 页面，直接把 `frontend` 文件夹拖入上传区域即可更新静态页面。
 
-注意：Netlify 只能托管静态 HTML/CSS/JS，`/api/*` 请求需要 Node 后端。只部署前端时页面能打开，但店铺数据、登录、后台等功能会显示加载失败；完整功能请使用本地 `npm start` 或 Render 部署。
+说明：Netlify / GitHub Pages 公网静态版读取 `frontend/data/*.json` 展示前台用户内容，普通登录、收藏与评价为浏览器本地演示；全部 `/api/admin/*` 请求会被拒绝。完整真实后台、SQLite 数据库、图片上传与 BigModel 调用仅在本机 `npm start` 后使用。
 
 ## 十三、已知说明
 

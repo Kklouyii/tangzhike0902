@@ -6,6 +6,13 @@
 (function tangzhikeAdminModule() {
   'use strict';
 
+  const staticHost = location.protocol === 'file:' || /(?:github\.io|netlify\.app)$/.test(location.hostname);
+  const offlineToken = (tangzhikeApi.token() || '').startsWith('offline-');
+  if (staticHost || offlineToken) {
+    location.replace('index.html');
+    return;
+  }
+
   const loginUser = tangzhikeApi.user();
   if (!tangzhikeApi.token() || !loginUser || loginUser.role !== 'admin') {
     location.replace('login.html?redirect=admin.html');

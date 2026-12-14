@@ -85,7 +85,7 @@
       return;
     }
 
-    const isAdmin = (tangzhikeApi.user() || {}).role === 'admin';
+    const isAdmin = (tangzhikeApi.user() || {}).role === 'admin' && tangzhikeApi.isOnline();
     box.innerHTML = `
       <div class="tangzhike-menu__group">
         <button type="button" class="tangzhike-menu__item" data-action="edit">

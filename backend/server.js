@@ -152,6 +152,19 @@ setInterval(() => {
 }, 60 * 1000).unref();
 
 // ------------------------------------------------------------------
+// 健康检查：区分本机真实后端与 GitHub Pages 静态前台
+// ------------------------------------------------------------------
+tangzhikeApp.get('/api/health', (req, res) => {
+  let dbStatus = 'connected';
+  try {
+    tangzhikeDb.prepare('SELECT 1').get();
+  } catch {
+    dbStatus = 'error';
+  }
+  tangzhikeOk(res, { db: dbStatus, time: Date.now() });
+});
+
+// ------------------------------------------------------------------
 // 登录注册
 // ------------------------------------------------------------------
 tangzhikeApp.get('/api/captcha', (req, res) => {

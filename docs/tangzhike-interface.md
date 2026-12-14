@@ -300,6 +300,8 @@
 
 配置 `LLM_API_KEY` 后 `source` 为 `llm`，由服务端调用兼容 OpenAI 协议的接口，密钥不出现在前端。
 
+**真实调用验证（2026-12-14）**：通过智谱 BigModel `glm-4-flash` 实际请求成功，项目接口返回 HTTP 200、`source: "llm"`、`model: "glm-4-flash"`。证据见 [tangzhike-llm-test.json](tangzhike-llm-test.json) 和 [tangzhike-llm-test.jpg](tangzhike-llm-test.jpg)，其中不包含 API Key。
+
 ## 四、后台接口（均需管理员 token）
 
 | 接口 | 方法 | 路径 | 说明 |

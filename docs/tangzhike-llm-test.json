@@ -1,0 +1,22 @@
+{
+  "verifiedAt": "2026-12-14",
+  "provider": "智谱 BigModel",
+  "projectEndpoint": "POST http://localhost:3000/api/ai/summary",
+  "upstreamEndpoint": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+  "model": "glm-4-flash",
+  "request": {
+    "shopId": 1
+  },
+  "httpStatus": 200,
+  "response": {
+    "code": 0,
+    "message": "ok",
+    "data": {
+      "source": "llm",
+      "model": "glm-4-flash",
+      "summary": "走，去老王麻辣烫尝尝！开了十二年的老店，汤底醇厚，辣度任选，还有免费加汤！自选称重，宽粉、油豆皮、牛肉丸，加一勺麻酱，简直是雨天神器！晚自习后人最多，记得错峰哦！",
+      "note": ""
+    }
+  },
+  "verification": "项目后端实际调用智谱 BigModel 成功，响应 source=llm；未包含或记录 API Key。"
+}
